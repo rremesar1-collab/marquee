@@ -5552,3 +5552,9 @@ msgstr "Annuler"
 
 msgid "Reply posted in your guestbook"
 msgstr "Réponse publiée dans votre livre d’or"
+
+msgid "Mix the names into the break music (for PulseMesh)"
+msgstr "Mixer les noms dans la musique de la pause (pour PulseMesh)"
+
+msgid "Phone audio apps like PulseMesh play their own copy of each audio file, so they miss names said over the break. With this on, the FPP plugin mixes the next names into the break music a song ahead, and everyone hears them. Names sent after that wait for the next break. Needs your own names break audio (First name at and Closing starts at) and FPP plugin 3.18 or newer."
+msgstr "Les applis audio pour téléphone comme PulseMesh lisent leur propre copie de chaque fichier audio : elles n’entendent donc pas les noms dits par-dessus la pause. Avec cette option, le plugin FPP mixe les prochains noms dans la musique de la pause une chanson à l’avance, et tout le monde les entend. Les noms envoyés ensuite attendent la pause suivante. Nécessite votre propre audio de pause des noms (Premier prénom à et La conclusion commence à) et le plugin FPP 3.18 ou plus récent."

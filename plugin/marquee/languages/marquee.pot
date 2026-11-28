@@ -7020,3 +7020,9 @@ msgstr ""
 
 msgid "Reply posted in your guestbook"
 msgstr ""
+
+msgid "Mix the names into the break music (for PulseMesh)"
+msgstr ""
+
+msgid "Phone audio apps like PulseMesh play their own copy of each audio file, so they miss names said over the break. With this on, the FPP plugin mixes the next names into the break music a song ahead, and everyone hears them. Names sent after that wait for the next break. Needs your own names break audio (First name at and Closing starts at) and FPP plugin 3.18 or newer."
+msgstr ""

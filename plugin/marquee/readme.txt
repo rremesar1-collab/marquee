@@ -5,7 +5,7 @@ Tags: christmas lights, xlights, fpp, remote falcon, light show
 Requires at least: 6.0
 Tested up to: 6.8
 Requires PHP: 7.4
-Stable tag: 0.20.14
+Stable tag: 0.20.15
 License: GPLv2 or later
 License URI: https://www.gnu.org/licenses/gpl-2.0.html
 
@@ -53,6 +53,10 @@ Yes. With the Marquee Festive theme the show sections use its look. With any oth
 Marquee → Settings → "Send feedback", or email support@alateka.com.
 
 == Changelog ==
+
+= 0.20.15 =
+* Names in Lights, Voice: "Mix the names into the break music (for PulseMesh)". Phone audio apps play their own copy of each audio file, so they missed names said over the break. With this on, the FPP plugin (3.18) mixes the next names into a copy of the break's music a song ahead and plays that, so speakers, FM and phones all hear them. Names sent after the file is made go up in the next break. Needs your own names break audio (First name at and Closing starts at).
+* Bundled FPP plugin 3.18.0.
 
 = 0.20.14 =
 * Guestbook: reply to messages from the Show Manager (Approve tab). Your reply shows under their message on the guestbook, labeled with your show's name. Replying to a waiting message approves it too. Messages from the last 3 days can get a reply, or have it changed. If the visitor's phone has your show's alerts on, it gets a buzz with your reply.
