@@ -250,7 +250,7 @@
 .mq-skin:not(#mq-0) .rr-gb-messages .rr-h, .mq-skin:not(#mq-0) .rr-gb-form .rr-h { font-size: clamp(19px, 1.4vw, 25px); margin-bottom: 12px; }
 .mq-skin:not(#mq-0) .rr-h__star .rr-icon { width: 26px; height: 26px; color: var(--gold); fill: rgba(247, 201, 90, .35); }
 .mq-skin:not(#mq-0) .rr-h__mail .rr-icon { width: 26px; height: 26px; color: var(--gold); }
-.mq-skin:not(#mq-0) .rr-gb-messages img { display: block; width: 100%; height: auto; min-height: 120px; border-radius: 10px; border: 1px solid rgba(150, 180, 255, .3); background: #0b1a3a; }
+.mq-skin:not(#mq-0) .rr-gb-messages img:not(.emoji):not(.wp-smiley) { display: block; width: 100%; height: auto; min-height: 120px; border-radius: 10px; border: 1px solid rgba(150, 180, 255, .3); background: #0b1a3a; }
 .mq-skin:not(#mq-0) .rr-gb-messages .rr-link { display: flex; margin-top: 10px; font-size: 14px; color: var(--gold); }
 .mq-skin:not(#mq-0) .rr-gb-form form { display: flex; flex-direction: column; gap: 8px; }
 .mq-skin:not(#mq-0) .rr-gb-form label { font: 700 13px var(--f-body); font-family: inherit; color: #ffe4a5; }
@@ -622,7 +622,7 @@
 @container mq (max-width: 540px) { .mq-skin:not(#mq-0) .rr-kids-teaser { flex-wrap: wrap; padding: 14px 16px; } .mq-skin:not(#mq-0) .rr-kids-teaser__go { width: 100%; text-align: center; } }
 .mq-skin:not(#mq-0) .rr-kids__intro { margin: -6px auto 20px; text-align: center; font-size: 16px; color: #f3ead8; }
 .mq-skin:not(#mq-0) .rr-kids__back { margin: 26px 0 0; text-align: center; }
-.mq-skin:not(#mq-0) img.wp-smiley { display: inline !important; width: 1em !important; height: 1em !important; max-width: 1em !important; margin: 0 .07em !important; vertical-align: -0.1em !important; border: 0 !important; background: none !important; padding: 0 !important; }
+.mq-skin:not(#mq-0) img.emoji, .mq-skin:not(#mq-0) img.wp-smiley { display: inline !important; width: 1em !important; height: 1em !important; max-width: 1em !important; min-height: 0 !important; border-radius: 0 !important; margin: 0 .07em !important; vertical-align: -0.1em !important; border: 0 !important; background: none !important; padding: 0 !important; }
 .mq-skin:not(#mq-0) .rr-gb-note--ok { display: flex; align-items: center; gap: 10px; }
 .mq-skin:not(#mq-0) .rr-gb-note--ok .rr-cicon { width: 28px; height: 28px; flex: none; }
 .mq-skin:not(#mq-0) .rr-color__thumb { max-width: 320px; }
