@@ -5,7 +5,7 @@ Tags: christmas lights, xlights, fpp, remote falcon, light show
 Requires at least: 6.0
 Tested up to: 6.8
 Requires PHP: 7.4
-Stable tag: 0.20.18
+Stable tag: 0.20.17
 License: GPLv2 or later
 License URI: https://www.gnu.org/licenses/gpl-2.0.html
 
@@ -53,9 +53,6 @@ Yes. With the Marquee Festive theme the show sections use its look. With any oth
 Marquee → Settings → "Send feedback", or email support@alateka.com.
 
 == Changelog ==
-
-= 0.20.18 =
-* Photo frame (Settings → Your home page → Photo frame): a "Take a Picture With the Lights" section. Visitors take or pick a photo and their phone puts your show's frame around it (string lights, "I visited (your show)", the year and your website), ready to save or share. The photo never leaves their phone.
 
 = 0.20.17 =
 * Weather: when a weather check fails, your site keeps showing the last good weather (up to 3 hours old) and tries again a minute later, instead of "Weather is temporarily unavailable". Each check also tries twice before giving up.

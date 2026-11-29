@@ -952,11 +952,6 @@ marquee_geo_row( $s );
 					<p class="mq__fine"><?php esc_html_e( 'A long list gets its own scroll bar, so it never takes over the page.', 'marquee' ); ?></p>
 				<?php marquee_pbox_end(); ?>
 
-				<?php marquee_pbox( 'frame', __( 'Photo frame', 'marquee' ), __( 'Visitors take a picture and get it back in your show’s frame to share', 'marquee' ), 'show_frame' ); ?>
-					<?php marquee_fields( array( 'frame_title', 'frame_line' ) ); ?>
-					<p class="mq__fine"><?php esc_html_e( 'The frame has Christmas lights around the edge, the words above, the year and your website. Everything happens on the visitor’s phone: their picture is never uploaded to your site.', 'marquee' ); ?></p>
-				<?php marquee_pbox_end(); ?>
-
 				<?php marquee_pbox( 'live', __( 'Live camera', 'marquee' ), __( 'Shows when you add a YouTube link', 'marquee' ) ); ?>
 					<?php marquee_fields( array( 'live_url', 'live_title', 'live_text' ) ); ?>
 				<?php marquee_pbox_end(); ?>

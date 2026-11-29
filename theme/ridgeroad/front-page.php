@@ -19,7 +19,6 @@ ridgeroad_part( 'weather' );
 <?php
 ridgeroad_part( 'playlist' );
 ridgeroad_part( 'live-cam' );
-ridgeroad_part( 'frame' );
 ridgeroad_part( 'visit' );
 ridgeroad_part( 'explore' );
 ridgeroad_part( 'showwall' );
