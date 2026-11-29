@@ -498,6 +498,7 @@
 .mq-skin:not(#mq-0) .rr-live__badge i { width: 9px; height: 9px; border-radius: 50%; background: #fff; animation: rr-pulse 1.4s ease-in-out infinite; }
 .mq-skin:not(#mq-0) .rr-live__text { margin: 14px 0 0; text-align: center; font-size: 16px; color: #f6e2d8; }
 .mq-skin:not(#mq-0) .rr-live__text small { display: block; margin-top: 4px; font-size: 13px; color: #e0c4b8; }
+.mq-skin:not(#mq-0) .rr-count[hidden] { display: none; }
 .mq-skin:not(#mq-0) .rr-count { margin: 22px auto 0; max-width: 900px; text-align: center; }
 .mq-skin:not(#mq-0) .rr-count__label { margin: 0 0 10px; font: 700 clamp(20px, 1.7vw, 28px)/1.2 "Libre Baskerville", Georgia, serif; font-family: inherit; color: #fbf290; }
 .mq-skin:not(#mq-0) .rr-count__tiles { display: flex; justify-content: center; gap: 14px; }

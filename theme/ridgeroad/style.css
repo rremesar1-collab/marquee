@@ -854,6 +854,7 @@ a.rr-sp__card:focus-visible { outline: 2px solid var(--gold); outline-offset: 4p
 .rr-live__text small { display: block; margin-top: 4px; font-size: 13px; color: #e0c4b8; }
 
 /* ---------- Countdown ---------- */
+.rr-count[hidden] { display: none; }
 .rr-count { margin: 22px auto 0; max-width: 900px; text-align: center; }
 .rr-count__label { margin: 0 0 10px; font: 700 clamp(20px, 1.7vw, 28px)/1.2 "Libre Baskerville", Georgia, serif; color: #fbf290; text-shadow: 0 0 10px rgba(255, 210, 80, .55), 0 2px 3px #000; }
 .rr-count__tiles { display: flex; justify-content: center; gap: 14px; }
