@@ -56,7 +56,6 @@ Marquee → Settings → "Send feedback", or email support@alateka.com.
 
 = 0.20.18 =
 * Photo frame (Settings → Your home page → Photo frame): a "Take a Picture With the Lights" section. Visitors take or pick a photo and their phone puts your show's frame around it (string lights, "I visited (your show)", the year and your website), ready to save or share. The photo never leaves their phone.
-* Your own frames: upload up to 6 frame pictures (PNG with a see-through window) in the Photo frame box. Visitors pick the one they like.
 
 = 0.20.17 =
 * Weather: when a weather check fails, your site keeps showing the last good weather (up to 3 hours old) and tries again a minute later, instead of "Weather is temporarily unavailable". Each check also tries twice before giving up.

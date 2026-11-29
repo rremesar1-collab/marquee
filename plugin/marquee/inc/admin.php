@@ -953,11 +953,8 @@ marquee_geo_row( $s );
 				<?php marquee_pbox_end(); ?>
 
 				<?php marquee_pbox( 'frame', __( 'Photo frame', 'marquee' ), __( 'Visitors take a picture and get it back in your show’s frame to share', 'marquee' ), 'show_frame' ); ?>
-					<?php marquee_fields( array( 'frame_title' ) ); ?>
-					<input type="hidden" name="frame_sent" value="1">
-					<?php marquee_media_field( 'frame_pics', __( 'Your own frames', 'marquee' ), __( 'Up to 6. Use PNG pictures with a see-through window in the middle, 1080 × 1350 or close to it. Visitors pick the one they like. With none, Marquee draws a frame for you.', 'marquee' ), array_filter( array_map( 'absint', explode( ',', (string) ridgeroad_mod( 'frame_pics' ) ) ) ), true ); ?>
-					<?php marquee_fields( array( 'frame_line' ) ); ?>
-					<p class="mq__fine"><?php esc_html_e( 'The frame Marquee draws has Christmas lights around the edge, the words above, the year and your website. Your own frames are used just as they are. Everything happens on the visitor’s phone: their picture is never uploaded to your site.', 'marquee' ); ?></p>
+					<?php marquee_fields( array( 'frame_title', 'frame_line' ) ); ?>
+					<p class="mq__fine"><?php esc_html_e( 'The frame has Christmas lights around the edge, the words above, the year and your website. Everything happens on the visitor’s phone: their picture is never uploaded to your site.', 'marquee' ); ?></p>
 				<?php marquee_pbox_end(); ?>
 
 				<?php marquee_pbox( 'live', __( 'Live camera', 'marquee' ), __( 'Shows when you add a YouTube link', 'marquee' ) ); ?>

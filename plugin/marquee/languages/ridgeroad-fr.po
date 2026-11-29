@@ -3590,6 +3590,3 @@ msgstr "Enregistrer la photo"
 
 msgid "Use another picture"
 msgstr "Utiliser une autre photo"
-
-msgid "Pick a frame"
-msgstr "Choisissez un cadre"
