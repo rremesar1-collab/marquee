@@ -1359,6 +1359,18 @@ img.emoji, img.wp-smiley { display: inline !important; width: 1em !important; he
 .rr-explore--two .rr-kids-teaser__text { flex: 1 1 200px; font-size: 15px; }
 .rr-kids-teaser--songs { background: linear-gradient(90deg, #02214d, #0a3a8a 45%, #3a0a5a); border-color: rgba(150, 190, 255, .7); box-shadow: 0 0 16px rgba(80, 140, 255, .45), 0 0 30px rgba(180, 80, 255, .2); }
 @media (max-width: 860px) { .rr-explore--two { grid-template-columns: 1fr; } }
+.rr-explore { max-width: none; }
+.rr-explore--n2 { grid-template-columns: repeat(2, 1fr); }
+.rr-explore--n3 { grid-template-columns: repeat(3, 1fr); }
+.rr-explore--n4 { grid-template-columns: repeat(4, 1fr); }
+.rr-xcard { display: flex; flex-direction: column; align-items: center; color: inherit; text-decoration: none; transition: transform .15s; }
+.rr-xcard:hover { color: inherit; transform: translateY(-3px); }
+.rr-xcard:focus-visible { outline: 3px solid #fff; outline-offset: 3px; }
+.rr-xcard__icon .rr-cicon { width: 46px; height: 46px; filter: drop-shadow(0 0 8px rgba(255, 200, 60, .6)); }
+.rr-xcard p { flex: 1; margin: 0 0 14px; }
+.rr-xcard__go { display: inline-block; padding: 8px 20px; border-radius: 999px; font: 800 15px var(--f-body); color: #3a1a00; background: linear-gradient(180deg, #ffd45c, #e3a52c); box-shadow: 0 0 12px rgba(255, 200, 60, .55); }
+@media (max-width: 860px) { .rr-explore--n3, .rr-explore--n4 { grid-template-columns: repeat(2, 1fr); } .rr-explore--n3 .rr-xcard:last-child { grid-column: 1 / -1; } }
+@media (max-width: 640px) { .rr-xcard { padding: 22px 10px 16px; } .rr-xcard h3 { font-size: 17px; } .rr-xcard p { font-size: 13.5px; line-height: 1.35; } .rr-xcard__go { font-size: 14px; padding: 7px 16px; } .rr-explore--n1 .rr-xcard p, .rr-explore--n3 .rr-xcard:last-child p { font-size: 14.5px; } }
 .rr-songs-page .rr-seq, .rr-songs-page .rr-vote { margin-top: 26px; }
 .rr-songs-page > .rr-seq:first-of-type, .rr-songs-page > .rr-vote:first-of-type { margin-top: 0; }
 

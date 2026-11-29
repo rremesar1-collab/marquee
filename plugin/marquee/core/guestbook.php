@@ -36,6 +36,48 @@ function ridgeroad_gb_page_id() {
 	return $id;
 }
 
+/** The guestbook has its own page (the home page shows a card for it). */
+function ridgeroad_gb_own_page() {
+	return ridgeroad_mod( 'gb_show' ) && ridgeroad_mod( 'gb_page' );
+}
+
+/** The page visitors read and sign the guestbook on (created on first use, slug "guestbook"). */
+function ridgeroad_gb_view_url() {
+	$id = (int) get_option( 'ridgeroad_guestbook_page' );
+	if ( ! $id || 'page' !== get_post_type( $id ) || 'trash' === get_post_status( $id ) ) {
+		$found = get_page_by_path( 'guestbook' );
+		$id    = ( $found && (int) $found->ID !== (int) get_option( 'ridgeroad_gb_page' ) ) ? (int) $found->ID : (int) wp_insert_post( array(
+			'post_type'      => 'page',
+			'post_status'    => 'publish',
+			'post_title'     => __( 'Guestbook', 'ridgeroad' ),
+			'post_name'      => 'guestbook',
+			'post_content'   => '',
+			'comment_status' => 'closed',
+			'ping_status'    => 'closed',
+		) );
+		if ( $id ) {
+			update_option( 'ridgeroad_guestbook_page', $id, true );
+		}
+	}
+	return $id ? get_permalink( $id ) : '';
+}
+
+/** Where the guestbook is: its own page, or the home page. */
+function ridgeroad_gb_where() {
+	$u = ridgeroad_gb_own_page() ? ridgeroad_gb_view_url() : '';
+	return $u ? $u : home_url( '/' );
+}
+
+/* Use the guestbook template for that page even if its address is changed. */
+add_filter( 'template_include', function ( $t ) {
+	$id = (int) get_option( 'ridgeroad_guestbook_page' );
+	if ( $id && is_page( $id ) ) {
+		$k = locate_template( 'page-guestbook.php' );
+		return $k ? $k : $t;
+	}
+	return $t;
+} );
+
 function ridgeroad_gb_wp() {
 	return 'rfpb' !== ridgeroad_mod( 'gb_source' );
 }
@@ -67,7 +109,7 @@ add_filter( 'pre_comment_approved', function ( $approved, $data ) {
 /* After signing, go back to the guestbook with a thank-you. */
 add_filter( 'comment_post_redirect', function ( $loc, $comment ) {
 	if ( (int) $comment->comment_post_ID === (int) get_option( 'ridgeroad_gb_page' ) ) {
-		return add_query_arg( 'gb', 'thanks', home_url( '/' ) ) . '#guestbook';
+		return add_query_arg( 'gb', 'thanks', ridgeroad_gb_where() ) . '#guestbook';
 	}
 	return $loc;
 }, 10, 2 );
@@ -77,7 +119,7 @@ add_filter( 'wp_die_handler', function ( $h ) {
 	if ( ridgeroad_is_gb_post() ) {
 		return function ( $message ) {
 			$msg = is_wp_error( $message ) ? $message->get_error_message() : wp_strip_all_tags( (string) $message );
-			wp_safe_redirect( add_query_arg( array( 'gb' => 'error', 'gbmsg' => rawurlencode( substr( $msg, 0, 160 ) ) ), home_url( '/' ) ) . '#guestbook' );
+			wp_safe_redirect( add_query_arg( array( 'gb' => 'error', 'gbmsg' => rawurlencode( substr( $msg, 0, 160 ) ) ), ridgeroad_gb_where() ) . '#guestbook' );
 			exit;
 		};
 	}
@@ -147,7 +189,7 @@ function ridgeroad_gb_reply( $cid, $text ) {
 					'title' => sprintf( __( '%s replied to you', 'ridgeroad' ), $show ),
 					'body'  => mb_substr( $text, 0, 170 ),
 					'tag'   => 'gb-' . (int) $cid,
-					'url'   => home_url( '/' ) . '#guestbook',
+					'url'   => ridgeroad_gb_where() . '#guestbook',
 					'ttl'   => DAY_IN_SECONDS,
 				) );
 			}

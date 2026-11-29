@@ -1001,7 +1001,7 @@ marquee_geo_row( $s );
 				<?php marquee_pbox_end(); ?>
 
 				<?php marquee_pbox( 'guestbook', __( 'Guestbook', 'marquee' ), __( 'Visitors leave messages; each one waits for your OK in WordPress → Comments', 'marquee' ), 'gb_show' ); ?>
-					<?php marquee_fields( array( 'gb_title', 'gb_eyebrow', 'gb_intro', 'gb_count', 'gb_source', 'gb_site_key', 'guestbook_url' ) ); ?>
+					<?php marquee_fields( array( 'gb_page', 'gb_title', 'gb_eyebrow', 'gb_intro', 'gb_count', 'gb_source', 'gb_site_key', 'guestbook_url' ) ); ?>
 					<h4><?php esc_html_e( 'Stop spam (optional)', 'marquee' ); ?></h4>
 					<?php marquee_fields( array( 'gb_ts_site', 'gb_ts_secret' ) ); ?>
 				<?php marquee_pbox_end(); ?>

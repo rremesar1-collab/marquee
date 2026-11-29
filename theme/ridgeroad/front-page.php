@@ -24,7 +24,9 @@ ridgeroad_part( 'visit' );
 ridgeroad_part( 'explore' );
 ridgeroad_part( 'showwall' );
 ridgeroad_part( 'stats' );
-ridgeroad_part( 'guestbook' );
+if ( ! ( function_exists( 'ridgeroad_gb_own_page' ) && ridgeroad_gb_own_page() ) ) { // on its own page, the Guestbook card links to it
+	ridgeroad_part( 'guestbook' );
+}
 ridgeroad_part( 'sponsors' );
 ?>
 

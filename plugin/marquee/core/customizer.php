@@ -176,6 +176,7 @@ function ridgeroad_defaults( $fresh = false ) {
 		'facts_fav_title'   => __( 'Fan Favorites', 'ridgeroad' ),
 		// Guestbook (RF Page Builder).
 		'gb_show'           => 1,
+		'gb_page'           => 0,   // the guestbook on its own page; the home page shows a card for it
 		'gb_source'         => 'wordpress',
 		'gb_site_key'       => '',
 		'gb_eyebrow'        => __( 'A message from your family to ours', 'ridgeroad' ),
@@ -582,6 +583,7 @@ function ridgeroad_customize_fields( $add, $image ) {
 		'choices'     => array( 'wordpress' => __( 'WordPress (I approve every message first)', 'ridgeroad' ), 'rfpb' => __( 'RF Page Builder (posts right away)', 'ridgeroad' ) ),
 		'description' => __( 'With WordPress, new messages wait in Comments → Pending until you approve them.', 'ridgeroad' ),
 	) );
+	$add( 'gb_page', 'rr_guestbook', __( 'Give the guestbook its own page', 'ridgeroad' ), 'checkbox', array( 'description' => __( 'The home page shows a Guestbook card that opens it. This makes the home page shorter.', 'ridgeroad' ) ) );
 	$add( 'gb_eyebrow', 'rr_guestbook', __( 'Small line above the title', 'ridgeroad' ) );
 	$add( 'gb_title', 'rr_guestbook', __( 'Title', 'ridgeroad' ) );
 	$add( 'gb_intro', 'rr_guestbook', __( 'Intro text', 'ridgeroad' ), 'textarea' );

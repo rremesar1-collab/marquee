@@ -97,6 +97,9 @@ if ( ! function_exists( 'ridgeroad_guestbook_url' ) ) {
 		if ( $u ) {
 			return $u;
 		}
+		if ( function_exists( 'ridgeroad_gb_own_page' ) && ridgeroad_gb_own_page() ) {
+			return ridgeroad_gb_view_url();
+		}
 		if ( ridgeroad_mod( 'gb_show' ) && ridgeroad_mod( 'gb_site_key' ) ) {
 			return home_url( '/#guestbook' );
 		}
