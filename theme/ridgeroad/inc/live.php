@@ -317,6 +317,9 @@ function ridgeroad_weather_raw() {
 			}
 		}
 	}
+	if ( ! $data ) {
+		$data = ridgeroad_weather_nws(); // US shows: the National Weather Service, in the same shape
+	}
 	if ( $data ) {
 		set_transient( $key, $data, 600 );
 		update_option( 'ridgeroad_wx_last', array( 't' => time(), 'sig' => $sig, 'd' => $data ), false );
@@ -331,6 +334,91 @@ function ridgeroad_weather_raw() {
 	}
 	set_transient( $key, array(), 120 ); // Brief back-off.
 	return array();
+}
+
+/**
+ * Backup weather for US shows: the National Weather Service's hourly forecast (free, no key), turned into
+ * the same shape as Open-Meteo's answer so the page looks the same. "Now" is the current hour's forecast.
+ * Returns null outside the US or when it can't be reached.
+ */
+function ridgeroad_weather_nws() {
+	if ( get_transient( 'ridgeroad_wx_nws_no' ) ) {
+		return null;
+	}
+	$ua  = array( 'User-Agent' => 'Marquee (' . home_url() . ')', 'Accept' => 'application/geo+json' );
+	$sig = sprintf( '%.4f,%.4f', RIDGEROAD_LAT, RIDGEROAD_LON );
+	$pt  = get_option( 'ridgeroad_wx_nws_pt' );
+	if ( ! is_array( $pt ) || ( $pt['sig'] ?? '' ) !== $sig || empty( $pt['url'] ) ) {
+		$r = wp_remote_get( 'https://api.weather.gov/points/' . $sig, array( 'timeout' => 6, 'headers' => $ua ) );
+		$j = is_wp_error( $r ) ? null : json_decode( wp_remote_retrieve_body( $r ), true );
+		if ( 404 === (int) wp_remote_retrieve_response_code( $r ) ) {
+			set_transient( 'ridgeroad_wx_nws_no', 1, DAY_IN_SECONDS ); // not a US location
+			return null;
+		}
+		if ( empty( $j['properties']['forecastHourly'] ) ) {
+			return null;
+		}
+		$pt = array( 'sig' => $sig, 'url' => esc_url_raw( $j['properties']['forecastHourly'] ) );
+		update_option( 'ridgeroad_wx_nws_pt', $pt, false );
+	}
+	$metric = ridgeroad_metric();
+	$r      = wp_remote_get( add_query_arg( 'units', $metric ? 'si' : 'us', $pt['url'] ), array( 'timeout' => 8, 'headers' => $ua ) );
+	$j      = is_wp_error( $r ) || 200 !== (int) wp_remote_retrieve_response_code( $r ) ? null : json_decode( wp_remote_retrieve_body( $r ), true );
+	$ps     = isset( $j['properties']['periods'] ) && is_array( $j['properties']['periods'] ) ? $j['properties']['periods'] : array();
+	if ( ! $ps ) {
+		return null;
+	}
+	$tz = ridgeroad_tz();
+	$h  = array( 'time' => array(), 'temperature_2m' => array(), 'precipitation_probability' => array(), 'weather_code' => array(), 'is_day' => array() );
+	$cur = null;
+	foreach ( array_slice( $ps, 0, 36 ) as $p ) {
+		$start = strtotime( (string) ( $p['startTime'] ?? '' ) );
+		if ( ! $start ) {
+			continue;
+		}
+		$code = ridgeroad_wx_nws_code( (string) ( $p['shortForecast'] ?? '' ) );
+		$h['time'][]                      = wp_date( 'Y-m-d\TH:i', $start, $tz );
+		$h['temperature_2m'][]            = (float) $p['temperature'];
+		$h['precipitation_probability'][] = (int) ( $p['probabilityOfPrecipitation']['value'] ?? 0 );
+		$h['weather_code'][]              = $code;
+		$h['is_day'][]                    = ! empty( $p['isDaytime'] ) ? 1 : 0;
+		if ( null === $cur && $start + HOUR_IN_SECONDS > time() ) {
+			$temp = (float) $p['temperature'];
+			preg_match_all( '/\d+(?:\.\d+)?/', (string) ( $p['windSpeed'] ?? '0' ), $mq_w );   // "5 to 10 mph": the higher one
+			$wind = $mq_w[0] ? (float) max( array_map( 'floatval', $mq_w[0] ) ) : 0.0;
+			$cur  = array(
+				'temperature_2m'       => $temp,
+				'apparent_temperature' => ridgeroad_wx_feels( $temp, $wind, $metric ),
+				'relative_humidity_2m' => (float) ( $p['relativeHumidity']['value'] ?? 0 ),
+				'wind_speed_10m'       => $wind,
+				'weather_code'         => $code,
+				'is_day'               => ! empty( $p['isDaytime'] ) ? 1 : 0,
+				'precipitation'        => 0,
+			);
+		}
+	}
+	return $cur ? array( 'current' => $cur, 'hourly' => $h, 'source' => 'nws' ) : null;
+}
+
+/** The NWS forecast words ("Chance Rain Showers") as the weather codes the page uses. */
+function ridgeroad_wx_nws_code( $t ) {
+	$t = strtolower( $t );
+	foreach ( array( 'thunder' => 95, 'snow' => 71, 'flurr' => 71, 'sleet' => 66, 'freezing' => 66, 'ice' => 66, 'drizzle' => 51, 'rain' => 61, 'shower' => 61, 'fog' => 45, 'haze' => 45, 'smoke' => 45, 'partly' => 2, 'mostly sunny' => 1, 'mostly clear' => 1, 'cloudy' => 3, 'overcast' => 3, 'sunny' => 0, 'clear' => 0, 'fair' => 0 ) as $w => $c ) {
+		if ( false !== strpos( $t, $w ) ) {
+			return $c;
+		}
+	}
+	return 2;
+}
+
+/** "Feels like": the wind chill when it's cold and windy, otherwise the temperature. */
+function ridgeroad_wx_feels( $temp, $wind, $metric ) {
+	$f   = $metric ? $temp * 9 / 5 + 32 : $temp;
+	$mph = $metric ? $wind / 1.609 : $wind;
+	if ( $f <= 50 && $mph >= 3 ) {
+		$f = 35.74 + 0.6215 * $f - 35.75 * pow( $mph, 0.16 ) + 0.4275 * $f * pow( $mph, 0.16 );
+	}
+	return $metric ? ( $f - 32 ) * 5 / 9 : $f;
 }
 
 /** The weather words in the visitor's language. */

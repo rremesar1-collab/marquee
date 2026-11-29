@@ -21,7 +21,6 @@ function marquee_defaults() {
 		'tz'         => wp_timezone_string(),
 		'nws_office' => '',   // National Weather Service office (e.g. HUN), from the address lookup
 		'units'      => 'us',   // us = °F / mph, metric = °C / km/h
-		'wx_key'     => '',     // a paid Open-Meteo API key (optional): their customers' servers, steadier than the free ones
 		'rf_token'   => '',
 		'rf_secret'  => '',
 		'names_key'  => '',
@@ -127,7 +126,6 @@ function marquee_save( $in ) {
 		'tz'         => in_array( $txt( 'tz', 60 ), timezone_identifiers_list(), true ) ? $txt( 'tz', 60 ) : $cur['tz'],
 		'nws_office' => isset( $in['nws_office'] ) ? strtoupper( substr( preg_replace( '/[^A-Za-z]/', '', wp_unslash( $in['nws_office'] ) ), 0, 3 ) ) : $cur['nws_office'],
 		'units'      => ( isset( $in['units'] ) && 'metric' === $in['units'] ) ? 'metric' : ( isset( $in['units'] ) ? 'us' : $cur['units'] ),
-		'wx_key'     => isset( $in['wx_key'] ) ? preg_replace( '/[^A-Za-z0-9_\-]/', '', wp_unslash( (string) $in['wx_key'] ) ) : (string) ( $cur['wx_key'] ?? '' ),
 		'rf_token'   => ( isset( $in['rf_token'] ) && '••••••••' === $in['rf_token'] ) ? $cur['rf_token'] : $txt( 'rf_token', 200 ),
 		'rf_secret'  => ( isset( $in['rf_secret'] ) && '' !== $in['rf_secret'] && '••••••••' !== $in['rf_secret'] ) ? $txt( 'rf_secret', 200 ) : $cur['rf_secret'],
 		'names_key'  => $cur['names_key'],
@@ -584,18 +582,6 @@ add_filter( 'ridgeroad_name_greetings', function ( $std ) {
 	}
 	return $out;
 } );
-
-/* A paid Open-Meteo key, when the show has one (Settings → Your home page → Weather). */
-add_filter( 'ridgeroad_wx_key', function ( $k ) {
-	$mine = (string) ( marquee_get()['wx_key'] ?? '' );
-	return '' !== $mine ? $mine : $k;
-} );
-/* A new key: fetch the weather again right away. */
-add_action( 'update_option_marquee', function ( $old, $new ) {
-	if ( ( $old['wx_key'] ?? '' ) !== ( $new['wx_key'] ?? '' ) ) {
-		delete_transient( 'ridgeroad_wx_v1' );
-	}
-}, 10, 2 );
 
 /** The waits a show can pick, in hours, for "Then they wait" (names from one phone). */
 function marquee_wait_choices() {

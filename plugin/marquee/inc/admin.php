@@ -945,7 +945,6 @@ marquee_geo_row( $s );
 				<?php marquee_pbox( 'weather', __( 'Weather', 'marquee' ), __( 'Weather now, tonight hour by hour, and the radar', 'marquee' ) ); ?>
 					<?php marquee_field( 'show_radar' ); ?>
 					<p class="mq__fine"><?php esc_html_e( 'The weather is for your show’s address in Show details.', 'marquee' ); ?></p>
-					<p><label for="mq-wxkey"><?php esc_html_e( 'Open-Meteo API key (optional)', 'marquee' ); ?></label><input id="mq-wxkey" name="wx_key" type="text" autocomplete="off" spellcheck="false" value="<?php echo esc_attr( (string) ( $s['wx_key'] ?? '' ) ); ?>"><small><?php esc_html_e( 'The weather comes from Open-Meteo’s free service. With a paid Open-Meteo plan (open-meteo.com/en/pricing), paste your key here and the weather comes from their customer servers instead: same look, steadier. If a check ever fails, your site keeps showing the last good weather for up to 3 hours.', 'marquee' ); ?></small></p>
 				<?php marquee_pbox_end(); ?>
 
 				<?php marquee_pbox( 'playlist', __( 'Tonight’s Playlist', 'marquee' ), __( 'Your Remote Falcon song list, with the song playing now lit up', 'marquee' ), 'show_playlist' ); ?>

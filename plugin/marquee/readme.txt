@@ -56,7 +56,7 @@ Marquee → Settings → "Send feedback", or email support@alateka.com.
 
 = 0.20.17 =
 * Weather: when a weather check fails, your site keeps showing the last good weather (up to 3 hours old) and tries again a minute later, instead of "Weather is temporarily unavailable". Each check also tries twice before giving up.
-* Weather: an optional Open-Meteo API key (Your home page → Weather). With a paid Open-Meteo plan, the weather comes from their customer servers: same look, steadier.
+* Weather: US shows get a backup source. If Open-Meteo can't be reached, the weather comes from the National Weather Service instead (free, no key), with the same look.
 
 = 0.20.16 =
 * Guestbook: an emoji in a message (like a heart) no longer leaves a big gap in the text. It was sized like a photo.
