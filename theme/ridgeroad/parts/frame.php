@@ -22,6 +22,8 @@ wp_localize_script( 'ridgeroad-frame', 'RRFrame', array(
 		? sprintf( __( 'Halloween %s', 'ridgeroad' ), wp_date( 'Y' ) )
 		/* translators: %s: the year, like 2026 */
 		: sprintf( __( 'Christmas %s', 'ridgeroad' ), wp_date( 'Y' ) ),
+	'logo'  => get_theme_mod( 'custom_logo' ) ? (string) wp_get_attachment_image_url( (int) get_theme_mod( 'custom_logo' ), 'large' ) : '',
+	'own'   => '' !== trim( (string) ridgeroad_mod( 'frame_line' ) ),
 	'site'  => preg_replace( '#^https?://(www\.)?#', '', untrailingslashit( home_url() ) ),
 	'file'  => sanitize_title( $rr_show ) . '-' . wp_date( 'Y' ) . '.jpg',
 	'share' => $rr_line,
