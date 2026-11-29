@@ -4634,3 +4634,6 @@ msgstr ""
 
 msgid "Use another picture"
 msgstr ""
+
+msgid "Pick a frame"
+msgstr ""

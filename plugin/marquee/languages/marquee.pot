@@ -7056,3 +7056,12 @@ msgstr ""
 
 msgid "Visitors put your show’s frame around their picture (Marquee → Settings → Home page → Photo frame)."
 msgstr ""
+
+msgid "Your own frames"
+msgstr ""
+
+msgid "Up to 6. Use PNG pictures with a see-through window in the middle, 1080 × 1350 or close to it. Visitors pick the one they like. With none, Marquee draws a frame for you."
+msgstr ""
+
+msgid "The frame Marquee draws has Christmas lights around the edge, the words above, the year and your website. Your own frames are used just as they are. Everything happens on the visitor’s phone: their picture is never uploaded to your site."
+msgstr ""

@@ -14,9 +14,22 @@ $rr_show = wp_specialchars_decode( get_bloginfo( 'name' ), ENT_QUOTES );
 $rr_line = trim( (string) ridgeroad_mod( 'frame_line' ) );
 /* translators: %s: the show's name */
 $rr_line = '' !== $rr_line ? $rr_line : sprintf( __( 'I visited %s', 'ridgeroad' ), $rr_show );
+// the owner's own frames: visitors pick one
+$rr_frames = array();
+foreach ( array_filter( array_map( 'absint', explode( ',', (string) ridgeroad_mod( 'frame_pics' ) ) ) ) as $rr_id ) {
+	$rr_u = wp_get_attachment_image_url( $rr_id, 'full' );
+	if ( $rr_u ) {
+		$rr_frames[] = array(
+			'u' => $rr_u,
+			's' => (string) wp_get_attachment_image_url( $rr_id, 'medium' ),
+			't' => wp_specialchars_decode( get_the_title( $rr_id ), ENT_QUOTES ),
+		);
+	}
+}
 wp_enqueue_script( 'ridgeroad-frame', RR_FEAT_URL . 'assets/js/frame.js', array(), RIDGEROAD_VERSION . '.' . (int) @filemtime( RR_FEAT_DIR . 'assets/js/frame.js' ), true );
 wp_localize_script( 'ridgeroad-frame', 'RRFrame', array(
 	'line'  => $rr_line,
+	'frames' => $rr_frames,
 	'year'  => 'halloween' === ridgeroad_mod( 'count_to' )
 		/* translators: %s: the year, like 2026 */
 		? sprintf( __( 'Halloween %s', 'ridgeroad' ), wp_date( 'Y' ) )
@@ -47,6 +60,16 @@ wp_localize_script( 'ridgeroad-frame', 'RRFrame', array(
 		</div>
 		<div class="rr-photo__done" data-rr-frame-done hidden>
 			<img class="rr-photo__img" data-rr-frame-img alt="<?php esc_attr_e( 'Your picture in the Christmas frame', 'ridgeroad' ); ?>">
+			<?php if ( count( $rr_frames ) > 1 ) : ?>
+				<div class="rr-photo__choose" role="group" aria-labelledby="rr-frame-pick">
+					<p id="rr-frame-pick" class="rr-photo__choose-h"><?php esc_html_e( 'Pick a frame', 'ridgeroad' ); ?></p>
+					<div class="rr-photo__frames">
+						<?php foreach ( $rr_frames as $rr_i => $rr_f ) : ?>
+							<button type="button" class="rr-photo__fr" data-rr-frame-pick="<?php echo (int) $rr_i; ?>" aria-pressed="<?php echo 0 === $rr_i ? 'true' : 'false'; ?>"><img src="<?php echo esc_url( $rr_f['s'] ? $rr_f['s'] : $rr_f['u'] ); ?>" alt="" loading="lazy"><span><?php echo esc_html( $rr_f['t'] ); ?></span></button>
+						<?php endforeach; ?>
+					</div>
+				</div>
+			<?php endif; ?>
 			<p class="rr-photo__btns">
 				<button type="button" class="rr-btn rr-btn--gold" data-rr-frame-share hidden><?php esc_html_e( 'Share', 'ridgeroad' ); ?></button>
 				<a class="rr-btn rr-btn--ghost" data-rr-frame-save download><?php esc_html_e( 'Save the picture', 'ridgeroad' ); ?></a>

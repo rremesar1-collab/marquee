@@ -116,6 +116,7 @@ function ridgeroad_defaults( $fresh = false ) {
 		'show_frame'        => 0,
 		'frame_title'       => __( 'Take a Picture With the Lights', 'ridgeroad' ),
 		'frame_line'        => '',   // the words on the frame; empty = "I visited (your show's name)"
+		'frame_pics'        => '',   // the owner's own frames (picture ids, comma separated); visitors pick one
 		// Visitor tips.
 		'tips_title'        => __( 'Before You Visit', 'ridgeroad' ),
 		'tip1_icon'         => 'car',
