@@ -5558,3 +5558,9 @@ msgstr "Mixer les noms dans la musique de la pause (pour PulseMesh)"
 
 msgid "Phone audio apps like PulseMesh play their own copy of each audio file, so they miss names said over the break. With this on, the FPP plugin mixes the next names into the break music a song ahead, and everyone hears them. Names sent after that wait for the next break. Needs your own names break audio (First name at and Closing starts at) and FPP plugin 3.18 or newer."
 msgstr "Les applis audio pour téléphone comme PulseMesh lisent leur propre copie de chaque fichier audio : elles n’entendent donc pas les noms dits par-dessus la pause. Avec cette option, le plugin FPP mixe les prochains noms dans la musique de la pause une chanson à l’avance, et tout le monde les entend. Les noms envoyés ensuite attendent la pause suivante. Nécessite votre propre audio de pause des noms (Premier prénom à et La conclusion commence à) et le plugin FPP 3.18 ou plus récent."
+
+msgid "Open-Meteo API key (optional)"
+msgstr "Clé API Open-Meteo (facultatif)"
+
+msgid "The weather comes from Open-Meteo’s free service. With a paid Open-Meteo plan (open-meteo.com/en/pricing), paste your key here and the weather comes from their customer servers instead: same look, steadier. If a check ever fails, your site keeps showing the last good weather for up to 3 hours."
+msgstr "La météo vient du service gratuit d’Open-Meteo. Avec un forfait payant Open-Meteo (open-meteo.com/en/pricing), collez votre clé ici et la météo vient de leurs serveurs clients : même apparence, plus fiable. Si une vérification échoue, votre site continue d’afficher la dernière bonne météo jusqu’à 3 heures."

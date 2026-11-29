@@ -301,18 +301,36 @@ function ridgeroad_weather_raw() {
 		'timezone'         => ridgeroad_tz()->getName(),
 		'forecast_days'    => 2,
 	), 'https://api.open-meteo.com/v1/forecast' );
-	$r = wp_remote_get( $url, array( 'timeout' => 9 ) );
-	if ( is_wp_error( $r ) || 200 !== wp_remote_retrieve_response_code( $r ) ) {
-		set_transient( $key, array(), 120 ); // Brief back-off.
-		return array();
+	// the place and units this weather is for: a saved copy is only used for the same ones
+	$sig = md5( RIDGEROAD_LAT . '|' . RIDGEROAD_LON . '|' . ( ridgeroad_metric() ? 'm' : 'us' ) );
+	// a paid Open-Meteo key (Settings, Marquee): their customers' servers first, the free ones if the key fails
+	$api  = trim( (string) apply_filters( 'ridgeroad_wx_key', '' ) );
+	$urls = $api ? array( add_query_arg( 'apikey', rawurlencode( $api ), str_replace( 'https://api.open-meteo.com/', 'https://customer-api.open-meteo.com/', $url ) ), $url ) : array( $url, $url );
+	$data = null;
+	foreach ( $urls as $i => $u ) {
+		$r = wp_remote_get( $u, array( 'timeout' => $i ? 6 : 9 ) );
+		if ( ! is_wp_error( $r ) && 200 === wp_remote_retrieve_response_code( $r ) ) {
+			$d = json_decode( wp_remote_retrieve_body( $r ), true );
+			if ( is_array( $d ) && ! empty( $d['current'] ) ) {
+				$data = $d;
+				break;
+			}
+		}
 	}
-	$data = json_decode( wp_remote_retrieve_body( $r ), true );
-	if ( ! is_array( $data ) || empty( $data['current'] ) ) {
-		set_transient( $key, array(), 120 );
-		return array();
+	if ( $data ) {
+		set_transient( $key, $data, 600 );
+		update_option( 'ridgeroad_wx_last', array( 't' => time(), 'sig' => $sig, 'd' => $data ), false );
+		return $data;
 	}
-	set_transient( $key, $data, 600 );
-	return $data;
+	// a hiccup: keep showing the last good weather (up to 3 hours old) and try again in a minute,
+	// instead of "Weather is temporarily unavailable"
+	$last = get_option( 'ridgeroad_wx_last' );
+	if ( is_array( $last ) && ( $last['sig'] ?? '' ) === $sig && time() - (int) $last['t'] < 3 * HOUR_IN_SECONDS && ! empty( $last['d']['current'] ) ) {
+		set_transient( $key, $last['d'], 60 );
+		return $last['d'];
+	}
+	set_transient( $key, array(), 120 ); // Brief back-off.
+	return array();
 }
 
 /** The weather words in the visitor's language. */

@@ -7026,3 +7026,9 @@ msgstr ""
 
 msgid "Phone audio apps like PulseMesh play their own copy of each audio file, so they miss names said over the break. With this on, the FPP plugin mixes the next names into the break music a song ahead, and everyone hears them. Names sent after that wait for the next break. Needs your own names break audio (First name at and Closing starts at) and FPP plugin 3.18 or newer."
 msgstr ""
+
+msgid "Open-Meteo API key (optional)"
+msgstr ""
+
+msgid "The weather comes from Open-Meteo’s free service. With a paid Open-Meteo plan (open-meteo.com/en/pricing), paste your key here and the weather comes from their customer servers instead: same look, steadier. If a check ever fails, your site keeps showing the last good weather for up to 3 hours."
+msgstr ""

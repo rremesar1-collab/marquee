@@ -5,7 +5,7 @@ Tags: christmas lights, xlights, fpp, remote falcon, light show
 Requires at least: 6.0
 Tested up to: 6.8
 Requires PHP: 7.4
-Stable tag: 0.20.16
+Stable tag: 0.20.17
 License: GPLv2 or later
 License URI: https://www.gnu.org/licenses/gpl-2.0.html
 
@@ -53,6 +53,10 @@ Yes. With the Marquee Festive theme the show sections use its look. With any oth
 Marquee → Settings → "Send feedback", or email support@alateka.com.
 
 == Changelog ==
+
+= 0.20.17 =
+* Weather: when a weather check fails, your site keeps showing the last good weather (up to 3 hours old) and tries again a minute later, instead of "Weather is temporarily unavailable". Each check also tries twice before giving up.
+* Weather: an optional Open-Meteo API key (Your home page → Weather). With a paid Open-Meteo plan, the weather comes from their customer servers: same look, steadier.
 
 = 0.20.16 =
 * Guestbook: an emoji in a message (like a heart) no longer leaves a big gap in the text. It was sized like a photo.
