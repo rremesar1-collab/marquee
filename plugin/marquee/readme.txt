@@ -56,6 +56,7 @@ Marquee → Settings → "Send feedback", or email support@alateka.com.
 
 = 0.20.17 =
 * Weather: when a weather check fails, your site keeps showing the last good weather (up to 3 hours old) and tries again a minute later, instead of "Weather is temporarily unavailable". Each check also tries twice before giving up.
+* Social media: a new last step in the Facebook setup, "Switch your Meta app to Live". New Meta apps start in Development mode, where only the app's owner can see what Marquee posts. Connected sites get the same steps under "You can see the posts but nobody else can?".
 * Weather: US shows get a backup source. If Open-Meteo can't be reached, the weather comes from the National Weather Service instead (free, no key), with the same look.
 
 = 0.20.16 =

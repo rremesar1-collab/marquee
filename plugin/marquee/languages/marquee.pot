@@ -7032,3 +7032,12 @@ msgstr ""
 
 msgid "The weather comes from Open-Meteo’s free service. With a paid Open-Meteo plan (open-meteo.com/en/pricing), paste your key here and the weather comes from their customer servers instead: same look, steadier. If a check ever fails, your site keeps showing the last good weather for up to 3 hours."
 msgstr ""
+
+msgid "Switch your Meta app to Live (important)"
+msgstr ""
+
+msgid "You can see the posts but nobody else can?"
+msgstr ""
+
+msgid "New Meta apps start in Development mode, and then only you can see what Marquee posts. In your app: App settings → Basic, fill in App domains (your site’s domain, like myshow.com), Privacy policy URL and Data deletion instructions URL (your site’s published privacy page works for both; WordPress makes one in Settings → Privacy), a Category and an App icon. At the bottom, + Add platform → Website, with your site’s address (without it, Facebook drops the App domain when you save). Save, then flip App Mode at the top from Development to Live. Posts made before that show up for everyone once it’s Live."
+msgstr ""

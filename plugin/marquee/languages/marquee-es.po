@@ -5564,3 +5564,12 @@ msgstr "Clave de API de Open-Meteo (opcional)"
 
 msgid "The weather comes from Open-Meteo’s free service. With a paid Open-Meteo plan (open-meteo.com/en/pricing), paste your key here and the weather comes from their customer servers instead: same look, steadier. If a check ever fails, your site keeps showing the last good weather for up to 3 hours."
 msgstr "El clima viene del servicio gratuito de Open-Meteo. Con un plan pagado de Open-Meteo (open-meteo.com/en/pricing), pega tu clave aquí y el clima viene de sus servidores para clientes: el mismo aspecto, más estable. Si alguna consulta falla, tu sitio sigue mostrando el último clima bueno hasta por 3 horas."
+
+msgid "Switch your Meta app to Live (important)"
+msgstr "Cambia tu app de Meta a Live (importante)"
+
+msgid "You can see the posts but nobody else can?"
+msgstr "¿Tú ves las publicaciones pero nadie más?"
+
+msgid "New Meta apps start in Development mode, and then only you can see what Marquee posts. In your app: App settings → Basic, fill in App domains (your site’s domain, like myshow.com), Privacy policy URL and Data deletion instructions URL (your site’s published privacy page works for both; WordPress makes one in Settings → Privacy), a Category and an App icon. At the bottom, + Add platform → Website, with your site’s address (without it, Facebook drops the App domain when you save). Save, then flip App Mode at the top from Development to Live. Posts made before that show up for everyone once it’s Live."
+msgstr "Las apps nuevas de Meta empiezan en modo Development, y así solo tú ves lo que publica Marquee. En tu app: App settings → Basic, completa App domains (el dominio de tu sitio, como myshow.com), Privacy policy URL y Data deletion instructions URL (la página de privacidad publicada de tu sitio sirve para las dos; WordPress crea una en Ajustes → Privacidad), una Category y un App icon. Abajo, + Add platform → Website, con la dirección de tu sitio (sin eso, Facebook borra el App domain al guardar). Guarda y cambia App Mode arriba de Development a Live. Lo publicado antes aparece para todos en cuanto esté en Live."

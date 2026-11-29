@@ -5564,3 +5564,12 @@ msgstr "Clé API Open-Meteo (facultatif)"
 
 msgid "The weather comes from Open-Meteo’s free service. With a paid Open-Meteo plan (open-meteo.com/en/pricing), paste your key here and the weather comes from their customer servers instead: same look, steadier. If a check ever fails, your site keeps showing the last good weather for up to 3 hours."
 msgstr "La météo vient du service gratuit d’Open-Meteo. Avec un forfait payant Open-Meteo (open-meteo.com/en/pricing), collez votre clé ici et la météo vient de leurs serveurs clients : même apparence, plus fiable. Si une vérification échoue, votre site continue d’afficher la dernière bonne météo jusqu’à 3 heures."
+
+msgid "Switch your Meta app to Live (important)"
+msgstr "Passez votre app Meta en Live (important)"
+
+msgid "You can see the posts but nobody else can?"
+msgstr "Vous voyez les publications mais personne d’autre ?"
+
+msgid "New Meta apps start in Development mode, and then only you can see what Marquee posts. In your app: App settings → Basic, fill in App domains (your site’s domain, like myshow.com), Privacy policy URL and Data deletion instructions URL (your site’s published privacy page works for both; WordPress makes one in Settings → Privacy), a Category and an App icon. At the bottom, + Add platform → Website, with your site’s address (without it, Facebook drops the App domain when you save). Save, then flip App Mode at the top from Development to Live. Posts made before that show up for everyone once it’s Live."
+msgstr "Les nouvelles apps Meta démarrent en mode Development : vous seul voyez alors ce que Marquee publie. Dans votre app : App settings → Basic, remplissez App domains (le domaine de votre site, comme myshow.com), Privacy policy URL et Data deletion instructions URL (la page de confidentialité publiée de votre site convient pour les deux ; WordPress en crée une dans Réglages → Confidentialité), une Category et une App icon. En bas, + Add platform → Website, avec l’adresse de votre site (sans cela, Facebook efface l’App domain à l’enregistrement). Enregistrez, puis passez App Mode en haut de Development à Live. Les publications faites avant deviennent visibles pour tous dès que c’est Live."
