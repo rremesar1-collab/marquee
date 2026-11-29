@@ -3540,3 +3540,53 @@ msgstr "%s vous a répondu"
 
 msgid "Type a reply of up to 300 characters."
 msgstr "Écrivez une réponse de 300 caractères maximum."
+
+msgid "Take a Picture With the Lights"
+msgstr "Prenez une photo avec les lumières"
+
+msgid "Photo Frame"
+msgstr "Cadre photo"
+
+msgid "Show the photo frame section"
+msgstr "Afficher la section du cadre photo"
+
+msgid "Words on the frame"
+msgstr "Mots sur le cadre"
+
+msgid "Big words at the bottom of every picture. Leave empty for “I visited (your show’s name)”. The year and your website are added under them."
+msgstr "De grands mots en bas de chaque photo. Laissez vide pour « J’ai visité (le nom de votre spectacle) ». L’année et votre site s’ajoutent dessous."
+
+#, php-format
+msgid "I visited %s"
+msgstr "J’ai visité %s"
+
+#, php-format
+msgid "Halloween %s"
+msgstr "Halloween %s"
+
+msgid "That picture couldn’t be opened. Try another one."
+msgstr "Impossible d’ouvrir cette photo. Essayez-en une autre."
+
+msgid "Saved! Look in your Photos or Downloads."
+msgstr "Enregistrée ! Regardez dans vos Photos ou Téléchargements."
+
+msgid "Press and hold the picture to save it."
+msgstr "Appuyez longuement sur la photo pour l’enregistrer."
+
+msgid "Snap a picture of your crew in front of the lights, and we’ll put a Christmas frame around it to share."
+msgstr "Prenez votre groupe en photo devant les lumières, et nous y ajouterons un cadre de Noël à partager."
+
+msgid "Your picture stays on your phone. Nothing is uploaded."
+msgstr "Votre photo reste sur votre téléphone. Rien n’est envoyé."
+
+msgid "Your picture in the Christmas frame"
+msgstr "Votre photo dans le cadre de Noël"
+
+msgid "Share"
+msgstr "Partager"
+
+msgid "Save the picture"
+msgstr "Enregistrer la photo"
+
+msgid "Use another picture"
+msgstr "Utiliser une autre photo"

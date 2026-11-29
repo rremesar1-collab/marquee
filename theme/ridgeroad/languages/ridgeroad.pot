@@ -4584,3 +4584,53 @@ msgstr ""
 
 msgid "Type a reply of up to 300 characters."
 msgstr ""
+
+msgid "Take a Picture With the Lights"
+msgstr ""
+
+msgid "Photo Frame"
+msgstr ""
+
+msgid "Show the photo frame section"
+msgstr ""
+
+msgid "Words on the frame"
+msgstr ""
+
+msgid "Big words at the bottom of every picture. Leave empty for “I visited (your show’s name)”. The year and your website are added under them."
+msgstr ""
+
+#, php-format
+msgid "I visited %s"
+msgstr ""
+
+#, php-format
+msgid "Halloween %s"
+msgstr ""
+
+msgid "That picture couldn’t be opened. Try another one."
+msgstr ""
+
+msgid "Saved! Look in your Photos or Downloads."
+msgstr ""
+
+msgid "Press and hold the picture to save it."
+msgstr ""
+
+msgid "Snap a picture of your crew in front of the lights, and we’ll put a Christmas frame around it to share."
+msgstr ""
+
+msgid "Your picture stays on your phone. Nothing is uploaded."
+msgstr ""
+
+msgid "Your picture in the Christmas frame"
+msgstr ""
+
+msgid "Share"
+msgstr ""
+
+msgid "Save the picture"
+msgstr ""
+
+msgid "Use another picture"
+msgstr ""

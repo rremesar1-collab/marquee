@@ -5573,3 +5573,18 @@ msgstr "¿Tú ves las publicaciones pero nadie más?"
 
 msgid "New Meta apps start in Development mode, and then only you can see what Marquee posts. In your app: App settings → Basic, fill in App domains (your site’s domain, like myshow.com), Privacy policy URL and Data deletion instructions URL (your site’s published privacy page works for both; WordPress makes one in Settings → Privacy), a Category and an App icon. At the bottom, + Add platform → Website, with your site’s address (without it, Facebook drops the App domain when you save). Save, then flip App Mode at the top from Development to Live. Posts made before that show up for everyone once it’s Live."
 msgstr "Las apps nuevas de Meta empiezan en modo Development, y así solo tú ves lo que publica Marquee. En tu app: App settings → Basic, completa App domains (el dominio de tu sitio, como myshow.com), Privacy policy URL y Data deletion instructions URL (la página de privacidad publicada de tu sitio sirve para las dos; WordPress crea una en Ajustes → Privacidad), una Category y un App icon. Abajo, + Add platform → Website, con la dirección de tu sitio (sin eso, Facebook borra el App domain al guardar). Guarda y cambia App Mode arriba de Development a Live. Lo publicado antes aparece para todos en cuanto esté en Live."
+
+msgid "Photo frame"
+msgstr "Marco de foto"
+
+msgid "Visitors take a picture and get it back in your show’s frame to share"
+msgstr "Los visitantes se toman una foto y la reciben con el marco de tu show para compartir"
+
+msgid "The frame has Christmas lights around the edge, the words above, the year and your website. Everything happens on the visitor’s phone: their picture is never uploaded to your site."
+msgstr "El marco tiene luces navideñas alrededor, las palabras de arriba, el año y tu sitio web. Todo pasa en el teléfono del visitante: su foto nunca se sube a tu sitio."
+
+msgid "Photo Frame"
+msgstr "Marco de foto"
+
+msgid "Visitors put your show’s frame around their picture (Marquee → Settings → Home page → Photo frame)."
+msgstr "Los visitantes ponen el marco de tu show alrededor de su foto (Marquee → Ajustes → Página de inicio → Marco de foto)."
