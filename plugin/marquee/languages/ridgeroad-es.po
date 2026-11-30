@@ -3636,3 +3636,9 @@ msgstr "Morado y plateado"
 
 msgid "Blue & Silver"
 msgstr "Azul y plateado"
+
+msgid "Only show on phones and tablets"
+msgstr "Mostrar solo en teléfonos y tabletas"
+
+msgid "Computers don’t see it, so it’s for people at the show."
+msgstr "Las computadoras no lo ven, así que es para la gente que está en el show."

@@ -4680,3 +4680,9 @@ msgstr ""
 
 msgid "Blue & Silver"
 msgstr ""
+
+msgid "Only show on phones and tablets"
+msgstr ""
+
+msgid "Computers don’t see it, so it’s for people at the show."
+msgstr ""

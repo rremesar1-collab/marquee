@@ -61,7 +61,7 @@ wp_localize_script( 'ridgeroad-frame', 'RRFrame', array(
 	),
 ) );
 ?>
-<section id="photo" class="rr-photo" aria-labelledby="rr-frame-h">
+<section id="photo" class="rr-photo<?php echo ridgeroad_mod( 'frame_touch' ) ? ' rr-photo--touch' : ''; ?>" aria-labelledby="rr-frame-h">
 	<h2 id="rr-frame-h" class="rr-ribbon"><span><?php echo esc_html( ridgeroad_mod( 'frame_title' ) ); ?></span></h2>
 	<div class="rr-panel rr-panel--night rr-photo__panel" data-rr-frame>
 		<div class="rr-photo__start" data-rr-frame-start>

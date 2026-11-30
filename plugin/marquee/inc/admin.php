@@ -963,7 +963,7 @@ marquee_geo_row( $s );
 				<?php marquee_pbox_end(); ?>
 
 				<?php marquee_pbox( 'frame', __( 'Photo frame', 'marquee' ), __( 'Visitors take a picture and get it back in your show’s frame to share', 'marquee' ), 'show_frame' ); ?>
-					<?php marquee_fields( array( 'frame_title' ) ); ?>
+					<?php marquee_fields( array( 'frame_title', 'frame_touch' ) ); ?>
 					<input type="hidden" name="frame_sent" value="1">
 					<fieldset class="mq-frames"><legend><?php esc_html_e( 'Frames visitors can pick', 'marquee' ); ?></legend>
 						<?php $mq_fon = ridgeroad_frame_builtin_on(); foreach ( ridgeroad_frame_builtins() as $mq_k => $mq_t ) : ?>

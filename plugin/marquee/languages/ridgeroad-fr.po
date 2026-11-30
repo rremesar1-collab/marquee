@@ -3636,3 +3636,9 @@ msgstr "Violet et argent"
 
 msgid "Blue & Silver"
 msgstr "Bleu et argent"
+
+msgid "Only show on phones and tablets"
+msgstr "Afficher seulement sur les téléphones et tablettes"
+
+msgid "Computers don’t see it, so it’s for people at the show."
+msgstr "Les ordinateurs ne le voient pas : c’est pour les gens présents au spectacle."
