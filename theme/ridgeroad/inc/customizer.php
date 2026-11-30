@@ -114,12 +114,21 @@ function ridgeroad_defaults( $fresh = false ) {
 		'live_url'          => '',
 		'live_title'        => __( 'Watch the Show Live', 'ridgeroad' ),
 		'live_text'         => __( 'Can’t make it out tonight? Watch the lights from home — turn up the volume!', 'ridgeroad' ),
+		'show_frame'        => 0,
+		'frame_title'       => __( 'Take a Picture With the Lights', 'ridgeroad' ),
+		'frame_line'        => '',   // the big words on the frame; empty = the show's name
+		'frame_sub'         => '',   // the small line under them; empty = "Christmas 2026"
+		'frame_logo'        => 0,    // a logo on the sign of the built-in frames
+		'frame_builtin'     => 'red,green,purple,blue', // the built-in frames visitors can pick
+		'frame_when'        => 'running', // only while the show is running, or always
+		'frame_touch'       => 1,    // only on phones and tablets (people at the show), not on computers
+		'frame_pics'        => '',   // the owner's own frames (picture ids, comma separated); visitors pick one
 		// Visitor tips.
 		'tips_title'        => __( 'Before You Visit', 'ridgeroad' ),
 		'tip1_icon'         => 'car',
 		'tip1_title'        => __( 'Park Safely', 'ridgeroad' ),
 		'tip1_text'         => __( 'Use a legal parking spot and keep the road open for passing traffic.', 'ridgeroad' ),
-		'tip2_icon'         => 'bulb',
+		'tip2_icon'         => 'headlight',
 		'tip2_title'        => __( 'Headlights Off', 'ridgeroad' ),
 		'tip2_text'         => __( 'Once parked, turn off your headlights and leave parking or running lights on.', 'ridgeroad' ),
 		'tip3_icon'         => 'home',
@@ -169,6 +178,7 @@ function ridgeroad_defaults( $fresh = false ) {
 		'facts_fav_title'   => __( 'Fan Favorites', 'ridgeroad' ),
 		// Guestbook (RF Page Builder).
 		'gb_show'           => 1,
+		'gb_page'           => 0,   // the guestbook on its own page; the home page shows a card for it
 		'gb_source'         => 'wordpress',
 		'gb_site_key'       => '',
 		'gb_eyebrow'        => __( 'A message from your family to ours', 'ridgeroad' ),
@@ -340,6 +350,7 @@ add_action( 'customize_register', function ( WP_Customize_Manager $wp ) {
 		'rr_show'    => __( 'Show Hours & Status', 'ridgeroad' ),
 		'rr_weather' => __( 'Weather', 'ridgeroad' ),
 		'rr_live'    => __( 'Live Camera (YouTube)', 'ridgeroad' ),
+		'rr_frame'   => __( 'Photo Frame', 'ridgeroad' ),
 		'rr_tips'    => __( 'Visitor Tips', 'ridgeroad' ),
 		'rr_seq'     => __( 'Songs Page: Show Videos', 'ridgeroad' ),
 		'rr_songs'   => __( 'Songs Page: Favorite Song Voting', 'ridgeroad' ),
@@ -477,6 +488,12 @@ function ridgeroad_customize_fields( $add, $image ) {
 	$add( 'live_url', 'rr_live', __( 'YouTube or camera link', 'ridgeroad' ), 'text', array( 'description' => __( 'YouTube: paste your channel link (youtube.com/channel/UC…) or channel ID, and the section always shows whatever you are streaming. A single live video link also works. IP camera: browsers can’t play a camera’s rtsp:// link, so put it through a service like RTSP.me and paste the embed link it gives you (like https://rtsp.me/embed/…/), or its whole embed code. Leave empty to hide the section.', 'ridgeroad' ) ) );
 	$add( 'live_title', 'rr_live', __( 'Section title', 'ridgeroad' ) );
 	$add( 'live_text', 'rr_live', __( 'Text under the title', 'ridgeroad' ), 'textarea' );
+	$add( 'show_frame', 'rr_frame', __( 'Show the photo frame section', 'ridgeroad' ), 'checkbox' );
+	$add( 'frame_title', 'rr_frame', __( 'Section title', 'ridgeroad' ) );
+	$add( 'frame_when', 'rr_frame', __( 'When to show it', 'ridgeroad' ), 'select', array( 'choices' => array( 'running' => __( 'Only while the show is running', 'ridgeroad' ), 'always' => __( 'Always', 'ridgeroad' ) ) ) );
+	$add( 'frame_touch', 'rr_frame', __( 'Only show on phones and tablets', 'ridgeroad' ), 'checkbox', array( 'description' => __( 'Computers don’t see it, so it’s for people at the show.', 'ridgeroad' ) ) );
+	$add( 'frame_line', 'rr_frame', __( 'Big words on the frame', 'ridgeroad' ), 'text', array( 'description' => __( 'Leave empty for your show’s name.', 'ridgeroad' ) ) );
+	$add( 'frame_sub', 'rr_frame', __( 'Small line on the frame', 'ridgeroad' ), 'text', array( 'description' => __( 'Leave empty for “Christmas 2026” (the year changes by itself). Your website is added after it.', 'ridgeroad' ) ) );
 
 	// Sequence videos.
 	$add( 'seq_show', 'rr_seq', __( 'Show the show videos (on the Songs & Videos page)', 'ridgeroad' ), 'checkbox', array( 'description' => __( 'Add your MP4 videos in WP Admin → My Sequences. They appear on the Songs & Videos page (yoursite.com/songs/), not the home page.', 'ridgeroad' ) ) );
@@ -570,6 +587,7 @@ function ridgeroad_customize_fields( $add, $image ) {
 		'choices'     => array( 'wordpress' => __( 'WordPress (I approve every message first)', 'ridgeroad' ), 'rfpb' => __( 'RF Page Builder (posts right away)', 'ridgeroad' ) ),
 		'description' => __( 'With WordPress, new messages wait in Comments → Pending until you approve them.', 'ridgeroad' ),
 	) );
+	$add( 'gb_page', 'rr_guestbook', __( 'Give the guestbook its own page', 'ridgeroad' ), 'checkbox', array( 'description' => __( 'The home page shows a Guestbook card that opens it. This makes the home page shorter.', 'ridgeroad' ) ) );
 	$add( 'gb_eyebrow', 'rr_guestbook', __( 'Small line above the title', 'ridgeroad' ) );
 	$add( 'gb_title', 'rr_guestbook', __( 'Title', 'ridgeroad' ) );
 	$add( 'gb_intro', 'rr_guestbook', __( 'Intro text', 'ridgeroad' ), 'textarea' );

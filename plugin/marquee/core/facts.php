@@ -15,6 +15,7 @@ function ridgeroad_fact_icons() {
 	return array(
 		'star'       => __( 'Star', 'ridgeroad' ),
 		'bulb'       => __( 'Light bulb', 'ridgeroad' ),
+		'headlight'  => __( 'Headlights off', 'ridgeroad' ),
 		'tree'       => __( 'Tree', 'ridgeroad' ),
 		'music'      => __( 'Music', 'ridgeroad' ),
 		'clock'      => __( 'Clock', 'ridgeroad' ),

@@ -296,6 +296,16 @@ function marquee_save( $in ) {
 	if ( isset( $in['facts_sent'] ) ) {
 		marquee_save_facts( $in );
 	}
+	if ( isset( $in['frame_sent'] ) ) {
+		$ids = array_filter( array_map( 'absint', explode( ',', (string) ( $in['frame_pics'] ?? '' ) ) ), 'wp_attachment_is_image' );
+		set_theme_mod( 'frame_pics', implode( ',', array_slice( array_values( array_unique( $ids ) ), 0, 6 ) ) );
+		$logo = absint( $in['frame_logo'] ?? 0 );
+		set_theme_mod( 'frame_logo', $logo && wp_attachment_is_image( $logo ) ? $logo : 0 );
+		if ( function_exists( 'ridgeroad_frame_builtins' ) ) {
+			$on = array_values( array_intersect( array_keys( ridgeroad_frame_builtins() ), array_map( 'sanitize_key', (array) ( $in['frame_builtin'] ?? array() ) ) ) );
+			set_theme_mod( 'frame_builtin', $on ? implode( ',', $on ) : 'none' );
+		}
+	}
 	if ( isset( $in['tm'] ) || isset( $in['tm_img'] ) ) {
 		marquee_save_fields( $in );
 	}
@@ -790,3 +800,16 @@ function marquee_save_facts( $in ) {
 	set_theme_mod( 'fav_past', array_values( $past ) );
 }
 
+
+/* One time: a "Headlights" tip still using the light bulb gets the new headlights-off icon. */
+add_action( 'admin_init', function () {
+	if ( get_option( 'marquee_mig_headlight' ) || ! function_exists( 'ridgeroad_mod' ) ) {
+		return;
+	}
+	update_option( 'marquee_mig_headlight', 1, false );
+	for ( $i = 1; $i <= 4; $i++ ) {
+		if ( 'bulb' === get_theme_mod( "tip{$i}_icon" ) && false !== stripos( (string) ridgeroad_mod( "tip{$i}_title" ), 'headlight' ) ) {
+			set_theme_mod( "tip{$i}_icon", 'headlight' );
+		}
+	}
+} );

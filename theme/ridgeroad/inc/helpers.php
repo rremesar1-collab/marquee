@@ -97,6 +97,9 @@ if ( ! function_exists( 'ridgeroad_guestbook_url' ) ) {
 		if ( $u ) {
 			return $u;
 		}
+		if ( function_exists( 'ridgeroad_gb_own_page' ) && ridgeroad_gb_own_page() ) {
+			return ridgeroad_gb_view_url();
+		}
 		if ( ridgeroad_mod( 'gb_show' ) && ridgeroad_mod( 'gb_site_key' ) ) {
 			return home_url( '/#guestbook' );
 		}
@@ -355,4 +358,24 @@ if ( ! function_exists( 'ridgeroad_sponsor_ask_url' ) ) {
 		}
 		return esc_url_raw( $v );
 	}
+}
+
+/** The photo frames that come with Marquee (they get a sign with the show's words and logo). */
+if ( ! function_exists( 'ridgeroad_frame_builtins' ) ) {
+function ridgeroad_frame_builtins() {
+	return array(
+		'red'    => __( 'Red & Gold', 'ridgeroad' ),
+		'green'  => __( 'Green & Gold', 'ridgeroad' ),
+		'purple' => __( 'Purple & Silver', 'ridgeroad' ),
+		'blue'   => __( 'Blue & Silver', 'ridgeroad' ),
+	);
+}
+}
+
+/** The built-in frames the show offers, in order. */
+if ( ! function_exists( 'ridgeroad_frame_builtin_on' ) ) {
+function ridgeroad_frame_builtin_on() {
+	$v = trim( (string) ridgeroad_mod( 'frame_builtin' ) );
+	return 'none' === $v ? array() : array_values( array_intersect( array_keys( ridgeroad_frame_builtins() ), explode( ',', $v ) ) );
+}
 }

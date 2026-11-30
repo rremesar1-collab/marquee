@@ -242,3 +242,9 @@ msgstr "Fan Favourites title"
 
 msgid "Vote for your favorite"
 msgstr "Vote for your favourite"
+
+msgid "Pick your favorite song for Fan Favorite Friday"
+msgstr "Pick your favourite song for Fan Favourite Friday"
+
+msgid "Watch this year’s songs and vote for Fan Favorite Friday"
+msgstr "Watch this year’s songs and vote for Fan Favourite Friday"

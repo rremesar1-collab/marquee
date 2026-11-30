@@ -5,7 +5,7 @@ Tags: christmas lights, xlights, fpp, remote falcon, light show
 Requires at least: 6.0
 Tested up to: 6.8
 Requires PHP: 7.4
-Stable tag: 0.20.21
+Stable tag: 0.20.22
 License: GPLv2 or later
 License URI: https://www.gnu.org/licenses/gpl-2.0.html
 
@@ -53,6 +53,14 @@ Yes. With the Marquee Festive theme the show sections use its look. With any oth
 Marquee → Settings → "Send feedback", or email support@alateka.com.
 
 == Changelog ==
+
+= 0.20.22 =
+* Photo frame: visitors take a picture and get it back in a Christmas frame, ready to save or share. The photo never leaves their phone. Turn it on in Settings → Your home page → Photo frame.
+* Four built-in frames (Red & Gold, Green & Gold, Purple & Silver, Blue & Silver) with a sign showing your show's name, the year and your website, plus your logo if you add one.
+* Your own frames: upload up to 6 frame pictures (PNG with a see-through window). Visitors pick the one they like.
+* Shorter home page: the Songs, Kids' Corner and Guestbook links are now snow-topped cards, side by side.
+* The guestbook can have its own page (Settings → Guestbook → "Give the guestbook its own page"). The home page then shows a Guestbook card instead of all the messages.
+* The countdown hides while the show is on or canceled tonight.
 
 = 0.20.21 =
 * Donation banner: upload your own picture (like a charity's banner) in Home page → Donate. Tapping it opens your donation link, and it shows instead of the button and QR code. The "$" badge on the QR code only shows for Cash App links.

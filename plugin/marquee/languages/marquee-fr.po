@@ -5606,3 +5606,57 @@ msgstr "Les autres soirs suivent l’horaire de semaine. Une heure de fin après
 
 msgid "Weekend nights"
 msgstr "Soirs du week-end"
+
+msgid "Photo Frame"
+msgstr "Cadre photo"
+
+msgid "Photo frame"
+msgstr "Cadre photo"
+
+msgid "The frame Marquee draws has Christmas lights around the edge, the words above, the year and your website. Your own frames are used just as they are. Everything happens on the visitor’s phone: their picture is never uploaded to your site."
+msgstr "Le cadre dessiné par Marquee a des lumières de Noël tout autour, les mots ci-dessus, l’année et votre site web. Vos propres cadres sont utilisés tels quels. Tout se passe sur le téléphone du visiteur : sa photo n’est jamais envoyée sur votre site."
+
+msgid "The frame has Christmas lights around the edge, the words above, the year and your website. Everything happens on the visitor’s phone: their picture is never uploaded to your site."
+msgstr "Le cadre a des lumières de Noël tout autour, les mots ci-dessus, l’année et votre site. Tout se passe sur le téléphone du visiteur : sa photo n’est jamais envoyée sur votre site."
+
+msgid "Up to 6. Use PNG pictures with a see-through window in the middle, 1080 × 1350 or close to it. Visitors pick the one they like. With none, Marquee draws a frame for you."
+msgstr "Jusqu’à 6. Utilisez des images PNG avec une fenêtre transparente au milieu, en 1080 × 1350 ou à peu près. Les visiteurs choisissent celui qu’ils préfèrent. Sans cadre, Marquee en dessine un pour vous."
+
+msgid "Visitors put your show’s frame around their picture (Marquee → Settings → Home page → Photo frame)."
+msgstr "Les visiteurs ajoutent le cadre de votre spectacle à leur photo (Marquee → Réglages → Page d’accueil → Cadre photo)."
+
+msgid "Visitors take a picture and get it back in your show’s frame to share"
+msgstr "Les visiteurs prennent une photo et la récupèrent dans le cadre de votre spectacle"
+
+msgid "Your own frames"
+msgstr "Vos propres cadres"
+
+msgid "Frames visitors can pick"
+msgstr "Cadres que les visiteurs peuvent choisir"
+
+msgid "These frames get a sign at the bottom with your logo and the words below."
+msgstr "Ces cadres ont une enseigne en bas avec votre logo et les mots ci-dessous."
+
+msgid "Logo on the frame (optional)"
+msgstr "Logo sur le cadre (facultatif)"
+
+msgid "A PNG with a see-through background looks best. It sits on top of the sign."
+msgstr "Un PNG avec un fond transparent rend mieux. Il se place au-dessus de l’enseigne."
+
+msgid "Your own frames (optional)"
+msgstr "Vos propres cadres (facultatif)"
+
+msgid "Up to 6. Use PNG pictures with a see-through window in the middle, about 1092 × 1440. They are used just as they are, with no sign added, and show first."
+msgstr "Jusqu’à 6. Utilisez des images PNG avec une fenêtre transparente au milieu, d’environ 1092 × 1440. Elles sont utilisées telles quelles, sans enseigne, et apparaissent en premier."
+
+msgid "Everything happens on the visitor’s phone: their picture is never uploaded to your site."
+msgstr "Tout se passe sur le téléphone du visiteur : sa photo n’est jamais envoyée sur votre site."
+
+msgid "Size: about 800 × 400 pixels, PNG with a see-through background. It sits on top of the sign, up to about half the frame’s width."
+msgstr "Taille : environ 800 × 400 pixels, PNG avec un fond transparent. Il se place au-dessus de l’enseigne, jusqu’à environ la moitié de la largeur du cadre."
+
+msgid "Up to 6. Size: 1092 × 1440 pixels (tall, 3 by 4), PNG, under 2 MB. The middle must be see-through: that’s where the visitor’s photo goes. Your frames are used just as they are, with no sign added, and show first."
+msgstr "Jusqu’à 6. Taille : 1092 × 1440 pixels (vertical, 3 sur 4), PNG, moins de 2 Mo. Le milieu doit être transparent : c’est là que va la photo du visiteur. Vos cadres sont utilisés tels quels, sans enseigne, et apparaissent en premier."
+
+msgid "Cards that open the Songs page, the Kids’ Corner and the Guestbook page."
+msgstr "Des cartes qui ouvrent la page des chansons, le Coin des enfants et la page du livre d’or."

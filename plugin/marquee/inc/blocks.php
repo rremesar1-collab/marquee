@@ -23,8 +23,9 @@ function marquee_sections() {
 		'weather'   => array( __( 'Weather', 'marquee' ), __( 'Weather now, tonight hour by hour, and the radar.', 'marquee' ), 'cloud' ),
 		'playlist'  => array( __( 'Tonight’s Playlist', 'marquee' ), __( 'The song list from Remote Falcon, with the song playing now lit up.', 'marquee' ), 'playlist-audio' ),
 		'live-cam'  => array( __( 'Live Camera', 'marquee' ), __( 'Your YouTube live stream (set it in Marquee → Settings → Home page → Live camera).', 'marquee' ), 'video-alt3' ),
+		'frame'     => array( __( 'Photo Frame', 'marquee' ), __( 'Visitors put your show’s frame around their picture (Marquee → Settings → Home page → Photo frame).', 'marquee' ), 'camera' ),
 		'visit'     => array( __( 'Before You Visit', 'marquee' ), __( 'Your visitor tips.', 'marquee' ), 'info' ),
-		'explore'   => array( __( 'Songs & Kids’ Corner Links', 'marquee' ), __( 'Two big buttons to the Songs page and the Kids’ Corner.', 'marquee' ), 'admin-links' ),
+		'explore'   => array( __( 'Songs & Kids’ Corner Links', 'marquee' ), __( 'Cards that open the Songs page, the Kids’ Corner and the Guestbook page.', 'marquee' ), 'admin-links' ),
 		'showwall'  => array( __( 'Kids’ Show Wall', 'marquee' ), __( 'The newest kids’ light shows from the contest, with their hearts (shows only when the contest has approved shows).', 'marquee' ), 'format-gallery' ),
 		'stats'     => array( __( 'Behind the Lights', 'marquee' ), __( 'Your show’s numbers (lights, channels, songs…).', 'marquee' ), 'chart-bar' ),
 		'guestbook' => array( __( 'Guestbook', 'marquee' ), __( 'Visitor messages and the sign-the-guestbook form.', 'marquee' ), 'book' ),
@@ -64,7 +65,7 @@ function marquee_drawn_by_theme( $slug ) {
 	if ( 'home' === $slug ) {
 		return is_front_page();
 	}
-	return in_array( $slug, array( 'kids', 'songs', 'facts' ), true ) && is_page() && (int) get_option( 'ridgeroad_' . $slug . '_page' ) === get_queried_object_id();
+	return in_array( $slug, array( 'kids', 'songs', 'facts', 'guestbook' ), true ) && is_page() && (int) get_option( 'ridgeroad_' . $slug . '_page' ) === get_queried_object_id();
 }
 
 /** HTML of one section (no wrapper). */
@@ -83,7 +84,10 @@ function marquee_section_html( $slug ) {
 			ridgeroad_part( 'show' );
 			ridgeroad_part( 'weather' );
 			echo '</div>';
-			foreach ( array( 'playlist', 'live-cam', 'visit', 'explore', 'showwall', 'stats', 'guestbook', 'sponsors' ) as $p ) {
+			foreach ( array( 'playlist', 'live-cam', 'frame', 'visit', 'explore', 'showwall', 'stats', 'guestbook', 'sponsors' ) as $p ) {
+				if ( 'guestbook' === $p && function_exists( 'ridgeroad_gb_own_page' ) && ridgeroad_gb_own_page() ) {
+					continue; // on its own page; the Guestbook card links to it
+				}
 				ridgeroad_part( $p );
 			}
 			echo '<div id="support" class="rr-grid rr-grid--support">';
@@ -237,6 +241,7 @@ add_filter( 'the_content', function ( $content ) {
 		'kids'  => (int) get_option( 'ridgeroad_kids_page' ),
 		'songs' => (int) get_option( 'ridgeroad_songs_page' ),
 		'facts' => (int) get_option( 'ridgeroad_facts_page' ),
+		'guestbook' => (int) get_option( 'ridgeroad_guestbook_page' ),
 	);
 	foreach ( $map as $slug => $page ) {
 		if ( $page && $id === $page && ! has_block( 'marquee/' . $slug ) && ! has_shortcode( $content, 'marquee_' . $slug ) && false === strpos( $content, 'section="' . $slug . '"' ) ) {

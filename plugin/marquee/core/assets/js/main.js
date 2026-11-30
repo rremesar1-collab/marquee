@@ -88,8 +88,12 @@
 		playlist(np, s.state);
 		var pick = $('[data-rr-rfpick]');
 		if (pick && !pick.hasAttribute('data-preview')) { pick.hidden = s.state !== 'running'; }
+		/* photo frame: only while the show is running (unless set to always); never pulled away from someone using it */
+		var ph = $('[data-rr-frame-when="running"]');
+		if (ph && !ph.querySelector('[data-rr-frame-done]:not([hidden])')) { ph.hidden = s.state !== 'running'; }
 		voteNow(np.title || '');
 		if (d.votes) { voteData(d.votes); }
+		if (cd) { cd.setAttribute('data-state', s.state); }
 		if (cd && s.start_ts) {
 			cd.setAttribute('data-start', s.start_ts); cd.setAttribute('data-end', s.end_ts);
 			cd.setAttribute('data-opening', s.opening_ts || 0);
@@ -235,16 +239,20 @@
 		if (!cd) { return; }
 		var now = (Date.now() + skew) / 1000;
 		var opening = +cd.getAttribute('data-opening'), start = +cd.getAttribute('data-start'), end = +cd.getAttribute('data-end');
-		var label = $('[data-rr="count-label"]'), tiles = $('[data-rr="count-tiles"]'), target = 0, text = '';
+		var label = $('[data-rr="count-label"]'), tiles = $('[data-rr="count-tiles"]'), target = 0, text = '', live = false;
 		if (opening && now < opening) { target = opening; text = tr('Opening Night In'); }
 		else if (now < start) { target = start; text = tr('Lights On In'); }
 		else if (now < end) {
+			live = true;
 			var rEl = document.querySelector('.rr-radio'), radio = rEl ? rEl.textContent.trim() : '';   // the show's own station, from Tonight's Show
 			text = cd.getAttribute('data-live') || (radio ? tr('The Show Is On Right Now — Tune to %s!').replace('%s', function () { return radio; }) : tr('The Show Is On Right Now!')); // the show's own words, if typed
 		}
 		else { target = start; text = tr('Next Show In'); }
 		if (label && label.textContent !== text) { label.textContent = text; }
 		cd.classList.toggle('is-live', !target);
+		/* no countdown while the show is on or canceled tonight: Tonight's Show already says so */
+		var off = live || cd.getAttribute('data-state') === 'canceled';
+		if (cd.hidden !== off) { cd.hidden = off; }
 		if (target) {
 			var t = Math.max(0, Math.floor(target - now));
 			var u = { d: Math.floor(t / 86400), h: Math.floor(t % 86400 / 3600), m: Math.floor(t % 3600 / 60), s: t % 60 };

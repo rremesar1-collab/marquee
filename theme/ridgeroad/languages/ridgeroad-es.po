@@ -3574,3 +3574,131 @@ msgstr "Tu propia imagen, como el banner de una organización benéfica. Al toca
 
 msgid "Donation QR code"
 msgstr "Código QR de donación"
+
+msgid "Big words at the bottom of every picture. Leave empty for “I visited (your show’s name)”. The year and your website are added under them."
+msgstr "Palabras grandes abajo de cada foto. Déjalo vacío para “Visité (el nombre de tu show)”. El año y tu sitio web se agregan debajo."
+
+msgid "Big words on the frame"
+msgstr "Letras grandes en el marco"
+
+msgid "Blue & Silver"
+msgstr "Azul y plateado"
+
+msgid "Computers don’t see it, so it’s for people at the show."
+msgstr "Las computadoras no lo ven, así que es para la gente que está en el show."
+
+msgid "Fun things to do for kids"
+msgstr "Cosas divertidas para los niños"
+
+msgid "Give the guestbook its own page"
+msgstr "Dale al libro de visitas su propia página"
+
+msgid "Green & Gold"
+msgstr "Verde y dorado"
+
+#, php-format
+msgid "Halloween %s"
+msgstr "Halloween %s"
+
+msgid "Headlights off"
+msgstr "Luces apagadas"
+
+#, php-format
+msgid "I visited %s"
+msgstr "Visité %s"
+
+msgid "Leave empty for your show’s name."
+msgstr "Déjalo vacío para usar el nombre de tu show."
+
+msgid "Leave empty for “Christmas 2026” (the year changes by itself). Your website is added after it."
+msgstr "Déjalo vacío para “Navidad 2026” (el año cambia solo). Tu sitio web se agrega después."
+
+msgid "Only show on phones and tablets"
+msgstr "Mostrar solo en teléfonos y tabletas"
+
+msgid "Photo Frame"
+msgstr "Marco de foto"
+
+msgid "Pick a frame"
+msgstr "Elige un marco"
+
+msgid "Pick your favorite song for Fan Favorite Friday"
+msgstr "Elige tu canción favorita para el Viernes del Favorito"
+
+msgid "Press and hold the picture to save it."
+msgstr "Mantén presionada la foto para guardarla."
+
+msgid "Purple & Silver"
+msgstr "Morado y plateado"
+
+msgid "Read the messages from visitors and leave one of your own"
+msgstr "Lee los mensajes de los visitantes y deja el tuyo"
+
+msgid "Red & Gold"
+msgstr "Rojo y dorado"
+
+msgid "Save the picture"
+msgstr "Guardar la foto"
+
+msgid "Saved! Look in your Photos or Downloads."
+msgstr "¡Guardada! Búscala en tus Fotos o Descargas."
+
+msgid "Share"
+msgstr "Compartir"
+
+msgid "Show the photo frame section"
+msgstr "Mostrar la sección del marco de foto"
+
+msgid "Sign It"
+msgstr "Firma"
+
+msgid "Small line on the frame"
+msgstr "Línea pequeña en el marco"
+
+msgid "Snap a picture of your crew in front of the lights, and we’ll put a Christmas frame around it to share."
+msgstr "Tómale una foto a tu grupo frente a las luces y le pondremos un marco navideño para compartir."
+
+msgid "Take a Picture With the Lights"
+msgstr "Tómate una foto con las luces"
+
+msgid "That picture couldn’t be opened. Try another one."
+msgstr "No se pudo abrir esa foto. Prueba con otra."
+
+msgid "The guestbook is resting right now. Check back soon!"
+msgstr "El libro de visitas está descansando por ahora. ¡Vuelve pronto!"
+
+msgid "The home page shows a Guestbook card that opens it. This makes the home page shorter."
+msgstr "La página de inicio muestra una tarjeta del libro de visitas que lo abre. Así la página de inicio queda más corta."
+
+msgid "Use another picture"
+msgstr "Usar otra foto"
+
+msgid "Videos & Voting"
+msgstr "Videos y votación"
+
+msgid "Vote for a Song"
+msgstr "Vota por una canción"
+
+msgid "Watch this year’s songs and vote for Fan Favorite Friday"
+msgstr "Mira las canciones de este año y vota para el Viernes del Favorito"
+
+msgid "Watch videos of this year’s songs"
+msgstr "Mira videos de las canciones de este año"
+
+msgid "When to show it"
+msgstr "Cuándo mostrarlo"
+
+msgid "Words on the frame"
+msgstr "Palabras en el marco"
+
+msgid "Your picture in the Christmas frame"
+msgstr "Tu foto en el marco navideño"
+
+msgid "Your picture stays on your phone. Nothing is uploaded."
+msgstr "Tu foto se queda en tu teléfono. No se sube nada."
+
+msgid "games"
+msgstr "juegos"
+
+msgid "make a light show"
+msgstr "crea un show de luces"

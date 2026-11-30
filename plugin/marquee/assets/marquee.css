@@ -211,7 +211,7 @@
 	position: absolute; left: 50%; top: 50%; transform: translate(-50%, -50%); width: 34px; height: 34px; border-radius: 8px;
 	display: grid; place-items: center; font: 800 22px/1 var(--f-body); font-family: inherit; color: #fff; background: #00c244; border: 3px solid #fff;
 }
-.mq-skin:not(#mq-0) .rr-social { display: flex; flex-direction: column; justify-content: center; gap: 12px; }
+.mq-skin:not(#mq-0) .rr-social { display: flex; flex-direction: column; justify-content: center; gap: 10px; }
 .mq-skin:not(#mq-0) .rr-social__row { display: flex; align-items: center; gap: 18px; flex-wrap: wrap; }
 .mq-skin:not(#mq-0) .rr-social__row p { flex: 1 1 220px; margin: 0; font-size: 15px; color: #e3e9f8; }
 .mq-skin:not(#mq-0) .rr-social__btns { display: flex; gap: 12px; flex-wrap: wrap; }
@@ -417,7 +417,7 @@
 .mq-skin:not(#mq-0) .rr-tip p { color: #cfd3d3; }
 .mq-skin:not(#mq-0) .rr-tip__icon--car .rr-icon { color: #ff3b3b; fill: #e0141e; }
 .mq-skin:not(#mq-0) .rr-tip__icon--bulb .rr-icon { color: #ffe066; fill: #ffd84a; }
-.mq-skin:not(#mq-0) .rr-tip__icon--home .rr-icon, .mq-skin:not(#mq-0) .rr-tip__icon--camera .rr-icon { color: #ffc93c; }
+.mq-skin:not(#mq-0) .rr-tip__icon--home .rr-icon { color: #e5121e; } .mq-skin:not(#mq-0) .rr-tip__icon--camera .rr-icon { color: #d9dee8; }
 .mq-skin:not(#mq-0) .rr-btn--red { background: linear-gradient(180deg, #ff2a3a, #d00c1c); }
 .mq-skin:not(#mq-0) .rr-btn--blue { background: linear-gradient(180deg, #0f3f8f, #082a66); }
 .mq-skin:not(#mq-0) .rr-h, .mq-skin:not(#mq-0) .rr-tip h3, .mq-skin:not(#mq-0) .rr-banner__title, .mq-skin:not(#mq-0) .rr-ribbon span, .mq-skin:not(#mq-0) .rr-weather__city { font-family: inherit; font-weight: 700; letter-spacing: 0; }
@@ -503,6 +503,7 @@
 .mq-skin:not(#mq-0) .rr-live__badge i { width: 9px; height: 9px; border-radius: 50%; background: #fff; animation: rr-pulse 1.4s ease-in-out infinite; }
 .mq-skin:not(#mq-0) .rr-live__text { margin: 14px 0 0; text-align: center; font-size: 16px; color: #f6e2d8; }
 .mq-skin:not(#mq-0) .rr-live__text small { display: block; margin-top: 4px; font-size: 13px; color: #e0c4b8; }
+.mq-skin:not(#mq-0) .rr-count[hidden] { display: none; }
 .mq-skin:not(#mq-0) .rr-count { margin: 22px auto 0; max-width: 900px; text-align: center; }
 .mq-skin:not(#mq-0) .rr-count__label { margin: 0 0 10px; font: 700 clamp(20px, 1.7vw, 28px)/1.2 "Libre Baskerville", Georgia, serif; font-family: inherit; color: #fbf290; }
 .mq-skin:not(#mq-0) .rr-count__tiles { display: flex; justify-content: center; gap: 14px; }
@@ -606,6 +607,26 @@
 .mq-skin:not(#mq-0) .rr-gbl__meta { display: flex; justify-content: space-between; gap: 10px; margin: 6px 0 0; font-size: 13px; color: #cfd6e8; }
 .mq-skin:not(#mq-0) .rr-gbl__meta b { color: #fde866; }
 .mq-skin:not(#mq-0) .rr-gbl__more { margin: 10px auto 0; background: none; border: 0; cursor: pointer; font: 700 14px var(--f-body); font-family: inherit; }
+.mq-skin:not(#mq-0) .rr-photo[hidden], .mq-skin:not(#mq-0) .rr-photo--touch { display: none; }
+@media (hover: none) and (pointer: coarse) { .mq-skin:not(#mq-0) .rr-photo--touch:not([hidden]) { display: block; } }
+.mq-skin:not(#mq-0) .rr-photo { margin-top: 26px; }
+.mq-skin:not(#mq-0) .rr-photo__panel { padding: 24px; text-align: center; }
+.mq-skin:not(#mq-0) .rr-photo__start[hidden], .mq-skin:not(#mq-0) .rr-photo__done[hidden], .mq-skin:not(#mq-0) .rr-photo__btns [hidden] { display: none !important; }
+.mq-skin:not(#mq-0) .rr-photo__text { margin: 0 auto 18px; max-width: 46ch; font-size: 17px; }
+.mq-skin:not(#mq-0) .rr-photo__pick { display: inline-flex; align-items: center; gap: 8px; min-height: 52px; padding: 0 26px; font-size: 18px; cursor: pointer; }
+.mq-skin:not(#mq-0) .rr-photo__pick:focus-within { outline: 3px solid #fff; outline-offset: 3px; }
+.mq-skin:not(#mq-0) .rr-photo__fine { display: block; margin-top: 12px; color: var(--muted); font-size: 13.5px; }
+.mq-skin:not(#mq-0) .rr-photo__img { display: block; width: min(100%, 420px); height: auto; margin: 0 auto; border-radius: 12px; box-shadow: 0 10px 30px rgba(0, 0, 0, .45); }
+.mq-skin:not(#mq-0) .rr-photo__btns { display: flex; flex-wrap: wrap; justify-content: center; gap: 10px; margin: 18px 0 0; }
+.mq-skin:not(#mq-0) .rr-photo__btns .rr-btn { min-height: 46px; display: inline-flex; align-items: center; text-decoration: none; }
+.mq-skin:not(#mq-0) .rr-photo__msg { margin: 10px 0 0; min-height: 1.3em; color: var(--gold); font-weight: 600; }
+.mq-skin:not(#mq-0) .rr-photo__choose { margin: 18px 0 0; }
+.mq-skin:not(#mq-0) .rr-photo__choose-h { margin: 0 0 10px; font-weight: 700; font-size: 17px; }
+.mq-skin:not(#mq-0) .rr-photo__frames { display: flex; flex-wrap: wrap; justify-content: center; gap: 10px; }
+.mq-skin:not(#mq-0) .rr-photo__fr { display: flex; flex-direction: column; align-items: center; gap: 6px; flex: 0 1 calc((100% - 20px) / 3); max-width: 92px; min-width: 0; padding: 6px; border: 2px solid rgba(255, 255, 255, .18); border-radius: 12px; background: rgba(255, 255, 255, .06); color: inherit; font: inherit; font-size: 12.5px; line-height: 1.25; cursor: pointer; }
+.mq-skin:not(#mq-0) .rr-photo__fr img { display: block; width: 100%; aspect-ratio: 4 / 5; object-fit: cover; border-radius: 6px; }
+.mq-skin:not(#mq-0) .rr-photo__fr[aria-pressed="true"] { border-color: var(--gold); background: rgba(242, 193, 78, .14); }
+.mq-skin:not(#mq-0) .rr-photo__fr:focus-visible { outline: 3px solid #fff; outline-offset: 2px; }
 .mq-skin:not(#mq-0) .rr-gbl__reply { margin: 10px 0 0 12px; padding: 8px 12px; border-left: 3px solid var(--gold); border-radius: 0 8px 8px 0; background: rgba(0, 0, 0, .28); }
 .mq-skin:not(#mq-0) .rr-gbl__rby { margin: 0 0 2px; font: 700 12.5px/1.3 var(--f-body); color: var(--gold); }
 .mq-skin:not(#mq-0) .rr-gbl__rmsg { margin: 0; font-size: 15px; line-height: 1.45; color: #fff6e6; overflow-wrap: anywhere; }
@@ -941,6 +962,18 @@
 .mq-skin:not(#mq-0) .rr-explore--two .rr-kids-teaser__text { flex: 1 1 200px; font-size: 15px; }
 .mq-skin:not(#mq-0) .rr-kids-teaser--songs { background: linear-gradient(90deg, #02214d, #0a3a8a 45%, #3a0a5a); border-color: rgba(150, 190, 255, .7); }
 @container mq (max-width: 760px) { .mq-skin:not(#mq-0) .rr-explore--two { grid-template-columns: 1fr; } }
+.mq-skin:not(#mq-0) .rr-explore { max-width: none; }
+.mq-skin:not(#mq-0) .rr-explore--n2 { grid-template-columns: repeat(2, 1fr); }
+.mq-skin:not(#mq-0) .rr-explore--n3 { grid-template-columns: repeat(3, 1fr); }
+.mq-skin:not(#mq-0) .rr-explore--n4 { grid-template-columns: repeat(4, 1fr); }
+.mq-skin:not(#mq-0) .rr-xcard { display: flex; flex-direction: column; align-items: center; color: inherit; text-decoration: none; transition: transform .15s; }
+.mq-skin:not(#mq-0) .rr-xcard:hover { color: inherit; transform: translateY(-3px); }
+.mq-skin:not(#mq-0) .rr-xcard:focus-visible { outline: 3px solid #fff; outline-offset: 3px; }
+.mq-skin:not(#mq-0) .rr-xcard__icon .rr-cicon { width: 46px; height: 46px; filter: drop-shadow(0 0 8px rgba(255, 200, 60, .6)); }
+.mq-skin:not(#mq-0) .rr-xcard p { flex: 1; margin: 0 0 14px; }
+.mq-skin:not(#mq-0) .rr-xcard__go { display: inline-block; padding: 8px 20px; border-radius: 999px; font: 800 15px var(--f-body); color: #3a1a00; background: linear-gradient(180deg, #ffd45c, #e3a52c); box-shadow: 0 0 12px rgba(255, 200, 60, .55); }
+@media (max-width: 860px) { .mq-skin:not(#mq-0) .rr-explore--n3, .mq-skin:not(#mq-0) .rr-explore--n4 { grid-template-columns: repeat(2, 1fr); } .mq-skin:not(#mq-0) .rr-explore--n3 .rr-xcard:last-child { grid-column: 1 / -1; } }
+@media (max-width: 640px) { .mq-skin:not(#mq-0) .rr-xcard { padding: 22px 10px 16px; } .mq-skin:not(#mq-0) .rr-xcard h3 { font-size: 17px; } .mq-skin:not(#mq-0) .rr-xcard p { font-size: 13.5px; line-height: 1.35; } .mq-skin:not(#mq-0) .rr-xcard__go { font-size: 14px; padding: 7px 16px; } .mq-skin:not(#mq-0) .rr-explore--n1 .rr-xcard p, .mq-skin:not(#mq-0) .rr-explore--n3 .rr-xcard:last-child p { font-size: 14.5px; } }
 .mq-skin:not(#mq-0) .rr-songs-page .rr-seq, .mq-skin:not(#mq-0) .rr-songs-page .rr-vote { margin-top: 26px; }
 .mq-skin:not(#mq-0) .rr-songs-page > .rr-seq:first-of-type, .mq-skin:not(#mq-0) .rr-songs-page > .rr-vote:first-of-type { margin-top: 0; }
 .mq-skin:not(#mq-0) .rr-names { max-width: 680px; }

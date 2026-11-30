@@ -5606,3 +5606,57 @@ msgstr "Las demás noches usan el horario entre semana. Una hora de fin después
 
 msgid "Weekend nights"
 msgstr "Noches de fin de semana"
+
+msgid "Photo Frame"
+msgstr "Marco de foto"
+
+msgid "Photo frame"
+msgstr "Marco de foto"
+
+msgid "The frame Marquee draws has Christmas lights around the edge, the words above, the year and your website. Your own frames are used just as they are. Everything happens on the visitor’s phone: their picture is never uploaded to your site."
+msgstr "El marco que dibuja Marquee tiene luces de Navidad alrededor, las palabras de arriba, el año y tu sitio web. Tus propios marcos se usan tal como son. Todo pasa en el teléfono del visitante: su foto nunca se sube a tu sitio."
+
+msgid "The frame has Christmas lights around the edge, the words above, the year and your website. Everything happens on the visitor’s phone: their picture is never uploaded to your site."
+msgstr "El marco tiene luces navideñas alrededor, las palabras de arriba, el año y tu sitio web. Todo pasa en el teléfono del visitante: su foto nunca se sube a tu sitio."
+
+msgid "Up to 6. Use PNG pictures with a see-through window in the middle, 1080 × 1350 or close to it. Visitors pick the one they like. With none, Marquee draws a frame for you."
+msgstr "Hasta 6. Usa imágenes PNG con una ventana transparente en el medio, de 1080 × 1350 o algo parecido. Los visitantes eligen el que les guste. Si no subes ninguno, Marquee dibuja un marco por ti."
+
+msgid "Visitors put your show’s frame around their picture (Marquee → Settings → Home page → Photo frame)."
+msgstr "Los visitantes ponen el marco de tu show alrededor de su foto (Marquee → Ajustes → Página de inicio → Marco de foto)."
+
+msgid "Visitors take a picture and get it back in your show’s frame to share"
+msgstr "Los visitantes se toman una foto y la reciben con el marco de tu show para compartir"
+
+msgid "Your own frames"
+msgstr "Tus propios marcos"
+
+msgid "Frames visitors can pick"
+msgstr "Marcos que los visitantes pueden elegir"
+
+msgid "These frames get a sign at the bottom with your logo and the words below."
+msgstr "Estos marcos llevan un letrero abajo con tu logo y las palabras de abajo."
+
+msgid "Logo on the frame (optional)"
+msgstr "Logo en el marco (opcional)"
+
+msgid "A PNG with a see-through background looks best. It sits on top of the sign."
+msgstr "Un PNG con fondo transparente se ve mejor. Va encima del letrero."
+
+msgid "Your own frames (optional)"
+msgstr "Tus propios marcos (opcional)"
+
+msgid "Up to 6. Use PNG pictures with a see-through window in the middle, about 1092 × 1440. They are used just as they are, with no sign added, and show first."
+msgstr "Hasta 6. Usa imágenes PNG con una ventana transparente en el medio, de unos 1092 × 1440. Se usan tal como son, sin letrero, y aparecen primero."
+
+msgid "Everything happens on the visitor’s phone: their picture is never uploaded to your site."
+msgstr "Todo pasa en el teléfono del visitante: su foto nunca se sube a tu sitio."
+
+msgid "Size: about 800 × 400 pixels, PNG with a see-through background. It sits on top of the sign, up to about half the frame’s width."
+msgstr "Tamaño: unos 800 × 400 píxeles, PNG con fondo transparente. Va encima del letrero y ocupa hasta la mitad del ancho del marco."
+
+msgid "Up to 6. Size: 1092 × 1440 pixels (tall, 3 by 4), PNG, under 2 MB. The middle must be see-through: that’s where the visitor’s photo goes. Your frames are used just as they are, with no sign added, and show first."
+msgstr "Hasta 6. Tamaño: 1092 × 1440 píxeles (vertical, 3 por 4), PNG, menos de 2 MB. El centro debe ser transparente: ahí va la foto del visitante. Tus marcos se usan tal como son, sin letrero, y aparecen primero."
+
+msgid "Cards that open the Songs page, the Kids’ Corner and the Guestbook page."
+msgstr "Tarjetas que abren la página de canciones, el Rincón de los niños y la página del libro de visitas."

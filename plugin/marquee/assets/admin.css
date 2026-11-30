@@ -891,3 +891,11 @@
 .mq-days legend { font-weight: 600; margin-bottom: 6px; padding: 0; }
 .mq-days__d { display: inline-flex; align-items: center; gap: 6px; padding: 6px 12px; border: 1px solid #c3c4c7; border-radius: 999px; background: #fff; cursor: pointer; }
 .mq-days__d:has(input:checked) { border-color: #2271b1; background: #eef5fb; }
+
+/* Photo frame: built-in frames to offer */
+.mq-frames { border: 0; margin: 6px 0 4px; padding: 0; display: flex; flex-wrap: wrap; gap: 12px; }
+.mq-frames legend { font-weight: 600; margin-bottom: 8px; padding: 0; }
+.mq-frames__f { display: flex; flex-direction: column; align-items: center; gap: 6px; width: 104px; padding: 8px; border: 2px solid #dcdcde; border-radius: 10px; background: #fff; cursor: pointer; font-size: 12.5px; text-align: center; position: relative; }
+.mq-frames__f img { width: 84px; height: auto; border-radius: 4px; background: #1d2b5a; }
+.mq-frames__f input { position: absolute; top: 6px; left: 6px; margin: 0; }
+.mq-frames__f:has(input:checked) { border-color: #2271b1; background: #eef5fb; }

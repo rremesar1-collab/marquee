@@ -3574,3 +3574,131 @@ msgstr "Votre propre image, comme la bannière d’un organisme de bienfaisance.
 
 msgid "Donation QR code"
 msgstr "Code QR de don"
+
+msgid "Big words at the bottom of every picture. Leave empty for “I visited (your show’s name)”. The year and your website are added under them."
+msgstr "De grands mots en bas de chaque photo. Laissez vide pour « J’ai visité (le nom de votre spectacle) ». L’année et votre site s’ajoutent dessous."
+
+msgid "Big words on the frame"
+msgstr "Grands mots sur le cadre"
+
+msgid "Blue & Silver"
+msgstr "Bleu et argent"
+
+msgid "Computers don’t see it, so it’s for people at the show."
+msgstr "Les ordinateurs ne le voient pas : c’est pour les gens présents au spectacle."
+
+msgid "Fun things to do for kids"
+msgstr "Des activités amusantes pour les enfants"
+
+msgid "Give the guestbook its own page"
+msgstr "Donner au livre d’or sa propre page"
+
+msgid "Green & Gold"
+msgstr "Vert et or"
+
+#, php-format
+msgid "Halloween %s"
+msgstr "Halloween %s"
+
+msgid "Headlights off"
+msgstr "Phares éteints"
+
+#, php-format
+msgid "I visited %s"
+msgstr "J’ai visité %s"
+
+msgid "Leave empty for your show’s name."
+msgstr "Laissez vide pour le nom de votre spectacle."
+
+msgid "Leave empty for “Christmas 2026” (the year changes by itself). Your website is added after it."
+msgstr "Laissez vide pour « Noël 2026 » (l’année change toute seule). Votre site web est ajouté après."
+
+msgid "Only show on phones and tablets"
+msgstr "Afficher seulement sur les téléphones et tablettes"
+
+msgid "Photo Frame"
+msgstr "Cadre photo"
+
+msgid "Pick a frame"
+msgstr "Choisissez un cadre"
+
+msgid "Pick your favorite song for Fan Favorite Friday"
+msgstr "Choisissez votre chanson préférée pour le Vendredi du favori"
+
+msgid "Press and hold the picture to save it."
+msgstr "Appuyez longuement sur la photo pour l’enregistrer."
+
+msgid "Purple & Silver"
+msgstr "Violet et argent"
+
+msgid "Read the messages from visitors and leave one of your own"
+msgstr "Lisez les messages des visiteurs et laissez le vôtre"
+
+msgid "Red & Gold"
+msgstr "Rouge et or"
+
+msgid "Save the picture"
+msgstr "Enregistrer la photo"
+
+msgid "Saved! Look in your Photos or Downloads."
+msgstr "Enregistrée ! Regardez dans vos Photos ou Téléchargements."
+
+msgid "Share"
+msgstr "Partager"
+
+msgid "Show the photo frame section"
+msgstr "Afficher la section du cadre photo"
+
+msgid "Sign It"
+msgstr "Signer"
+
+msgid "Small line on the frame"
+msgstr "Petite ligne sur le cadre"
+
+msgid "Snap a picture of your crew in front of the lights, and we’ll put a Christmas frame around it to share."
+msgstr "Prenez votre groupe en photo devant les lumières, et nous y ajouterons un cadre de Noël à partager."
+
+msgid "Take a Picture With the Lights"
+msgstr "Prenez une photo avec les lumières"
+
+msgid "That picture couldn’t be opened. Try another one."
+msgstr "Impossible d’ouvrir cette photo. Essayez-en une autre."
+
+msgid "The guestbook is resting right now. Check back soon!"
+msgstr "Le livre d’or se repose pour le moment. Revenez bientôt !"
+
+msgid "The home page shows a Guestbook card that opens it. This makes the home page shorter."
+msgstr "La page d’accueil affiche une carte Livre d’or qui l’ouvre. La page d’accueil est ainsi plus courte."
+
+msgid "Use another picture"
+msgstr "Utiliser une autre photo"
+
+msgid "Videos & Voting"
+msgstr "Vidéos et votes"
+
+msgid "Vote for a Song"
+msgstr "Votez pour une chanson"
+
+msgid "Watch this year’s songs and vote for Fan Favorite Friday"
+msgstr "Regardez les chansons de cette année et votez pour le Vendredi du favori"
+
+msgid "Watch videos of this year’s songs"
+msgstr "Regardez les vidéos des chansons de cette année"
+
+msgid "When to show it"
+msgstr "Quand l’afficher"
+
+msgid "Words on the frame"
+msgstr "Mots sur le cadre"
+
+msgid "Your picture in the Christmas frame"
+msgstr "Votre photo dans le cadre de Noël"
+
+msgid "Your picture stays on your phone. Nothing is uploaded."
+msgstr "Votre photo reste sur votre téléphone. Rien n’est envoyé."
+
+msgid "games"
+msgstr "des jeux"
+
+msgid "make a light show"
+msgstr "créer un spectacle de lumières"
