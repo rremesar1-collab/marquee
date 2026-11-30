@@ -239,15 +239,10 @@
 		x.restore();
 		if (flogo) {
 			var mw = Math.min(Wd * 0.44, 520), mh = Math.min(Ht * 0.17, 240), sc, lw, lh, lx, ly;
-			if (wideF && ph) {
-				/* beside the sign on the left, on the snow */
-				mh = ph * z * 1.15; mw = Math.max(80, (Wd - pw * z) / 2 - 150);
-				sc = Math.min(mw / flogo.width, mh / flogo.height); lw = flogo.width * sc; lh = flogo.height * sc;
-				lx = (Wd - pw * z) / 2 - lw - 18; ly = bottom - (ph * z) / 2 - lh / 2;
-			} else {
-				sc = Math.min(mw / flogo.width, mh / flogo.height); lw = flogo.width * sc; lh = flogo.height * sc;
-				lx = (Wd - lw) / 2; ly = ph ? py - lh + 26 : bottom - lh;
-			}
+			/* same on every frame: centered on top of the sign (smaller on the wide frames, like the sign) */
+			mw *= z; mh *= z;
+			sc = Math.min(mw / flogo.width, mh / flogo.height); lw = flogo.width * sc; lh = flogo.height * sc;
+			lx = (Wd - lw) / 2; ly = ph ? bottom - ph * z - lh + 26 * z : bottom - lh;
 			x.save(); x.shadowColor = 'rgba(0,0,0,.55)'; x.shadowBlur = 18; x.shadowOffsetY = 4;
 			x.drawImage(flogo, lx, ly, lw, lh); x.restore();
 		}
