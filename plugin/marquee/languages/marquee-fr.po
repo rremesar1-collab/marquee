@@ -5606,3 +5606,27 @@ msgstr "Les autres soirs suivent l’horaire de semaine. Une heure de fin après
 
 msgid "Weekend nights"
 msgstr "Soirs du week-end"
+
+msgid "Photo Frame"
+msgstr "Cadre photo"
+
+msgid "Photo frame"
+msgstr "Cadre photo"
+
+msgid "The frame Marquee draws has Christmas lights around the edge, the words above, the year and your website. Your own frames are used just as they are. Everything happens on the visitor’s phone: their picture is never uploaded to your site."
+msgstr "Le cadre dessiné par Marquee a des lumières de Noël tout autour, les mots ci-dessus, l’année et votre site web. Vos propres cadres sont utilisés tels quels. Tout se passe sur le téléphone du visiteur : sa photo n’est jamais envoyée sur votre site."
+
+msgid "The frame has Christmas lights around the edge, the words above, the year and your website. Everything happens on the visitor’s phone: their picture is never uploaded to your site."
+msgstr "Le cadre a des lumières de Noël tout autour, les mots ci-dessus, l’année et votre site. Tout se passe sur le téléphone du visiteur : sa photo n’est jamais envoyée sur votre site."
+
+msgid "Up to 6. Use PNG pictures with a see-through window in the middle, 1080 × 1350 or close to it. Visitors pick the one they like. With none, Marquee draws a frame for you."
+msgstr "Jusqu’à 6. Utilisez des images PNG avec une fenêtre transparente au milieu, en 1080 × 1350 ou à peu près. Les visiteurs choisissent celui qu’ils préfèrent. Sans cadre, Marquee en dessine un pour vous."
+
+msgid "Visitors put your show’s frame around their picture (Marquee → Settings → Home page → Photo frame)."
+msgstr "Les visiteurs ajoutent le cadre de votre spectacle à leur photo (Marquee → Réglages → Page d’accueil → Cadre photo)."
+
+msgid "Visitors take a picture and get it back in your show’s frame to share"
+msgstr "Les visiteurs prennent une photo et la récupèrent dans le cadre de votre spectacle"
+
+msgid "Your own frames"
+msgstr "Vos propres cadres"

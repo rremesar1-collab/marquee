@@ -7083,3 +7083,18 @@ msgstr ""
 
 msgid "The frame Marquee draws has Christmas lights around the edge, the words above, the year and your website. Your own frames are used just as they are. Everything happens on the visitor’s phone: their picture is never uploaded to your site."
 msgstr ""
+
+msgid "Photo Frame"
+msgstr ""
+
+msgid "Photo frame"
+msgstr ""
+
+msgid "The frame has Christmas lights around the edge, the words above, the year and your website. Everything happens on the visitor’s phone: their picture is never uploaded to your site."
+msgstr ""
+
+msgid "Visitors put your show’s frame around their picture (Marquee → Settings → Home page → Photo frame)."
+msgstr ""
+
+msgid "Visitors take a picture and get it back in your show’s frame to share"
+msgstr ""

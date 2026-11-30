@@ -5606,3 +5606,27 @@ msgstr "Las demás noches usan el horario entre semana. Una hora de fin después
 
 msgid "Weekend nights"
 msgstr "Noches de fin de semana"
+
+msgid "Photo Frame"
+msgstr "Marco de foto"
+
+msgid "Photo frame"
+msgstr "Marco de foto"
+
+msgid "The frame Marquee draws has Christmas lights around the edge, the words above, the year and your website. Your own frames are used just as they are. Everything happens on the visitor’s phone: their picture is never uploaded to your site."
+msgstr "El marco que dibuja Marquee tiene luces de Navidad alrededor, las palabras de arriba, el año y tu sitio web. Tus propios marcos se usan tal como son. Todo pasa en el teléfono del visitante: su foto nunca se sube a tu sitio."
+
+msgid "The frame has Christmas lights around the edge, the words above, the year and your website. Everything happens on the visitor’s phone: their picture is never uploaded to your site."
+msgstr "El marco tiene luces navideñas alrededor, las palabras de arriba, el año y tu sitio web. Todo pasa en el teléfono del visitante: su foto nunca se sube a tu sitio."
+
+msgid "Up to 6. Use PNG pictures with a see-through window in the middle, 1080 × 1350 or close to it. Visitors pick the one they like. With none, Marquee draws a frame for you."
+msgstr "Hasta 6. Usa imágenes PNG con una ventana transparente en el medio, de 1080 × 1350 o algo parecido. Los visitantes eligen el que les guste. Si no subes ninguno, Marquee dibuja un marco por ti."
+
+msgid "Visitors put your show’s frame around their picture (Marquee → Settings → Home page → Photo frame)."
+msgstr "Los visitantes ponen el marco de tu show alrededor de su foto (Marquee → Ajustes → Página de inicio → Marco de foto)."
+
+msgid "Visitors take a picture and get it back in your show’s frame to share"
+msgstr "Los visitantes se toman una foto y la reciben con el marco de tu show para compartir"
+
+msgid "Your own frames"
+msgstr "Tus propios marcos"

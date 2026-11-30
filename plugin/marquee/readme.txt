@@ -5,7 +5,7 @@ Tags: christmas lights, xlights, fpp, remote falcon, light show
 Requires at least: 6.0
 Tested up to: 6.8
 Requires PHP: 7.4
-Stable tag: 0.20.20
+Stable tag: 0.20.21
 License: GPLv2 or later
 License URI: https://www.gnu.org/licenses/gpl-2.0.html
 
@@ -53,6 +53,10 @@ Yes. With the Marquee Festive theme the show sections use its look. With any oth
 Marquee → Settings → "Send feedback", or email support@alateka.com.
 
 == Changelog ==
+
+= 0.20.21 =
+* Photo frame: visitors take a picture and get it back in your show's frame, ready to save or share. The photo never leaves their phone. Turn it on in Settings → Your home page → Photo frame.
+* Your own frames: upload up to 6 frame pictures (PNG with a see-through window). Visitors pick the one they like.
 
 = 0.20.20 =
 * Pick which nights use the weekend hours (Settings → Show details → Schedule). Friday and Saturday unless you pick others, like Friday through Sunday. The labels follow the nights you pick.
