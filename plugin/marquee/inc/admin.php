@@ -971,9 +971,9 @@ marquee_geo_row( $s );
 						<?php endforeach; ?>
 					</fieldset>
 					<p class="mq__fine"><?php esc_html_e( 'These frames get a sign at the bottom with your logo and the words below.', 'marquee' ); ?></p>
-					<?php marquee_media_field( 'frame_logo', __( 'Logo on the frame (optional)', 'marquee' ), __( 'A PNG with a see-through background looks best. It sits on top of the sign.', 'marquee' ), array( (int) ridgeroad_mod( 'frame_logo' ) ), false ); ?>
+					<?php marquee_media_field( 'frame_logo', __( 'Logo on the frame (optional)', 'marquee' ), __( 'Size: about 800 × 400 pixels, PNG with a see-through background. It sits on top of the sign, up to about half the frame’s width.', 'marquee' ), array( (int) ridgeroad_mod( 'frame_logo' ) ), false ); ?>
 					<?php marquee_fields( array( 'frame_line', 'frame_sub' ) ); ?>
-					<?php marquee_media_field( 'frame_pics', __( 'Your own frames (optional)', 'marquee' ), __( 'Up to 6. Use PNG pictures with a see-through window in the middle, about 1092 × 1440. They are used just as they are, with no sign added, and show first.', 'marquee' ), array_filter( array_map( 'absint', explode( ',', (string) ridgeroad_mod( 'frame_pics' ) ) ) ), true ); ?>
+					<?php marquee_media_field( 'frame_pics', __( 'Your own frames (optional)', 'marquee' ), __( 'Up to 6. Size: 1092 × 1440 pixels (tall, 3 by 4), PNG, under 2 MB. The middle must be see-through: that’s where the visitor’s photo goes. Your frames are used just as they are, with no sign added, and show first.', 'marquee' ), array_filter( array_map( 'absint', explode( ',', (string) ridgeroad_mod( 'frame_pics' ) ) ) ), true ); ?>
 					<p class="mq__fine"><?php esc_html_e( 'Everything happens on the visitor’s phone: their picture is never uploaded to your site.', 'marquee' ); ?></p>
 				<?php marquee_pbox_end(); ?>
 

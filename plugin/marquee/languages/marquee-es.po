@@ -5651,3 +5651,9 @@ msgstr "Hasta 6. Usa imágenes PNG con una ventana transparente en el medio, de 
 
 msgid "Everything happens on the visitor’s phone: their picture is never uploaded to your site."
 msgstr "Todo pasa en el teléfono del visitante: su foto nunca se sube a tu sitio."
+
+msgid "Size: about 800 × 400 pixels, PNG with a see-through background. It sits on top of the sign, up to about half the frame’s width."
+msgstr "Tamaño: unos 800 × 400 píxeles, PNG con fondo transparente. Va encima del letrero y ocupa hasta la mitad del ancho del marco."
+
+msgid "Up to 6. Size: 1092 × 1440 pixels (tall, 3 by 4), PNG, under 2 MB. The middle must be see-through: that’s where the visitor’s photo goes. Your frames are used just as they are, with no sign added, and show first."
+msgstr "Hasta 6. Tamaño: 1092 × 1440 píxeles (vertical, 3 por 4), PNG, menos de 2 MB. El centro debe ser transparente: ahí va la foto del visitante. Tus marcos se usan tal como son, sin letrero, y aparecen primero."

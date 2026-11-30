@@ -7119,3 +7119,9 @@ msgstr ""
 
 msgid "Everything happens on the visitor’s phone: their picture is never uploaded to your site."
 msgstr ""
+
+msgid "Size: about 800 × 400 pixels, PNG with a see-through background. It sits on top of the sign, up to about half the frame’s width."
+msgstr ""
+
+msgid "Up to 6. Size: 1092 × 1440 pixels (tall, 3 by 4), PNG, under 2 MB. The middle must be see-through: that’s where the visitor’s photo goes. Your frames are used just as they are, with no sign added, and show first."
+msgstr ""
