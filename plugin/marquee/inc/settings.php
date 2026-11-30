@@ -87,7 +87,7 @@ function marquee_get( $key = null ) {
 /** Settings the theme stores as theme mods; Marquee edits them in the same place. */
 function marquee_theme_keys() {
 	return array(
-		'radio', 'listen_url', 'season_start', 'season_end', 'use_sunset', 'weeknight_start', 'weekend_start', 'weeknight_close', 'weekend_close',
+		'radio', 'listen_url', 'season_start', 'season_end', 'use_sunset', 'weeknight_start', 'weekend_start', 'weeknight_close', 'weekend_close', 'weekend_days',
 		'radar_station', 'cashapp_url', 'gb_show', 'names_on', 'names_geo', 'names_geo_miles', 'kids_show', 'lab_on', 'coloring_on', 'games_on', 'songs_show', 'contest_on', 'app_auto_on', 'snow_amount',
 		'sp_show', 'sp_title', 'sp_intro', 'sp_ask', 'sp_color', 'sponsors', 'facts_show', 'facts_style', 'facts_title', 'facts_tagline', 'facts_line', 'facts_photo', 'facts_hero', 'facts_did', 'facts_fav', 'facts', 'fav_past', 'gb_ts_site', 'gb_ts_secret', 'names_geo_unit', 'count_to', 'count_name', 'count_date', 'rf_viewer_url', 'rf_off_mode', 'rf_off_msg', 'facebook_url', 'instagram_url', 'youtube_url', 'tiktok_url', 'facebook_show', 'instagram_show', 'youtube_show', 'tiktok_show',
 	);
@@ -298,6 +298,24 @@ function marquee_save( $in ) {
 	}
 	if ( isset( $in['tm'] ) || isset( $in['tm_img'] ) ) {
 		marquee_save_fields( $in );
+	}
+	if ( isset( $in['weekend_days_sent'] ) && function_exists( 'ridgeroad_weekend_days' ) ) {
+		$was = ridgeroad_weekend_days();
+		$d   = array_values( array_unique( array_intersect( array_map( 'intval', (array) ( $in['weekend_days'] ?? array() ) ), range( 0, 6 ) ) ) );
+		sort( $d );
+		set_theme_mod( 'weekend_days', $d ? implode( ',', $d ) : 'none' );
+		// labels that still match the old nights follow the new ones ("Fri – Sat" becomes "Fri – Sun")
+		$rest = function ( $days ) {
+			return array_values( array_diff( range( 0, 6 ), $days ) );
+		};
+		$pairs = array( 'weekend_label' => array( $was, $d ), 'weeknight_label' => array( $rest( $was ), $rest( $d ) ) );
+		foreach ( $pairs as $k => $p ) {
+			$now = trim( (string) get_theme_mod( $k, '' ) );
+			$std = function_exists( 'ridgeroad_defaults' ) ? (string) ( ridgeroad_defaults()[ $k ] ?? '' ) : '';
+			if ( '' === $now || $now === $std || $now === ridgeroad_days_label( $p[0] ) ) {
+				set_theme_mod( $k, ridgeroad_days_label( $p[1] ) );
+			}
+		}
 	}
 	if ( isset( $in['features_sent'] ) || isset( $in['feat_keys'] ) ) {
 		$f     = isset( $in['feat'] ) ? (array) $in['feat'] : array();

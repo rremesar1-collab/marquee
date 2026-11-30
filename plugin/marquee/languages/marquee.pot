@@ -7041,3 +7041,36 @@ msgstr ""
 
 msgid "New Meta apps start in Development mode, and then only you can see what Marquee posts. In your app: App settings → Basic, fill in App domains (your site’s domain, like myshow.com), Privacy policy URL and Data deletion instructions URL (your site’s published privacy page works for both; WordPress makes one in Settings → Privacy), a Category and an App icon. At the bottom, + Add platform → Website, with your site’s address (without it, Facebook drops the App domain when you save). Save, then flip App Mode at the top from Development to Live. Posts made before that show up for everyone once it’s Live."
 msgstr ""
+
+msgid "Weeknight start time"
+msgstr ""
+
+msgid "Weeknight end time"
+msgstr ""
+
+msgid "Weekend start time"
+msgstr ""
+
+msgid "Weekend end time"
+msgstr ""
+
+msgid "Weeknight start"
+msgstr ""
+
+msgid "Weeknight end"
+msgstr ""
+
+msgid "Weekend start"
+msgstr ""
+
+msgid "Weekend end"
+msgstr ""
+
+msgid "Nights that use the weekend hours"
+msgstr ""
+
+msgid "The other nights use the weeknight hours. An end time after midnight counts as the same show night."
+msgstr ""
+
+msgid "Weekend nights"
+msgstr ""

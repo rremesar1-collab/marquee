@@ -50,10 +50,49 @@ function ridgeroad_is_canceled() {
 	return ! empty( $o['canceled'] ) || ( function_exists( 'ridgeroad_cancel_tonight_on' ) && ridgeroad_cancel_tonight_on() );
 }
 
+/** The nights that use the weekend hours (0 = Sunday … 6 = Saturday). Friday and Saturday unless the show picked others. */
+function ridgeroad_weekend_days() {
+	$v = trim( (string) ridgeroad_mod( 'weekend_days' ) );
+	if ( 'none' === $v ) {
+		return array();
+	}
+	$d = array_values( array_unique( array_intersect( array_map( 'intval', array_filter( explode( ',', $v ), 'strlen' ) ), range( 0, 6 ) ) ) );
+	return $d ? $d : array( 5, 6 );
+}
+
+/** "Fri – Sun", "Sat" or "Fri, Sun" for a set of nights. */
+function ridgeroad_days_label( $days ) {
+	global $wp_locale;
+	$days = array_values( array_unique( array_map( 'intval', (array) $days ) ) );
+	sort( $days );
+	$n = count( $days );
+	if ( ! $n || 7 === $n ) {
+		return 7 === $n ? __( 'Every night', 'ridgeroad' ) : '';
+	}
+	$ab = function ( $i ) use ( $wp_locale ) {
+		return $wp_locale ? $wp_locale->get_weekday_abbrev( $wp_locale->get_weekday( $i ) ) : gmdate( 'D', strtotime( 'Sunday +' . $i . ' days' ) );
+	};
+	// one run of nights in a row (it may wrap past Saturday, like Fri – Sun)
+	for ( $st = 0; $st < 7; $st++ ) {
+		if ( in_array( $st, $days, true ) && ! in_array( ( $st + 6 ) % 7, $days, true ) ) {
+			$run = 0;
+			while ( $run < 7 && in_array( ( $st + $run ) % 7, $days, true ) ) {
+				$run++;
+			}
+			if ( $run === $n ) {
+				return 1 === $n ? $ab( $st ) : $ab( $st ) . ' – ' . $ab( ( $st + $n - 1 ) % 7 );
+			}
+			break;
+		}
+	}
+	usort( $days, function ( $a, $b ) { return ( $a + 6 ) % 7 - ( $b + 6 ) % 7; } ); // Monday first
+	return implode( ', ', array_map( $ab, $days ) );
+}
+
 /** Start/end of the show night that begins on the given local date. */
 function ridgeroad_night( DateTimeImmutable $day ) {
 	$tz   = ridgeroad_tz();
-	$weekend = in_array( (int) $day->format( 'w' ), array( 5, 6 ), true ); // Fri, Sat.
+	$weekend = in_array( (int) $day->format( 'w' ), ridgeroad_weekend_days(), true ); // Fri, Sat unless the show picked other nights
 	if ( ridgeroad_mod( 'use_sunset' ) ) {
 		$noon = $day->setTime( 12, 0 );
 		$sun  = date_sun_info( $noon->getTimestamp(), RIDGEROAD_LAT, RIDGEROAD_LON );

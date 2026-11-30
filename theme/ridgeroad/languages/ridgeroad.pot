@@ -4584,3 +4584,22 @@ msgstr ""
 
 msgid "Type a reply of up to 300 characters."
 msgstr ""
+
+msgid "Weeknight start time"
+msgstr ""
+
+msgid "Weeknight end time"
+msgstr ""
+
+msgid "Weekend start time"
+msgstr ""
+
+msgid "Weekend end time"
+msgstr ""
+
+msgid "Every night"
+msgstr ""
+
+#, php-format
+msgid "Nightly %1$s – %2$s (%3$s until %4$s)"
+msgstr ""

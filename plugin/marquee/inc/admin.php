@@ -326,12 +326,22 @@ function marquee_admin_page() {
 				</div>
 				<p><label for="mq-mode"><?php esc_html_e( 'Lights on', 'marquee' ); ?></label><select id="mq-mode" name="start_mode"><option value="time" <?php selected( ! $tm( 'use_sunset' ) ); ?>><?php esc_html_e( 'At a set time', 'marquee' ); ?></option><option value="sunset" <?php selected( (bool) $tm( 'use_sunset' ) ); ?>><?php esc_html_e( 'At sunset', 'marquee' ); ?></option></select></p>
 				<div class="mq__row mq__row--4">
-					<p><label for="mq-ws"><?php esc_html_e( 'Sun–Thu start', 'marquee' ); ?></label><input id="mq-ws" name="weeknight_start" type="time" value="<?php echo esc_attr( $tm( 'weeknight_start' ) ); ?>"></p>
-					<p><label for="mq-wc"><?php esc_html_e( 'Sun–Thu end', 'marquee' ); ?></label><input id="mq-wc" name="weeknight_close" type="time" value="<?php echo esc_attr( $tm( 'weeknight_close' ) ); ?>"></p>
-					<p><label for="mq-fs"><?php esc_html_e( 'Fri–Sat start', 'marquee' ); ?></label><input id="mq-fs" name="weekend_start" type="time" value="<?php echo esc_attr( $tm( 'weekend_start' ) ); ?>"></p>
-					<p><label for="mq-fc"><?php esc_html_e( 'Fri–Sat end', 'marquee' ); ?></label><input id="mq-fc" name="weekend_close" type="time" value="<?php echo esc_attr( $tm( 'weekend_close' ) ); ?>"></p>
+					<p><label for="mq-ws"><?php esc_html_e( 'Weeknight start', 'marquee' ); ?></label><input id="mq-ws" name="weeknight_start" type="time" value="<?php echo esc_attr( $tm( 'weeknight_start' ) ); ?>"></p>
+					<p><label for="mq-wc"><?php esc_html_e( 'Weeknight end', 'marquee' ); ?></label><input id="mq-wc" name="weeknight_close" type="time" value="<?php echo esc_attr( $tm( 'weeknight_close' ) ); ?>"></p>
+					<p><label for="mq-fs"><?php esc_html_e( 'Weekend start', 'marquee' ); ?></label><input id="mq-fs" name="weekend_start" type="time" value="<?php echo esc_attr( $tm( 'weekend_start' ) ); ?>"></p>
+					<p><label for="mq-fc"><?php esc_html_e( 'Weekend end', 'marquee' ); ?></label><input id="mq-fc" name="weekend_close" type="time" value="<?php echo esc_attr( $tm( 'weekend_close' ) ); ?>"></p>
 				</div>
-				<p class="mq__fine"><?php esc_html_e( 'An end time after midnight counts as the same show night.', 'marquee' ); ?></p>
+				<fieldset class="mq-days"><legend><?php esc_html_e( 'Nights that use the weekend hours', 'marquee' ); ?></legend>
+					<input type="hidden" name="weekend_days_sent" value="1">
+					<?php
+					$mq_wd = function_exists( 'ridgeroad_weekend_days' ) ? ridgeroad_weekend_days() : array( 5, 6 );
+					global $wp_locale;
+					foreach ( array( 1, 2, 3, 4, 5, 6, 0 ) as $mq_d ) :
+						?>
+						<label class="mq-days__d"><input type="checkbox" name="weekend_days[]" value="<?php echo (int) $mq_d; ?>" <?php checked( in_array( $mq_d, $mq_wd, true ) ); ?>> <span><?php echo esc_html( $wp_locale->get_weekday_abbrev( $wp_locale->get_weekday( $mq_d ) ) ); ?></span></label>
+					<?php endforeach; ?>
+				</fieldset>
+				<p class="mq__fine"><?php esc_html_e( 'The other nights use the weeknight hours. An end time after midnight counts as the same show night.', 'marquee' ); ?></p>
 				<?php if ( ! $setup ) : ?>
 					<div class="mq__row mq__row--3">
 						<?php marquee_field( 'weeknight_label' ); marquee_field( 'weekend_label' ); marquee_field( 'start_offset' ); ?>

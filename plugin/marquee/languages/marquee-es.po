@@ -5573,3 +5573,36 @@ msgstr "¿Tú ves las publicaciones pero nadie más?"
 
 msgid "New Meta apps start in Development mode, and then only you can see what Marquee posts. In your app: App settings → Basic, fill in App domains (your site’s domain, like myshow.com), Privacy policy URL and Data deletion instructions URL (your site’s published privacy page works for both; WordPress makes one in Settings → Privacy), a Category and an App icon. At the bottom, + Add platform → Website, with your site’s address (without it, Facebook drops the App domain when you save). Save, then flip App Mode at the top from Development to Live. Posts made before that show up for everyone once it’s Live."
 msgstr "Las apps nuevas de Meta empiezan en modo Development, y así solo tú ves lo que publica Marquee. En tu app: App settings → Basic, completa App domains (el dominio de tu sitio, como myshow.com), Privacy policy URL y Data deletion instructions URL (la página de privacidad publicada de tu sitio sirve para las dos; WordPress crea una en Ajustes → Privacidad), una Category y un App icon. Abajo, + Add platform → Website, con la dirección de tu sitio (sin eso, Facebook borra el App domain al guardar). Guarda y cambia App Mode arriba de Development a Live. Lo publicado antes aparece para todos en cuanto esté en Live."
+
+msgid "Weeknight start time"
+msgstr "Hora de inicio entre semana"
+
+msgid "Weeknight end time"
+msgstr "Hora de fin entre semana"
+
+msgid "Weekend start time"
+msgstr "Hora de inicio del fin de semana"
+
+msgid "Weekend end time"
+msgstr "Hora de fin del fin de semana"
+
+msgid "Weeknight start"
+msgstr "Inicio entre semana"
+
+msgid "Weeknight end"
+msgstr "Fin entre semana"
+
+msgid "Weekend start"
+msgstr "Inicio fin de semana"
+
+msgid "Weekend end"
+msgstr "Fin fin de semana"
+
+msgid "Nights that use the weekend hours"
+msgstr "Noches con el horario de fin de semana"
+
+msgid "The other nights use the weeknight hours. An end time after midnight counts as the same show night."
+msgstr "Las demás noches usan el horario entre semana. Una hora de fin después de medianoche cuenta como la misma noche de show."
+
+msgid "Weekend nights"
+msgstr "Noches de fin de semana"

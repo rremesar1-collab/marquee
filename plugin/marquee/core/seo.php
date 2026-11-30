@@ -38,7 +38,11 @@ function ridgeroad_hours_text() {
 	$wk    = $fmt( ridgeroad_mod( 'weeknight_close' ) );
 	$we    = $fmt( ridgeroad_mod( 'weekend_close' ) );
 	/* translators: 1: start time, 2: weeknight close, 3: weekend close */
-	return $wk === $we ? sprintf( __( 'Nightly %1$s – %2$s', 'ridgeroad' ), $start, $wk ) : sprintf( __( 'Nightly %1$s – %2$s (Fri & Sat until %3$s)', 'ridgeroad' ), $start, $wk, $we );
+	if ( $wk === $we || ! ridgeroad_weekend_days() ) {
+		return sprintf( __( 'Nightly %1$s – %2$s', 'ridgeroad' ), $start, $wk );
+	}
+	/* translators: 1: start time, 2: weeknight close, 3: the weekend nights like "Fri – Sun", 4: weekend close */
+	return sprintf( __( 'Nightly %1$s – %2$s (%3$s until %4$s)', 'ridgeroad' ), $start, $wk, ridgeroad_days_label( ridgeroad_weekend_days() ), $we );
 }
 
 function ridgeroad_seo_description() {

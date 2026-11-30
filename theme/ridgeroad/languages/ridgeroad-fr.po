@@ -3540,3 +3540,22 @@ msgstr "%s vous a répondu"
 
 msgid "Type a reply of up to 300 characters."
 msgstr "Écrivez une réponse de 300 caractères maximum."
+
+msgid "Weeknight start time"
+msgstr "Heure de début en semaine"
+
+msgid "Weeknight end time"
+msgstr "Heure de fin en semaine"
+
+msgid "Weekend start time"
+msgstr "Heure de début le week-end"
+
+msgid "Weekend end time"
+msgstr "Heure de fin le week-end"
+
+msgid "Every night"
+msgstr "Tous les soirs"
+
+#, php-format
+msgid "Nightly %1$s – %2$s (%3$s until %4$s)"
+msgstr "Tous les soirs %1$s – %2$s (%3$s jusqu’à %4$s)"

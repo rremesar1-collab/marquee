@@ -32,6 +32,7 @@ function ridgeroad_defaults( $fresh = false ) {
 		'weeknight_label'   => __( 'Sun – Thu', 'ridgeroad' ),
 		'weeknight_close'   => '22:00',
 		'weekend_label'     => __( 'Fri – Sat', 'ridgeroad' ),
+		'weekend_days'      => '5,6', // the nights that use the weekend hours (0 = Sun … 6 = Sat)
 		'weekend_close'     => '23:00',
 		'start_offset'      => 0,
 		'use_sunset'        => 0,
@@ -436,11 +437,11 @@ function ridgeroad_customize_fields( $add, $image ) {
 	$add( 'season_start', 'rr_show', __( 'Season opening night', 'ridgeroad' ), 'date' );
 	$add( 'season_end', 'rr_show', __( 'Season last night', 'ridgeroad' ), 'date' );
 	$add( 'weeknight_label', 'rr_show', __( 'Weeknight label', 'ridgeroad' ) );
-	$add( 'weeknight_close', 'rr_show', __( 'Sun–Thu end time', 'ridgeroad' ), 'time' );
+	$add( 'weeknight_close', 'rr_show', __( 'Weeknight end time', 'ridgeroad' ), 'time' );
 	$add( 'weekend_label', 'rr_show', __( 'Weekend label', 'ridgeroad' ) );
-	$add( 'weekend_close', 'rr_show', __( 'Fri–Sat end time', 'ridgeroad' ), 'time' );
-	$add( 'weeknight_start', 'rr_show', __( 'Sun–Thu start time', 'ridgeroad' ), 'time' );
-	$add( 'weekend_start', 'rr_show', __( 'Fri–Sat start time', 'ridgeroad' ), 'time' );
+	$add( 'weekend_close', 'rr_show', __( 'Weekend end time', 'ridgeroad' ), 'time' );
+	$add( 'weeknight_start', 'rr_show', __( 'Weeknight start time', 'ridgeroad' ), 'time' );
+	$add( 'weekend_start', 'rr_show', __( 'Weekend start time', 'ridgeroad' ), 'time' );
 	$add( 'use_sunset', 'rr_show', __( 'Start at sunset instead of the times above', 'ridgeroad' ), 'checkbox' );
 	$add( 'start_offset', 'rr_show', __( 'Minutes after sunset the show starts (only when starting at sunset)', 'ridgeroad' ), 'number', array( 'input_attrs' => array( 'min' => -30, 'max' => 120 ) ) );
 	$add( 'ok_title', 'rr_show', __( 'Banner title — show on', 'ridgeroad' ) );
