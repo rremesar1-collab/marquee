@@ -412,7 +412,7 @@
 .mq-skin:not(#mq-0) .rr-tip p { color: #cfd3d3; }
 .mq-skin:not(#mq-0) .rr-tip__icon--car .rr-icon { color: #ff3b3b; fill: #e0141e; }
 .mq-skin:not(#mq-0) .rr-tip__icon--bulb .rr-icon { color: #ffe066; fill: #ffd84a; }
-.mq-skin:not(#mq-0) .rr-tip__icon--home .rr-icon, .mq-skin:not(#mq-0) .rr-tip__icon--camera .rr-icon { color: #ffc93c; }
+.mq-skin:not(#mq-0) .rr-tip__icon--home .rr-icon { color: #e5121e; } .mq-skin:not(#mq-0) .rr-tip__icon--camera .rr-icon { color: #4aa8ff; }
 .mq-skin:not(#mq-0) .rr-btn--red { background: linear-gradient(180deg, #ff2a3a, #d00c1c); }
 .mq-skin:not(#mq-0) .rr-btn--blue { background: linear-gradient(180deg, #0f3f8f, #082a66); }
 .mq-skin:not(#mq-0) .rr-h, .mq-skin:not(#mq-0) .rr-tip h3, .mq-skin:not(#mq-0) .rr-banner__title, .mq-skin:not(#mq-0) .rr-ribbon span, .mq-skin:not(#mq-0) .rr-weather__city { font-family: inherit; font-weight: 700; letter-spacing: 0; }

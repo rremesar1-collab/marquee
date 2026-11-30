@@ -57,12 +57,19 @@ function ridgeroad_cicon( $name, $class = '' ) {
 			. '<path d="M32 4C21 4 13 12 13 23c0 7 4 12 8 16 2 2 3 4 3 7h16c0-3 1-5 3-7 4-4 8-9 8-16C51 12 43 4 32 4z" fill="url(#' . $g . 'bu)"/>'
 			. '<path d="M27 30l5 6 5-6M32 36v10" fill="none" stroke="#e08a00" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"/>'
 			. '<rect x="23" y="47" width="18" height="5" rx="2" fill="#c9c9c9"/><rect x="24" y="52" width="16" height="4" rx="2" fill="#a8a8a8"/><path d="M27 56h10l-2 4h-6z" fill="#8a8a8a"/>',
-		'home'   => $gold . '<path d="M32 6L4 30h8v26h40V30h8z" fill="' . $G . '"/><path d="M32 6L4 30h8L32 13l20 17h8z" fill="#fff4b0" opacity=".45"/>'
-			. '<rect x="26" y="38" width="12" height="18" rx="1.5" fill="' . $dark . '"/><rect x="15" y="34" width="8" height="8" rx="1" fill="#3a1500"/><rect x="41" y="34" width="8" height="8" rx="1" fill="#3a1500"/>'
-			. '<rect x="44" y="10" width="6" height="12" fill="' . $G . '"/>',
-		'camera' => $gold . '<path d="M8 20h12l4-7h16l4 7h12c2 0 4 2 4 4v26c0 2-2 4-4 4H8c-2 0-4-2-4-4V24c0-2 2-4 4-4z" fill="' . $G . '"/>'
-			. '<circle cx="32" cy="36" r="13" fill="' . $dark . '"/><circle cx="32" cy="36" r="9" fill="none" stroke="#ffcc33" stroke-width="2.4"/><circle cx="29" cy="33" r="3" fill="#fff" opacity=".7"/>'
-			. '<rect x="48" y="24" width="6" height="4" rx="1" fill="#fff4b0"/>',
+		'home'   => $red . '<linearGradient id="' . $g . 'wl" x1="0" y1="0" x2="0" y2="1"><stop offset="0" stop-color="#fff6e0"/><stop offset="1" stop-color="#d8c29a"/></linearGradient>'
+			. '<rect x="12" y="28" width="40" height="28" fill="url(#' . $g . 'wl)"/>'
+			. '<path d="M32 5L3 31h8L32 13l21 18h8z" fill="' . $R . '"/><path d="M32 5L3 31h4L32 9l25 22h4z" fill="#ffb3a8" opacity=".35"/>'
+			. '<rect x="43" y="9" width="7" height="13" fill="' . $R . '"/><rect x="42" y="7" width="9" height="3" rx="1" fill="#fff"/>'
+			. '<rect x="27" y="40" width="10" height="16" rx="1.5" fill="#1f8a3a"/><circle cx="34.5" cy="48.5" r="1.1" fill="#ffd45c"/>'
+			. '<rect x="15" y="35" width="8" height="8" rx="1" fill="#ffd84a"/><rect x="41" y="35" width="8" height="8" rx="1" fill="#ffd84a"/>'
+			. '<path d="M19 35v8M15 39h8M45 35v8M41 39h8" stroke="#b07a12" stroke-width="1"/>'
+			. '<path d="M12 31c3 2 5 2 8 0s5-2 8 0 5 2 8 0 5-2 8 0 5 2 8 0" fill="none" stroke="#fff" stroke-width="2.4" stroke-linecap="round"/>',
+		'camera' => '<linearGradient id="' . $g . 'bl" x1="0" y1="0" x2="0" y2="1"><stop offset="0" stop-color="#7cc0ff"/><stop offset=".5" stop-color="#1f6fe0"/><stop offset="1" stop-color="#0b3f9a"/></linearGradient>'
+			. '<path d="M8 20h12l4-7h16l4 7h12c2 0 4 2 4 4v26c0 2-2 4-4 4H8c-2 0-4-2-4-4V24c0-2 2-4 4-4z" fill="url(#' . $g . 'bl)"/>'
+			. '<path d="M24 13h16l3 5H21z" fill="#cfe6ff" opacity=".5"/>'
+			. '<circle cx="32" cy="36" r="13" fill="#0a1a33"/><circle cx="32" cy="36" r="10" fill="none" stroke="#d9dee8" stroke-width="2.6"/><circle cx="32" cy="36" r="6" fill="#1c3f78"/><circle cx="29" cy="33" r="2.6" fill="#fff" opacity=".8"/>'
+			. '<rect x="47" y="24" width="7" height="4" rx="1" fill="#ffd45c"/>',
 		'tree'   => $grn . $gold . '<path d="M32 8L14 32h8L10 48h44L42 32h8z" fill="' . $N . '"/><rect x="28" y="48" width="8" height="8" fill="#6b3a12"/>'
 			. '<path d="M32 2l2.2 4.6 5 .7-3.6 3.5.9 5L32 13.4 27.5 15.8l.9-5-3.6-3.5 5-.7z" fill="' . $G . '"/>'
 			. '<circle cx="26" cy="30" r="2.2" fill="#ff3b30"/><circle cx="37" cy="27" r="2.2" fill="#ffd23c"/><circle cx="22" cy="43" r="2.2" fill="#4aa8ff"/><circle cx="33" cy="40" r="2.2" fill="#ff3b30"/><circle cx="43" cy="44" r="2.2" fill="#ffd23c"/>',
