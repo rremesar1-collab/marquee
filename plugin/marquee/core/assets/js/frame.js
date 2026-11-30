@@ -207,8 +207,36 @@
 		x.beginPath(); x.moveTo(X + r, Y); x.arcTo(X + w, Y, X + w, Y + h, r); x.arcTo(X + w, Y + h, X, Y + h, r);
 		x.arcTo(X, Y + h, X, Y, r); x.arcTo(X, Y, X + w, Y, r); x.closePath();
 	}
+	/* with a logo: the logo big at the bottom (like a frame with the show's name painted in), and a small plaque under it */
+	function logoSign(P, Wd, Ht) {
+		var wideF = Wd > Ht, sub = (C.sub || '').trim(), site = (C.site || '').trim();
+		var plH = sub && site ? (wideF ? 78 : 96) : (sub || site ? (wideF ? 52 : 62) : 0);
+		var plW = Math.round(Math.min(Wd * (wideF ? 0.4 : 0.62), 700)), plX = (Wd - plW) / 2, plY = Ht - (wideF ? 26 : 34) - plH;
+		var mw = Wd * (wideF ? 0.36 : 0.8), mh = Ht * (wideF ? 0.27 : 0.3);
+		var sc = Math.min(mw / flogo.width, mh / flogo.height), lw = flogo.width * sc, lh = flogo.height * sc;
+		var ly = (plH ? plY + 18 : Ht - 30) - lh;
+		x.save(); x.shadowColor = 'rgba(0,0,0,.6)'; x.shadowBlur = 24; x.shadowOffsetY = 6;
+		x.drawImage(flogo, (Wd - lw) / 2, ly, lw, lh); x.restore();
+		if (!plH) { return; }
+		x.save(); x.shadowColor = 'rgba(0,0,0,.5)'; x.shadowBlur = 16; x.shadowOffsetY = 4;
+		var g = x.createLinearGradient(0, plY, 0, plY + plH); g.addColorStop(0, P.fill[0]); g.addColorStop(1, P.fill[1]);
+		rrect(plX, plY, plW, plH, plH / 2.4); x.fillStyle = g; x.fill(); x.restore();
+		var t = x.createLinearGradient(0, plY, 0, plY + plH); t.addColorStop(0, P.trim[0]); t.addColorStop(.5, P.trim[1]); t.addColorStop(1, P.trim[2]);
+		x.lineWidth = 5; x.strokeStyle = t; rrect(plX, plY, plW, plH, plH / 2.4); x.stroke();
+		x.textAlign = 'center'; x.textBaseline = 'middle';
+		x.shadowColor = 'rgba(0,0,0,.6)'; x.shadowBlur = 6; x.shadowOffsetY = 2;
+		var f1 = wideF ? 30 : 38, f2 = wideF ? 20 : 25;
+		if (sub && site) {
+			fit(sub, plW - 50, f1, '700', HEAD); x.fillStyle = P.sub; x.fillText(sub, Wd / 2, plY + plH * 0.36);
+			fit(site, plW - 50, f2, '700', BODY); x.fillStyle = P.big; x.fillText(site, Wd / 2, plY + plH * 0.74);
+		} else {
+			var one = sub || site; fit(one, plW - 50, f1, '700', sub ? HEAD : BODY); x.fillStyle = P.sub; x.fillText(one, Wd / 2, plY + plH / 2 + 1);
+		}
+		x.shadowColor = 'transparent'; x.shadowBlur = 0; x.shadowOffsetY = 0; x.textBaseline = 'alphabetic';
+	}
 	function sign(key, b) {
 		var P = PAL[key] || PAL.red, Wd = cv.width, Ht = cv.height;
+		if (flogo) { logoSign(P, Wd, Ht); return; }
 		var big = (C.big || '').trim(), sub = [C.sub, C.site].filter(Boolean).join('  \u2605  ');
 		var wideF = Wd > Ht, z = wideF ? 0.72 : 1;
 		/* wide frames (group pictures): a smaller sign sitting low on the snow, so it doesn't cover faces */
