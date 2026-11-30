@@ -5,7 +5,7 @@ Tags: christmas lights, xlights, fpp, remote falcon, light show
 Requires at least: 6.0
 Tested up to: 6.8
 Requires PHP: 7.4
-Stable tag: 0.20.22
+Stable tag: 0.20.23
 License: GPLv2 or later
 License URI: https://www.gnu.org/licenses/gpl-2.0.html
 
@@ -53,6 +53,9 @@ Yes. With the Marquee Festive theme the show sections use its look. With any oth
 Marquee → Settings → "Send feedback", or email support@alateka.com.
 
 == Changelog ==
+
+= 0.20.23 =
+* Photo frame, group pictures: a wide (landscape) photo gets the wide version of each built-in frame, with a smaller sign low on the snow so it doesn't cover faces. In your own tall frames, a wide photo is fit whole (nobody cut off) with a soft copy of it filling the rest.
 
 = 0.20.22 =
 * Photo frame: visitors take a picture and get it back in a Christmas frame, ready to save or share. The photo never leaves their phone. Turn it on in Settings → Your home page → Photo frame.
