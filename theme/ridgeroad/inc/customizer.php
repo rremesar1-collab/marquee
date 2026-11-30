@@ -114,6 +114,9 @@ function ridgeroad_defaults( $fresh = false ) {
 		'live_url'          => '',
 		'live_title'        => __( 'Watch the Show Live', 'ridgeroad' ),
 		'live_text'         => __( 'Can’t make it out tonight? Watch the lights from home — turn up the volume!', 'ridgeroad' ),
+		'show_frame'        => 0,
+		'frame_title'       => __( 'Take a Picture With the Lights', 'ridgeroad' ),
+		'frame_line'        => '',   // the words on the frame; empty = "I visited (your show's name)"
 		// Visitor tips.
 		'tips_title'        => __( 'Before You Visit', 'ridgeroad' ),
 		'tip1_icon'         => 'car',
@@ -339,6 +342,7 @@ add_action( 'customize_register', function ( WP_Customize_Manager $wp ) {
 		'rr_show'    => __( 'Show Hours & Status', 'ridgeroad' ),
 		'rr_weather' => __( 'Weather', 'ridgeroad' ),
 		'rr_live'    => __( 'Live Camera (YouTube)', 'ridgeroad' ),
+		'rr_frame'   => __( 'Photo Frame', 'ridgeroad' ),
 		'rr_tips'    => __( 'Visitor Tips', 'ridgeroad' ),
 		'rr_seq'     => __( 'Songs Page: Show Videos', 'ridgeroad' ),
 		'rr_songs'   => __( 'Songs Page: Favorite Song Voting', 'ridgeroad' ),
@@ -476,6 +480,9 @@ function ridgeroad_customize_fields( $add, $image ) {
 	$add( 'live_url', 'rr_live', __( 'YouTube channel or live video link', 'ridgeroad' ), 'text', array( 'description' => __( 'Paste your channel link (youtube.com/channel/UC…) or channel ID — the section then always shows whatever you are streaming. A single live video link also works. Leave empty to hide the section.', 'ridgeroad' ) ) );
 	$add( 'live_title', 'rr_live', __( 'Section title', 'ridgeroad' ) );
 	$add( 'live_text', 'rr_live', __( 'Text under the title', 'ridgeroad' ), 'textarea' );
+	$add( 'show_frame', 'rr_frame', __( 'Show the photo frame section', 'ridgeroad' ), 'checkbox' );
+	$add( 'frame_title', 'rr_frame', __( 'Section title', 'ridgeroad' ) );
+	$add( 'frame_line', 'rr_frame', __( 'Words on the frame', 'ridgeroad' ), 'text', array( 'description' => __( 'Big words at the bottom of every picture. Leave empty for “I visited (your show’s name)”. The year and your website are added under them.', 'ridgeroad' ) ) );
 
 	// Sequence videos.
 	$add( 'seq_show', 'rr_seq', __( 'Show the show videos (on the Songs & Videos page)', 'ridgeroad' ), 'checkbox', array( 'description' => __( 'Add your MP4 videos in WP Admin → My Sequences. They appear on the Songs & Videos page (yoursite.com/songs/), not the home page.', 'ridgeroad' ) ) );

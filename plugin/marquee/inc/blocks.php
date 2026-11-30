@@ -23,6 +23,7 @@ function marquee_sections() {
 		'weather'   => array( __( 'Weather', 'marquee' ), __( 'Weather now, tonight hour by hour, and the radar.', 'marquee' ), 'cloud' ),
 		'playlist'  => array( __( 'Tonight’s Playlist', 'marquee' ), __( 'The song list from Remote Falcon, with the song playing now lit up.', 'marquee' ), 'playlist-audio' ),
 		'live-cam'  => array( __( 'Live Camera', 'marquee' ), __( 'Your YouTube live stream (set it in Marquee → Settings → Home page → Live camera).', 'marquee' ), 'video-alt3' ),
+		'frame'     => array( __( 'Photo Frame', 'marquee' ), __( 'Visitors put your show’s frame around their picture (Marquee → Settings → Home page → Photo frame).', 'marquee' ), 'camera' ),
 		'visit'     => array( __( 'Before You Visit', 'marquee' ), __( 'Your visitor tips.', 'marquee' ), 'info' ),
 		'explore'   => array( __( 'Songs & Kids’ Corner Links', 'marquee' ), __( 'Two big buttons to the Songs page and the Kids’ Corner.', 'marquee' ), 'admin-links' ),
 		'showwall'  => array( __( 'Kids’ Show Wall', 'marquee' ), __( 'The newest kids’ light shows from the contest, with their hearts (shows only when the contest has approved shows).', 'marquee' ), 'format-gallery' ),
@@ -83,7 +84,7 @@ function marquee_section_html( $slug ) {
 			ridgeroad_part( 'show' );
 			ridgeroad_part( 'weather' );
 			echo '</div>';
-			foreach ( array( 'playlist', 'live-cam', 'visit', 'explore', 'showwall', 'stats', 'guestbook', 'sponsors' ) as $p ) {
+			foreach ( array( 'playlist', 'live-cam', 'frame', 'visit', 'explore', 'showwall', 'stats', 'guestbook', 'sponsors' ) as $p ) {
 				ridgeroad_part( $p );
 			}
 			echo '<div id="support" class="rr-grid rr-grid--support">';

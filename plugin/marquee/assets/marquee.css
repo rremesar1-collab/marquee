@@ -601,6 +601,17 @@
 .mq-skin:not(#mq-0) .rr-gbl__meta { display: flex; justify-content: space-between; gap: 10px; margin: 6px 0 0; font-size: 13px; color: #cfd6e8; }
 .mq-skin:not(#mq-0) .rr-gbl__meta b { color: #fde866; }
 .mq-skin:not(#mq-0) .rr-gbl__more { margin: 10px auto 0; background: none; border: 0; cursor: pointer; font: 700 14px var(--f-body); font-family: inherit; }
+.mq-skin:not(#mq-0) .rr-photo { margin-top: 26px; }
+.mq-skin:not(#mq-0) .rr-photo__panel { padding: 24px; text-align: center; }
+.mq-skin:not(#mq-0) .rr-photo__start[hidden], .mq-skin:not(#mq-0) .rr-photo__done[hidden], .mq-skin:not(#mq-0) .rr-photo__btns [hidden] { display: none !important; }
+.mq-skin:not(#mq-0) .rr-photo__text { margin: 0 auto 18px; max-width: 46ch; font-size: 17px; }
+.mq-skin:not(#mq-0) .rr-photo__pick { display: inline-flex; align-items: center; gap: 8px; min-height: 52px; padding: 0 26px; font-size: 18px; cursor: pointer; }
+.mq-skin:not(#mq-0) .rr-photo__pick:focus-within { outline: 3px solid #fff; outline-offset: 3px; }
+.mq-skin:not(#mq-0) .rr-photo__fine { display: block; margin-top: 12px; color: var(--muted); font-size: 13.5px; }
+.mq-skin:not(#mq-0) .rr-photo__img { display: block; width: min(100%, 420px); height: auto; margin: 0 auto; border-radius: 12px; box-shadow: 0 10px 30px rgba(0, 0, 0, .45); }
+.mq-skin:not(#mq-0) .rr-photo__btns { display: flex; flex-wrap: wrap; justify-content: center; gap: 10px; margin: 18px 0 0; }
+.mq-skin:not(#mq-0) .rr-photo__btns .rr-btn { min-height: 46px; display: inline-flex; align-items: center; text-decoration: none; }
+.mq-skin:not(#mq-0) .rr-photo__msg { margin: 10px 0 0; min-height: 1.3em; color: var(--gold); font-weight: 600; }
 .mq-skin:not(#mq-0) .rr-gbl__reply { margin: 10px 0 0 12px; padding: 8px 12px; border-left: 3px solid var(--gold); border-radius: 0 8px 8px 0; background: rgba(0, 0, 0, .28); }
 .mq-skin:not(#mq-0) .rr-gbl__rby { margin: 0 0 2px; font: 700 12.5px/1.3 var(--f-body); color: var(--gold); }
 .mq-skin:not(#mq-0) .rr-gbl__rmsg { margin: 0; font-size: 15px; line-height: 1.45; color: #fff6e6; overflow-wrap: anywhere; }
