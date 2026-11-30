@@ -3684,3 +3684,6 @@ msgstr "Signer"
 
 msgid "When to show it"
 msgstr "Quand l’afficher"
+
+msgid "Headlights off"
+msgstr "Phares éteints"

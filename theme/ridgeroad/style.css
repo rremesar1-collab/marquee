@@ -796,6 +796,7 @@ a.rr-sp__card:focus-visible { outline: 2px solid var(--gold); outline-offset: 4p
 .rr-tip__icon .rr-cicon { width: 46px; height: 46px; filter: drop-shadow(0 0 7px rgba(255, 200, 60, .65)); }
 .rr-tip__icon--car .rr-cicon, .rr-h__heart .rr-cicon { filter: drop-shadow(0 0 7px rgba(255, 40, 40, .75)); }
 .rr-tip__icon--bulb .rr-cicon { filter: drop-shadow(0 0 10px rgba(255, 230, 80, .95)); }
+.rr-tip__icon--headlight .rr-cicon { filter: drop-shadow(0 0 9px rgba(255, 220, 60, .65)); }
 .rr-tip__icon--camera .rr-cicon { filter: drop-shadow(0 0 8px rgba(255, 255, 255, .5)); }
 .rr-tip__icon--home .rr-cicon { filter: drop-shadow(0 0 7px rgba(255, 120, 80, .6)); }
 .rr-h__tree .rr-cicon, .rr-h__heart .rr-cicon, .rr-h__star .rr-cicon, .rr-h__mail .rr-cicon { width: 34px; height: 34px; }

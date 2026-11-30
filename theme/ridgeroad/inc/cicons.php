@@ -65,6 +65,10 @@ function ridgeroad_cicon( $name, $class = '' ) {
 			. '<rect x="15" y="35" width="8" height="8" rx="1" fill="#ffd84a"/><rect x="41" y="35" width="8" height="8" rx="1" fill="#ffd84a"/>'
 			. '<path d="M19 35v8M15 39h8M45 35v8M41 39h8" stroke="#b07a12" stroke-width="1"/>'
 			. '<path d="M12 31c3 2 5 2 8 0s5-2 8 0 5 2 8 0 5-2 8 0 5 2 8 0" fill="none" stroke="#fff" stroke-width="2.4" stroke-linecap="round"/>',
+		'headlight' => '<radialGradient id="' . $g . 'hl" cx=".4" cy=".4" r=".7"><stop offset="0" stop-color="#ffffff"/><stop offset=".45" stop-color="#fff59a"/><stop offset="1" stop-color="#ffbf1f"/></radialGradient>'
+			. '<path d="M30 14c-12 0-20 8-20 18s8 18 20 18h4c2 0 3-1 3-3V17c0-2-1-3-3-3z" fill="url(#' . $g . 'hl)" stroke="#b07a12" stroke-width="2"/>'
+			. '<g stroke="#ffd84a" stroke-width="4.2" stroke-linecap="round"><path d="M42 19h14"/><path d="M42 27h14"/><path d="M42 36h14"/><path d="M42 45h14"/></g>'
+			. '<path d="M8 56L56 8" stroke="#e5121e" stroke-width="6" stroke-linecap="round"/><path d="M8 56L56 8" stroke="#ff8a80" stroke-width="2" stroke-linecap="round" opacity=".6"/>',
 		'camera' => '<linearGradient id="' . $g . 'bl" x1="0" y1="0" x2="0" y2="1"><stop offset="0" stop-color="#ffffff"/><stop offset=".5" stop-color="#c9ccd6"/><stop offset="1" stop-color="#7d8394"/></linearGradient>'
 			. '<path d="M8 20h12l4-7h16l4 7h12c2 0 4 2 4 4v26c0 2-2 4-4 4H8c-2 0-4-2-4-4V24c0-2 2-4 4-4z" fill="url(#' . $g . 'bl)"/>'
 			. '<path d="M24 13h16l3 5H21z" fill="#ffffff" opacity=".45"/>'

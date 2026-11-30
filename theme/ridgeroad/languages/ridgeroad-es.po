@@ -3684,3 +3684,6 @@ msgstr "Firma"
 
 msgid "When to show it"
 msgstr "Cuándo mostrarlo"
+
+msgid "Headlights off"
+msgstr "Luces apagadas"

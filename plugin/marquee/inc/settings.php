@@ -800,3 +800,16 @@ function marquee_save_facts( $in ) {
 	set_theme_mod( 'fav_past', array_values( $past ) );
 }
 
+
+/* One time: a "Headlights" tip still using the light bulb gets the new headlights-off icon. */
+add_action( 'admin_init', function () {
+	if ( get_option( 'marquee_mig_headlight' ) || ! function_exists( 'ridgeroad_mod' ) ) {
+		return;
+	}
+	update_option( 'marquee_mig_headlight', 1, false );
+	for ( $i = 1; $i <= 4; $i++ ) {
+		if ( 'bulb' === get_theme_mod( "tip{$i}_icon" ) && false !== stripos( (string) ridgeroad_mod( "tip{$i}_title" ), 'headlight' ) ) {
+			set_theme_mod( "tip{$i}_icon", 'headlight' );
+		}
+	}
+} );
