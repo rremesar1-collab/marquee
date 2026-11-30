@@ -5657,3 +5657,6 @@ msgstr "Taille : environ 800 × 400 pixels, PNG avec un fond transparent. Il se 
 
 msgid "Up to 6. Size: 1092 × 1440 pixels (tall, 3 by 4), PNG, under 2 MB. The middle must be see-through: that’s where the visitor’s photo goes. Your frames are used just as they are, with no sign added, and show first."
 msgstr "Jusqu’à 6. Taille : 1092 × 1440 pixels (vertical, 3 sur 4), PNG, moins de 2 Mo. Le milieu doit être transparent : c’est là que va la photo du visiteur. Vos cadres sont utilisés tels quels, sans enseigne, et apparaissent en premier."
+
+msgid "Cards that open the Songs page, the Kids’ Corner and the Guestbook page."
+msgstr "Des cartes qui ouvrent la page des chansons, le Coin des enfants et la page du livre d’or."

@@ -58,6 +58,9 @@ Marquee → Settings → "Send feedback", or email support@alateka.com.
 * Photo frame: visitors take a picture and get it back in a Christmas frame, ready to save or share. The photo never leaves their phone. Turn it on in Settings → Your home page → Photo frame.
 * Four built-in frames (Red & Gold, Green & Gold, Purple & Silver, Blue & Silver) with a sign showing your show's name, the year and your website, plus your logo if you add one.
 * Your own frames: upload up to 6 frame pictures (PNG with a see-through window). Visitors pick the one they like.
+* Shorter home page: the Songs, Kids' Corner and Guestbook links are now snow-topped cards, side by side.
+* The guestbook can have its own page (Settings → Guestbook → "Give the guestbook its own page"). The home page then shows a Guestbook card instead of all the messages.
+* The countdown hides while the show is on or canceled tonight.
 
 = 0.20.20 =
 * Pick which nights use the weekend hours (Settings → Show details → Schedule). Friday and Saturday unless you pick others, like Friday through Sunday. The labels follow the nights you pick.

@@ -7125,3 +7125,6 @@ msgstr ""
 
 msgid "Up to 6. Size: 1092 × 1440 pixels (tall, 3 by 4), PNG, under 2 MB. The middle must be see-through: that’s where the visitor’s photo goes. Your frames are used just as they are, with no sign added, and show first."
 msgstr ""
+
+msgid "Cards that open the Songs page, the Kids’ Corner and the Guestbook page."
+msgstr ""

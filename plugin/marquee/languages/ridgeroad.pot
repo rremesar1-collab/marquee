@@ -4686,3 +4686,42 @@ msgstr ""
 
 msgid "Computers don’t see it, so it’s for people at the show."
 msgstr ""
+
+msgid "Give the guestbook its own page"
+msgstr ""
+
+msgid "The home page shows a Guestbook card that opens it. This makes the home page shorter."
+msgstr ""
+
+msgid "The guestbook is resting right now. Check back soon!"
+msgstr ""
+
+msgid "Videos & Voting"
+msgstr ""
+
+msgid "Vote for a Song"
+msgstr ""
+
+msgid "Watch this year’s songs and vote for Fan Favorite Friday"
+msgstr ""
+
+msgid "Watch videos of this year’s songs"
+msgstr ""
+
+msgid "Pick your favorite song for Fan Favorite Friday"
+msgstr ""
+
+msgid "make a light show"
+msgstr ""
+
+msgid "games"
+msgstr ""
+
+msgid "Fun things to do for kids"
+msgstr ""
+
+msgid "Read the messages from visitors and leave one of your own"
+msgstr ""
+
+msgid "Sign It"
+msgstr ""

@@ -3642,3 +3642,42 @@ msgstr "Afficher seulement sur les téléphones et tablettes"
 
 msgid "Computers don’t see it, so it’s for people at the show."
 msgstr "Les ordinateurs ne le voient pas : c’est pour les gens présents au spectacle."
+
+msgid "Give the guestbook its own page"
+msgstr "Donner au livre d’or sa propre page"
+
+msgid "The home page shows a Guestbook card that opens it. This makes the home page shorter."
+msgstr "La page d’accueil affiche une carte Livre d’or qui l’ouvre. La page d’accueil est ainsi plus courte."
+
+msgid "The guestbook is resting right now. Check back soon!"
+msgstr "Le livre d’or se repose pour le moment. Revenez bientôt !"
+
+msgid "Videos & Voting"
+msgstr "Vidéos et votes"
+
+msgid "Vote for a Song"
+msgstr "Votez pour une chanson"
+
+msgid "Watch this year’s songs and vote for Fan Favorite Friday"
+msgstr "Regardez les chansons de cette année et votez pour le Vendredi du favori"
+
+msgid "Watch videos of this year’s songs"
+msgstr "Regardez les vidéos des chansons de cette année"
+
+msgid "Pick your favorite song for Fan Favorite Friday"
+msgstr "Choisissez votre chanson préférée pour le Vendredi du favori"
+
+msgid "make a light show"
+msgstr "créer un spectacle de lumières"
+
+msgid "games"
+msgstr "des jeux"
+
+msgid "Fun things to do for kids"
+msgstr "Des activités amusantes pour les enfants"
+
+msgid "Read the messages from visitors and leave one of your own"
+msgstr "Lisez les messages des visiteurs et laissez le vôtre"
+
+msgid "Sign It"
+msgstr "Signer"
