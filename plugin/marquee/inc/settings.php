@@ -296,6 +296,10 @@ function marquee_save( $in ) {
 	if ( isset( $in['facts_sent'] ) ) {
 		marquee_save_facts( $in );
 	}
+	if ( isset( $in['frame_sent'] ) ) {
+		$ids = array_filter( array_map( 'absint', explode( ',', (string) ( $in['frame_pics'] ?? '' ) ) ), 'wp_attachment_is_image' );
+		set_theme_mod( 'frame_pics', implode( ',', array_slice( array_values( array_unique( $ids ) ), 0, 6 ) ) );
+	}
 	if ( isset( $in['tm'] ) || isset( $in['tm_img'] ) ) {
 		marquee_save_fields( $in );
 	}

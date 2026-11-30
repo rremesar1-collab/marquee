@@ -65,7 +65,7 @@
 	}
 
 	function draw(img) {
-		R = 7; ci = 0;
+		R = 7; ci = 0; cv.width = W; cv.height = H;
 		// night background with stars
 		var bg = x.createLinearGradient(0, 0, 0, H); bg.addColorStop(0, '#0c1a46'); bg.addColorStop(1, '#040817');
 		x.fillStyle = bg; x.fillRect(0, 0, W, H);
@@ -121,6 +121,71 @@
 		x.font = '700 38px ' + BODY; x.fillStyle = '#ffd45c';
 		fit(sub, W - 120, 38, '700', BODY); x.fillText(sub, W / 2, foot);
 
+		out();
+	}
+
+	/* the owner's own frames (PNG with a see-through window): the photo goes in the window, the frame on top */
+	var frames = C.frames || [], cur = 0, last = null, fimg = {};
+	function loadFrame(i) {
+		return new Promise(function (ok) {
+			if (fimg[i]) { ok(fimg[i]); return; }
+			var im = new Image();
+			im.onload = function () { fimg[i] = im; ok(im); };
+			im.onerror = function () { ok(null); };
+			im.src = frames[i].u;
+		});
+	}
+	/* where the window is: the see-through area around the middle of the upper part */
+	function hole(im) {
+		if (im._hole) { return im._hole; }
+		var s = 4, w = Math.round(im.width / s), h = Math.round(im.height / s), box = null;
+		try {
+			var c = document.createElement('canvas'); c.width = w; c.height = h;
+			var g = c.getContext('2d'); g.drawImage(im, 0, 0, w, h);
+			var d = g.getImageData(0, 0, w, h).data, seen = new Uint8Array(w * h), st = [((h / 3) | 0) * w + ((w / 2) | 0)];
+			var x0 = w, y0 = h, x1 = 0, y1 = 0;
+			while (st.length) {
+				var p = st.pop();
+				if (seen[p]) { continue; }
+				seen[p] = 1;
+				if (d[p * 4 + 3] >= 60) { continue; }
+				var px = p % w, py = (p / w) | 0;
+				if (px < x0) { x0 = px; } if (px > x1) { x1 = px; } if (py < y0) { y0 = py; } if (py > y1) { y1 = py; }
+				if (px > 0) { st.push(p - 1); } if (px < w - 1) { st.push(p + 1); }
+				if (py > 0) { st.push(p - w); } if (py < h - 1) { st.push(p + w); }
+			}
+			if (x1 - x0 > 10 && y1 - y0 > 10) { box = [x0 * s, y0 * s, (x1 - x0 + 1) * s, (y1 - y0 + 1) * s]; }
+		} catch (e) {}
+		im._hole = box || [im.width * .1, im.height * .08, im.width * .8, im.height * .6];
+		return im._hole;
+	}
+	function drawOwn(img, fr) {
+		var fw = fr.naturalWidth || fr.width, fh = fr.naturalHeight || fr.height;
+		cv.width = fw; cv.height = fh;
+		var b = hole(fr), pad = 12, bx = b[0] - pad, by = b[1] - pad, bw = b[2] + 2 * pad, bh = b[3] + 2 * pad;
+		x.fillStyle = '#0c1a46'; x.fillRect(0, 0, fw, fh);
+		var sc = Math.max(bw / img.width, bh / img.height), dw = img.width * sc, dh = img.height * sc;
+		x.save(); x.beginPath(); x.rect(bx, by, bw, bh); x.clip();
+		x.drawImage(img, bx + (bw - dw) / 2, by + (bh - dh) / 2, dw, dh);
+		x.restore();
+		x.drawImage(fr, 0, 0, fw, fh);
+		out();
+	}
+	function render() {
+		if (!last) { return; }
+		if (!frames.length) { draw(last); return; }
+		loadFrame(cur).then(function (fr) { if (fr) { drawOwn(last, fr); } else { draw(last); } });
+	}
+	box.addEventListener('click', function (e) {
+		var b = e.target.closest('[data-rr-frame-pick]');
+		if (!b) { return; }
+		cur = +b.getAttribute('data-rr-frame-pick') || 0;
+		box.querySelectorAll('[data-rr-frame-pick]').forEach(function (n) { n.setAttribute('aria-pressed', n === b ? 'true' : 'false'); });
+		render();
+	});
+	if (frames.length) { loadFrame(0); }
+
+	function out() {
 		cv.toBlob(function (bl) {
 			blob = bl;
 			if (url) { URL.revokeObjectURL(url); }
@@ -139,8 +204,9 @@
 		img.onload = function () {
 			URL.revokeObjectURL(u);
 			var ready = document.fonts ? document.fonts.ready : Promise.resolve();
-			var waitLogo = new Promise(function (ok) { if (!C.logo || logo) { ok(); return; } var t = setInterval(function () { if (logo) { clearInterval(t); ok(); } }, 100); setTimeout(function () { clearInterval(t); ok(); }, 3000); });
-			Promise.all([ready, waitLogo]).then(function () { draw(img); });
+			var waitLogo = new Promise(function (ok) { if (!C.logo || logo || (C.frames && C.frames.length)) { ok(); return; } var t = setInterval(function () { if (logo) { clearInterval(t); ok(); } }, 100); setTimeout(function () { clearInterval(t); ok(); }, 3000); });
+			last = img;
+			Promise.all([ready, waitLogo]).then(render);
 		};
 		img.onerror = function () { URL.revokeObjectURL(u); msg(C.t.bad); $('[data-rr-frame-done]').hidden = false; };
 		img.src = u;
