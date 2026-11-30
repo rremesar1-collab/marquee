@@ -7098,3 +7098,24 @@ msgstr ""
 
 msgid "Visitors take a picture and get it back in your show’s frame to share"
 msgstr ""
+
+msgid "Frames visitors can pick"
+msgstr ""
+
+msgid "These frames get a sign at the bottom with your logo and the words below."
+msgstr ""
+
+msgid "Logo on the frame (optional)"
+msgstr ""
+
+msgid "A PNG with a see-through background looks best. It sits on top of the sign."
+msgstr ""
+
+msgid "Your own frames (optional)"
+msgstr ""
+
+msgid "Up to 6. Use PNG pictures with a see-through window in the middle, about 1092 × 1440. They are used just as they are, with no sign added, and show first."
+msgstr ""
+
+msgid "Everything happens on the visitor’s phone: their picture is never uploaded to your site."
+msgstr ""

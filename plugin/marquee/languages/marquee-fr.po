@@ -5630,3 +5630,24 @@ msgstr "Les visiteurs prennent une photo et la récupèrent dans le cadre de vot
 
 msgid "Your own frames"
 msgstr "Vos propres cadres"
+
+msgid "Frames visitors can pick"
+msgstr "Cadres que les visiteurs peuvent choisir"
+
+msgid "These frames get a sign at the bottom with your logo and the words below."
+msgstr "Ces cadres ont une enseigne en bas avec votre logo et les mots ci-dessous."
+
+msgid "Logo on the frame (optional)"
+msgstr "Logo sur le cadre (facultatif)"
+
+msgid "A PNG with a see-through background looks best. It sits on top of the sign."
+msgstr "Un PNG avec un fond transparent rend mieux. Il se place au-dessus de l’enseigne."
+
+msgid "Your own frames (optional)"
+msgstr "Vos propres cadres (facultatif)"
+
+msgid "Up to 6. Use PNG pictures with a see-through window in the middle, about 1092 × 1440. They are used just as they are, with no sign added, and show first."
+msgstr "Jusqu’à 6. Utilisez des images PNG avec une fenêtre transparente au milieu, d’environ 1092 × 1440. Elles sont utilisées telles quelles, sans enseigne, et apparaissent en premier."
+
+msgid "Everything happens on the visitor’s phone: their picture is never uploaded to your site."
+msgstr "Tout se passe sur le téléphone du visiteur : sa photo n’est jamais envoyée sur votre site."

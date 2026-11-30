@@ -5630,3 +5630,24 @@ msgstr "Los visitantes se toman una foto y la reciben con el marco de tu show pa
 
 msgid "Your own frames"
 msgstr "Tus propios marcos"
+
+msgid "Frames visitors can pick"
+msgstr "Marcos que los visitantes pueden elegir"
+
+msgid "These frames get a sign at the bottom with your logo and the words below."
+msgstr "Estos marcos llevan un letrero abajo con tu logo y las palabras de abajo."
+
+msgid "Logo on the frame (optional)"
+msgstr "Logo en el marco (opcional)"
+
+msgid "A PNG with a see-through background looks best. It sits on top of the sign."
+msgstr "Un PNG con fondo transparente se ve mejor. Va encima del letrero."
+
+msgid "Your own frames (optional)"
+msgstr "Tus propios marcos (opcional)"
+
+msgid "Up to 6. Use PNG pictures with a see-through window in the middle, about 1092 × 1440. They are used just as they are, with no sign added, and show first."
+msgstr "Hasta 6. Usa imágenes PNG con una ventana transparente en el medio, de unos 1092 × 1440. Se usan tal como son, sin letrero, y aparecen primero."
+
+msgid "Everything happens on the visitor’s phone: their picture is never uploaded to your site."
+msgstr "Todo pasa en el teléfono del visitante: su foto nunca se sube a tu sitio."

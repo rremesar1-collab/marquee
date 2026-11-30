@@ -116,7 +116,10 @@ function ridgeroad_defaults( $fresh = false ) {
 		'live_text'         => __( 'Can’t make it out tonight? Watch the lights from home — turn up the volume!', 'ridgeroad' ),
 		'show_frame'        => 0,
 		'frame_title'       => __( 'Take a Picture With the Lights', 'ridgeroad' ),
-		'frame_line'        => '',   // the words on the frame; empty = "I visited (your show's name)"
+		'frame_line'        => '',   // the big words on the frame; empty = the show's name
+		'frame_sub'         => '',   // the small line under them; empty = "Christmas 2026"
+		'frame_logo'        => 0,    // a logo on the sign of the built-in frames
+		'frame_builtin'     => 'red,green,purple,blue', // the built-in frames visitors can pick
 		'frame_pics'        => '',   // the owner's own frames (picture ids, comma separated); visitors pick one
 		// Visitor tips.
 		'tips_title'        => __( 'Before You Visit', 'ridgeroad' ),
@@ -483,7 +486,8 @@ function ridgeroad_customize_fields( $add, $image ) {
 	$add( 'live_text', 'rr_live', __( 'Text under the title', 'ridgeroad' ), 'textarea' );
 	$add( 'show_frame', 'rr_frame', __( 'Show the photo frame section', 'ridgeroad' ), 'checkbox' );
 	$add( 'frame_title', 'rr_frame', __( 'Section title', 'ridgeroad' ) );
-	$add( 'frame_line', 'rr_frame', __( 'Words on the frame', 'ridgeroad' ), 'text', array( 'description' => __( 'Big words at the bottom of every picture. Leave empty for “I visited (your show’s name)”. The year and your website are added under them.', 'ridgeroad' ) ) );
+	$add( 'frame_line', 'rr_frame', __( 'Big words on the frame', 'ridgeroad' ), 'text', array( 'description' => __( 'Leave empty for your show’s name.', 'ridgeroad' ) ) );
+	$add( 'frame_sub', 'rr_frame', __( 'Small line on the frame', 'ridgeroad' ), 'text', array( 'description' => __( 'Leave empty for “Christmas 2026” (the year changes by itself). Your website is added after it.', 'ridgeroad' ) ) );
 
 	// Sequence videos.
 	$add( 'seq_show', 'rr_seq', __( 'Show the show videos (on the Songs & Videos page)', 'ridgeroad' ), 'checkbox', array( 'description' => __( 'Add your MP4 videos in WP Admin → My Sequences. They appear on the Songs & Videos page (yoursite.com/songs/), not the home page.', 'ridgeroad' ) ) );

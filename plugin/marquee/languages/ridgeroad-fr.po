@@ -3612,3 +3612,27 @@ msgstr "Votre photo dans le cadre de Noël"
 
 msgid "Your picture stays on your phone. Nothing is uploaded."
 msgstr "Votre photo reste sur votre téléphone. Rien n’est envoyé."
+
+msgid "Big words on the frame"
+msgstr "Grands mots sur le cadre"
+
+msgid "Leave empty for your show’s name."
+msgstr "Laissez vide pour le nom de votre spectacle."
+
+msgid "Small line on the frame"
+msgstr "Petite ligne sur le cadre"
+
+msgid "Leave empty for “Christmas 2026” (the year changes by itself). Your website is added after it."
+msgstr "Laissez vide pour « Noël 2026 » (l’année change toute seule). Votre site web est ajouté après."
+
+msgid "Red & Gold"
+msgstr "Rouge et or"
+
+msgid "Green & Gold"
+msgstr "Vert et or"
+
+msgid "Purple & Silver"
+msgstr "Violet et argent"
+
+msgid "Blue & Silver"
+msgstr "Bleu et argent"

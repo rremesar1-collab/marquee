@@ -3612,3 +3612,27 @@ msgstr "Tu foto en el marco navideño"
 
 msgid "Your picture stays on your phone. Nothing is uploaded."
 msgstr "Tu foto se queda en tu teléfono. No se sube nada."
+
+msgid "Big words on the frame"
+msgstr "Letras grandes en el marco"
+
+msgid "Leave empty for your show’s name."
+msgstr "Déjalo vacío para usar el nombre de tu show."
+
+msgid "Small line on the frame"
+msgstr "Línea pequeña en el marco"
+
+msgid "Leave empty for “Christmas 2026” (the year changes by itself). Your website is added after it."
+msgstr "Déjalo vacío para “Navidad 2026” (el año cambia solo). Tu sitio web se agrega después."
+
+msgid "Red & Gold"
+msgstr "Rojo y dorado"
+
+msgid "Green & Gold"
+msgstr "Verde y dorado"
+
+msgid "Purple & Silver"
+msgstr "Morado y plateado"
+
+msgid "Blue & Silver"
+msgstr "Azul y plateado"

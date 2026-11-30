@@ -169,7 +169,55 @@
 		x.drawImage(img, bx + (bw - dw) / 2, by + (bh - dh) / 2, dw, dh);
 		x.restore();
 		x.drawImage(fr, 0, 0, fw, fh);
+		if (frames[cur] && frames[cur].sign) { sign(frames[cur].sign, b); }
 		out();
+	}
+
+	/* the sign on the built-in frames: the show's logo, its name, and "Christmas 2026 ★ website" */
+	var PAL = {
+		red:    { fill: ['#b5141f', '#5c0710'], trim: ['#fff0b0', '#d9a838', '#8a6418'], big: '#fff3d6', sub: '#ffd45c' },
+		green:  { fill: ['#178244', '#073a1d'], trim: ['#fff0b0', '#d9a838', '#8a6418'], big: '#fff3d6', sub: '#ffd45c' },
+		purple: { fill: ['#7426b3', '#36105c'], trim: ['#ffffff', '#c9ccd6', '#7d8394'], big: '#ffffff', sub: '#e9ddff' },
+		blue:   { fill: ['#2150c0', '#0b215e'], trim: ['#ffffff', '#c9ccd6', '#7d8394'], big: '#ffffff', sub: '#d6e6ff' }
+	};
+	var flogo = null;
+	if (C.flogo) { var fl = new Image(); fl.onload = function () { flogo = fl; }; fl.src = C.flogo; }
+	function rrect(X, Y, w, h, r) {
+		x.beginPath(); x.moveTo(X + r, Y); x.arcTo(X + w, Y, X + w, Y + h, r); x.arcTo(X + w, Y + h, X, Y + h, r);
+		x.arcTo(X, Y + h, X, Y, r); x.arcTo(X, Y, X + w, Y, r); x.closePath();
+	}
+	function sign(key, b) {
+		var P = PAL[key] || PAL.red, Wd = cv.width, Ht = cv.height;
+		var big = (C.big || '').trim(), sub = [C.sub, C.site].filter(Boolean).join('  \u2605  ');
+		var bottom = Math.min(b[1] + b[3] - 26, Ht * 0.92), pw = Math.round(Wd * 0.66), px = (Wd - pw) / 2;
+		var ph = big && sub ? 150 : (big || sub ? 96 : 0), py = bottom - ph;
+		if (ph) {
+			x.save();
+			x.shadowColor = 'rgba(0,0,0,.55)'; x.shadowBlur = 22; x.shadowOffsetY = 6;
+			var g = x.createLinearGradient(0, py, 0, py + ph); g.addColorStop(0, P.fill[0]); g.addColorStop(1, P.fill[1]);
+			rrect(px, py, pw, ph, 24); x.fillStyle = g; x.fill();
+			x.restore();
+			var t = x.createLinearGradient(0, py, 0, py + ph); t.addColorStop(0, P.trim[0]); t.addColorStop(.5, P.trim[1]); t.addColorStop(1, P.trim[2]);
+			x.lineWidth = 7; x.strokeStyle = t; rrect(px, py, pw, ph, 24); x.stroke();
+			x.lineWidth = 1.5; x.strokeStyle = 'rgba(255,255,255,.35)'; rrect(px + 11, py + 11, pw - 22, ph - 22, 16); x.stroke();
+			x.textAlign = 'center'; x.textBaseline = 'alphabetic';
+			x.shadowColor = 'rgba(0,0,0,.6)'; x.shadowBlur = 8; x.shadowOffsetY = 2;
+			if (big) {
+				fit(big, pw - 70, 66, '700', HEAD); x.fillStyle = P.big;
+				x.fillText(big, Wd / 2, sub ? py + 80 : py + ph / 2 + 22);
+			}
+			if (sub) {
+				fit(sub, pw - 60, 28, '700', BODY); x.fillStyle = P.sub;
+				x.fillText(sub, Wd / 2, big ? py + 124 : py + ph / 2 + 10);
+			}
+			x.shadowColor = 'transparent'; x.shadowBlur = 0; x.shadowOffsetY = 0;
+		}
+		if (flogo) {
+			var mw = Wd * 0.44, mh = Ht * 0.17, sc = Math.min(mw / flogo.width, mh / flogo.height), lw = flogo.width * sc, lh = flogo.height * sc;
+			var ly = ph ? py - lh + 26 : bottom - lh;
+			x.save(); x.shadowColor = 'rgba(0,0,0,.55)'; x.shadowBlur = 18; x.shadowOffsetY = 4;
+			x.drawImage(flogo, (Wd - lw) / 2, ly, lw, lh); x.restore();
+		}
 	}
 	function render() {
 		if (!last) { return; }
@@ -204,7 +252,8 @@
 		img.onload = function () {
 			URL.revokeObjectURL(u);
 			var ready = document.fonts ? document.fonts.ready : Promise.resolve();
-			var waitLogo = new Promise(function (ok) { if (!C.logo || logo || (C.frames && C.frames.length)) { ok(); return; } var t = setInterval(function () { if (logo) { clearInterval(t); ok(); } }, 100); setTimeout(function () { clearInterval(t); ok(); }, 3000); });
+			var need = C.frames && C.frames.length ? C.flogo : C.logo, have = function () { return C.frames && C.frames.length ? flogo : logo; };
+			var waitLogo = new Promise(function (ok) { if (!need || have()) { ok(); return; } var t = setInterval(function () { if (have()) { clearInterval(t); ok(); } }, 100); setTimeout(function () { clearInterval(t); ok(); }, 3000); });
 			last = img;
 			Promise.all([ready, waitLogo]).then(render);
 		};

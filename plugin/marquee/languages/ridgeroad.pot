@@ -4656,3 +4656,27 @@ msgstr ""
 
 msgid "Your picture stays on your phone. Nothing is uploaded."
 msgstr ""
+
+msgid "Big words on the frame"
+msgstr ""
+
+msgid "Leave empty for your show’s name."
+msgstr ""
+
+msgid "Small line on the frame"
+msgstr ""
+
+msgid "Leave empty for “Christmas 2026” (the year changes by itself). Your website is added after it."
+msgstr ""
+
+msgid "Red & Gold"
+msgstr ""
+
+msgid "Green & Gold"
+msgstr ""
+
+msgid "Purple & Silver"
+msgstr ""
+
+msgid "Blue & Silver"
+msgstr ""

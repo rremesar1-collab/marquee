@@ -55,7 +55,8 @@ Marquee → Settings → "Send feedback", or email support@alateka.com.
 == Changelog ==
 
 = 0.20.21 =
-* Photo frame: visitors take a picture and get it back in your show's frame, ready to save or share. The photo never leaves their phone. Turn it on in Settings → Your home page → Photo frame.
+* Photo frame: visitors take a picture and get it back in a Christmas frame, ready to save or share. The photo never leaves their phone. Turn it on in Settings → Your home page → Photo frame.
+* Four built-in frames (Red & Gold, Green & Gold, Purple & Silver, Blue & Silver) with a sign showing your show's name, the year and your website, plus your logo if you add one.
 * Your own frames: upload up to 6 frame pictures (PNG with a see-through window). Visitors pick the one they like.
 
 = 0.20.20 =

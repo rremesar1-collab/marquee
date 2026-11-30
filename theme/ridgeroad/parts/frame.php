@@ -12,9 +12,8 @@ if ( ! ridgeroad_mod( 'show_frame' ) ) {
 }
 $rr_show = wp_specialchars_decode( get_bloginfo( 'name' ), ENT_QUOTES );
 $rr_line = trim( (string) ridgeroad_mod( 'frame_line' ) );
-/* translators: %s: the show's name */
-$rr_line = '' !== $rr_line ? $rr_line : sprintf( __( 'I visited %s', 'ridgeroad' ), $rr_show );
-// the owner's own frames: visitors pick one
+$rr_line = '' !== $rr_line ? $rr_line : $rr_show;
+// the frames visitors pick from: the owner's own first, then the built-in ones (those get a sign with the show's words)
 $rr_frames = array();
 foreach ( array_filter( array_map( 'absint', explode( ',', (string) ridgeroad_mod( 'frame_pics' ) ) ) ) as $rr_id ) {
 	$rr_u = wp_get_attachment_image_url( $rr_id, 'full' );
@@ -26,15 +25,30 @@ foreach ( array_filter( array_map( 'absint', explode( ',', (string) ridgeroad_mo
 		);
 	}
 }
+$rr_built = ridgeroad_frame_builtins();
+foreach ( ridgeroad_frame_builtin_on() as $rr_k ) {
+	$rr_frames[] = array(
+		'u'    => RR_FEAT_URL . 'assets/frames/' . $rr_k . '.webp',
+		's'    => RR_FEAT_URL . 'assets/frames/' . $rr_k . '-s.webp',
+		't'    => $rr_built[ $rr_k ],
+		'sign' => $rr_k,
+	);
+}
+$rr_year = 'halloween' === ridgeroad_mod( 'count_to' )
+	/* translators: %s: the year, like 2026 */
+	? sprintf( __( 'Halloween %s', 'ridgeroad' ), wp_date( 'Y' ) )
+	/* translators: %s: the year, like 2026 */
+	: sprintf( __( 'Christmas %s', 'ridgeroad' ), wp_date( 'Y' ) );
+$rr_sub  = trim( (string) ridgeroad_mod( 'frame_sub' ) );
+$rr_flogo = (int) ridgeroad_mod( 'frame_logo' );
 wp_enqueue_script( 'ridgeroad-frame', RR_FEAT_URL . 'assets/js/frame.js', array(), RIDGEROAD_VERSION . '.' . (int) @filemtime( RR_FEAT_DIR . 'assets/js/frame.js' ), true );
 wp_localize_script( 'ridgeroad-frame', 'RRFrame', array(
 	'line'  => $rr_line,
 	'frames' => $rr_frames,
-	'year'  => 'halloween' === ridgeroad_mod( 'count_to' )
-		/* translators: %s: the year, like 2026 */
-		? sprintf( __( 'Halloween %s', 'ridgeroad' ), wp_date( 'Y' ) )
-		/* translators: %s: the year, like 2026 */
-		: sprintf( __( 'Christmas %s', 'ridgeroad' ), wp_date( 'Y' ) ),
+	'year'  => $rr_year,
+	'big'   => '' !== trim( (string) ridgeroad_mod( 'frame_line' ) ) ? trim( (string) ridgeroad_mod( 'frame_line' ) ) : $rr_show,
+	'sub'   => '' !== $rr_sub ? str_replace( '{year}', wp_date( 'Y' ), $rr_sub ) : $rr_year,
+	'flogo' => $rr_flogo ? (string) wp_get_attachment_image_url( $rr_flogo, 'large' ) : '',
 	'logo'  => get_theme_mod( 'custom_logo' ) ? (string) wp_get_attachment_image_url( (int) get_theme_mod( 'custom_logo' ), 'large' ) : '',
 	'own'   => '' !== trim( (string) ridgeroad_mod( 'frame_line' ) ),
 	'site'  => preg_replace( '#^https?://(www\.)?#', '', untrailingslashit( home_url() ) ),

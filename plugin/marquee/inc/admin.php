@@ -965,9 +965,16 @@ marquee_geo_row( $s );
 				<?php marquee_pbox( 'frame', __( 'Photo frame', 'marquee' ), __( 'Visitors take a picture and get it back in your show’s frame to share', 'marquee' ), 'show_frame' ); ?>
 					<?php marquee_fields( array( 'frame_title' ) ); ?>
 					<input type="hidden" name="frame_sent" value="1">
-					<?php marquee_media_field( 'frame_pics', __( 'Your own frames', 'marquee' ), __( 'Up to 6. Use PNG pictures with a see-through window in the middle, 1080 × 1350 or close to it. Visitors pick the one they like. With none, Marquee draws a frame for you.', 'marquee' ), array_filter( array_map( 'absint', explode( ',', (string) ridgeroad_mod( 'frame_pics' ) ) ) ), true ); ?>
-					<?php marquee_fields( array( 'frame_line' ) ); ?>
-					<p class="mq__fine"><?php esc_html_e( 'The frame Marquee draws has Christmas lights around the edge, the words above, the year and your website. Your own frames are used just as they are. Everything happens on the visitor’s phone: their picture is never uploaded to your site.', 'marquee' ); ?></p>
+					<fieldset class="mq-frames"><legend><?php esc_html_e( 'Frames visitors can pick', 'marquee' ); ?></legend>
+						<?php $mq_fon = ridgeroad_frame_builtin_on(); foreach ( ridgeroad_frame_builtins() as $mq_k => $mq_t ) : ?>
+							<label class="mq-frames__f"><input type="checkbox" name="frame_builtin[]" value="<?php echo esc_attr( $mq_k ); ?>" <?php checked( in_array( $mq_k, $mq_fon, true ) ); ?>><img src="<?php echo esc_url( RR_FEAT_URL . 'assets/frames/' . $mq_k . '-s.webp' ); ?>" alt=""><span><?php echo esc_html( $mq_t ); ?></span></label>
+						<?php endforeach; ?>
+					</fieldset>
+					<p class="mq__fine"><?php esc_html_e( 'These frames get a sign at the bottom with your logo and the words below.', 'marquee' ); ?></p>
+					<?php marquee_media_field( 'frame_logo', __( 'Logo on the frame (optional)', 'marquee' ), __( 'A PNG with a see-through background looks best. It sits on top of the sign.', 'marquee' ), array( (int) ridgeroad_mod( 'frame_logo' ) ), false ); ?>
+					<?php marquee_fields( array( 'frame_line', 'frame_sub' ) ); ?>
+					<?php marquee_media_field( 'frame_pics', __( 'Your own frames (optional)', 'marquee' ), __( 'Up to 6. Use PNG pictures with a see-through window in the middle, about 1092 × 1440. They are used just as they are, with no sign added, and show first.', 'marquee' ), array_filter( array_map( 'absint', explode( ',', (string) ridgeroad_mod( 'frame_pics' ) ) ) ), true ); ?>
+					<p class="mq__fine"><?php esc_html_e( 'Everything happens on the visitor’s phone: their picture is never uploaded to your site.', 'marquee' ); ?></p>
 				<?php marquee_pbox_end(); ?>
 
 				<?php marquee_pbox( 'live', __( 'Live camera', 'marquee' ), __( 'Shows when you add a YouTube link', 'marquee' ) ); ?>

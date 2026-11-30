@@ -299,6 +299,12 @@ function marquee_save( $in ) {
 	if ( isset( $in['frame_sent'] ) ) {
 		$ids = array_filter( array_map( 'absint', explode( ',', (string) ( $in['frame_pics'] ?? '' ) ) ), 'wp_attachment_is_image' );
 		set_theme_mod( 'frame_pics', implode( ',', array_slice( array_values( array_unique( $ids ) ), 0, 6 ) ) );
+		$logo = absint( $in['frame_logo'] ?? 0 );
+		set_theme_mod( 'frame_logo', $logo && wp_attachment_is_image( $logo ) ? $logo : 0 );
+		if ( function_exists( 'ridgeroad_frame_builtins' ) ) {
+			$on = array_values( array_intersect( array_keys( ridgeroad_frame_builtins() ), array_map( 'sanitize_key', (array) ( $in['frame_builtin'] ?? array() ) ) ) );
+			set_theme_mod( 'frame_builtin', $on ? implode( ',', $on ) : 'none' );
+		}
 	}
 	if ( isset( $in['tm'] ) || isset( $in['tm_img'] ) ) {
 		marquee_save_fields( $in );
