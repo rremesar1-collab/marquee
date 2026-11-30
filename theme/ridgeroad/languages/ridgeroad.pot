@@ -4603,3 +4603,18 @@ msgstr ""
 #, php-format
 msgid "Nightly %1$s – %2$s (%3$s until %4$s)"
 msgstr ""
+
+msgid "YouTube or camera link"
+msgstr ""
+
+msgid "YouTube: paste your channel link (youtube.com/channel/UC…) or channel ID, and the section always shows whatever you are streaming. A single live video link also works. IP camera: browsers can’t play a camera’s rtsp:// link, so put it through a service like RTSP.me and paste the embed link it gives you (like https://rtsp.me/embed/…/), or its whole embed code. Leave empty to hide the section."
+msgstr ""
+
+msgid "Donation banner (optional)"
+msgstr ""
+
+msgid "Your own picture, like a charity’s banner. Tapping it opens the donation link. It shows instead of the button and QR code. Size: about 1200 × 400 pixels (wide), JPG or PNG."
+msgstr ""
+
+msgid "Donation QR code"
+msgstr ""

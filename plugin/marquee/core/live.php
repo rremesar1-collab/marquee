@@ -690,8 +690,28 @@ function ridgeroad_youtube_embed( $in ) {
 	if ( preg_match( '~(UC[0-9A-Za-z_-]{22})~', $in, $m ) ) {
 		return 'https://www.youtube-nocookie.com/embed/live_stream?channel=' . $m[1] . '&autoplay=1&rel=0';
 	}
-	if ( preg_match( '~(?:youtu\.be/|v=|/live/|/embed/|/shorts/)([0-9A-Za-z_-]{11})~', $in, $m ) ) {
+	if ( preg_match( '~(?:youtu\.be/|v=|/live/|/embed/|/shorts/)([0-9A-Za-z_-]{11})~', $in, $m ) && preg_match( '~youtu~i', $in ) ) {
 		return 'https://www.youtube-nocookie.com/embed/' . $m[1] . '?autoplay=1&rel=0';
+	}
+	return '';
+}
+
+/**
+ * The live camera's player: YouTube, or another camera service's embed link (RTSP.me, ipcamlive, Castr…).
+ * The whole <iframe> code pasted works too: its link is used.
+ */
+function ridgeroad_live_embed( $in ) {
+	$in = trim( (string) $in );
+	if ( preg_match( '~src=["\']([^"\']+)~i', $in, $m ) ) {
+		$in = html_entity_decode( $m[1] );
+	}
+	$in = preg_replace( '~^http://~i', 'https://', $in ); // a secure site can't show an http:// player
+	$yt = ridgeroad_youtube_embed( $in );
+	if ( $yt ) {
+		return $yt;
+	}
+	if ( preg_match( '~^https://[^\s<>"]+$~i', $in ) && false === stripos( $in, (string) wp_parse_url( home_url(), PHP_URL_HOST ) ) ) {
+		return esc_url_raw( $in );
 	}
 	return '';
 }

@@ -166,6 +166,9 @@ function marquee_save_fields( $in ) {
 			continue;
 		}
 		$type = $defs[ $key ][2];
+		if ( 'live_url' === $key && preg_match( '~src=["\']([^"\']+)~i', $raw, $m ) ) {
+			$raw = html_entity_decode( $m[1] ); // the whole embed code was pasted: keep its link
+		}
 		switch ( $type ) {
 			case 'textarea':
 				$v = sanitize_textarea_field( $raw );

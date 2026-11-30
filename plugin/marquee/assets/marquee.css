@@ -198,6 +198,11 @@
 .mq-skin:not(#mq-0) .rr-tip h3 { margin: 6px 0 8px; font-size: 21px; color: var(--gold); }
 .mq-skin:not(#mq-0) .rr-tip p { font-size: 15.5px; color: #eef4ea; }
 .mq-skin:not(#mq-0) .rr-donate { display: grid; grid-template-columns: 1fr auto; gap: 20px; align-items: center; }
+.mq-skin:not(#mq-0) .rr-donate--banner { grid-template-columns: 1fr; justify-items: center; text-align: center; gap: 14px; }
+.mq-skin:not(#mq-0) .rr-donate__banner { display: block; width: 100%; max-width: 760px; border-radius: 12px; overflow: hidden; box-shadow: 0 8px 22px rgba(0, 0, 0, .45); transition: transform .15s; }
+.mq-skin:not(#mq-0) .rr-donate__banner:hover { transform: translateY(-2px); }
+.mq-skin:not(#mq-0) .rr-donate__banner:focus-visible { outline: 3px solid #fff; outline-offset: 3px; }
+.mq-skin:not(#mq-0) .rr-donate__banner img { display: block; width: 100%; height: auto; }
 .rr-donate__art, .rr-kids-teaser__art { display: none; }
 .mq-skin:not(#mq-0) .rr-donate p { margin: 10px 0 14px; font-size: 15px; color: #f6e2d8; }
 .mq-skin:not(#mq-0) .rr-qr { position: relative; width: 150px; height: 150px; padding: 8px; background: #fff; border-radius: 12px; }

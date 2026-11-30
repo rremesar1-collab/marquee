@@ -1,6 +1,6 @@
 <?php
 /**
- * Watch Live (YouTube).
+ * Watch Live (YouTube, or a camera service like RTSP.me).
  * Shared section: drawn by the festive theme and by the Marquee block/shortcode.
  */
 if ( ! defined( 'ABSPATH' ) ) {
@@ -8,7 +8,7 @@ if ( ! defined( 'ABSPATH' ) ) {
 }
 extract( ridgeroad_home_ctx(), EXTR_SKIP ); // $status, $np, $wx, $opts, $b_title, $b_text, $b_mod, $np_text, $station, $forecast
 ?>
-<?php $live_embed = ridgeroad_youtube_embed( ridgeroad_mod( 'live_url' ) ); ?>
+<?php $live_embed = function_exists( 'ridgeroad_live_embed' ) ? ridgeroad_live_embed( ridgeroad_mod( 'live_url' ) ) : ridgeroad_youtube_embed( ridgeroad_mod( 'live_url' ) ); ?>
 <?php if ( $live_embed ) : ?>
 <section id="live" class="rr-live" aria-labelledby="rr-live-h">
 	<h2 id="rr-live-h" class="rr-ribbon"><span><?php echo esc_html( ridgeroad_mod( 'live_title' ) ); ?></span></h2>

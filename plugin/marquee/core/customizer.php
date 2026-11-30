@@ -134,6 +134,7 @@ function ridgeroad_defaults( $fresh = false ) {
 		'cashapp_url'       => '',
 		'cashapp_label'     => __( 'Support via Cash App', 'ridgeroad' ),
 		'cashapp_qr'        => '',
+		'donate_banner'     => '',   // a banner picture that opens the donation link (instead of the button and QR code)
 		'share_image'       => '',
 		'social_title'      => __( 'Stay Connected', 'ridgeroad' ),
 		'social_text'       => __( 'Follow us for weather updates, new songs, and show announcements.', 'ridgeroad' ),
@@ -473,7 +474,7 @@ function ridgeroad_customize_fields( $add, $image ) {
 	$add( 'radar_station', 'rr_weather', __( 'NWS radar station', 'ridgeroad' ), 'text', array( 'description' => __( 'KHTX = Huntsville. Use KBMX for Birmingham.', 'ridgeroad' ) ) );
 
 	// Live camera.
-	$add( 'live_url', 'rr_live', __( 'YouTube channel or live video link', 'ridgeroad' ), 'text', array( 'description' => __( 'Paste your channel link (youtube.com/channel/UC…) or channel ID — the section then always shows whatever you are streaming. A single live video link also works. Leave empty to hide the section.', 'ridgeroad' ) ) );
+	$add( 'live_url', 'rr_live', __( 'YouTube or camera link', 'ridgeroad' ), 'text', array( 'description' => __( 'YouTube: paste your channel link (youtube.com/channel/UC…) or channel ID, and the section always shows whatever you are streaming. A single live video link also works. IP camera: browsers can’t play a camera’s rtsp:// link, so put it through a service like RTSP.me and paste the embed link it gives you (like https://rtsp.me/embed/…/), or its whole embed code. Leave empty to hide the section.', 'ridgeroad' ) ) );
 	$add( 'live_title', 'rr_live', __( 'Section title', 'ridgeroad' ) );
 	$add( 'live_text', 'rr_live', __( 'Text under the title', 'ridgeroad' ), 'textarea' );
 
@@ -554,6 +555,7 @@ function ridgeroad_customize_fields( $add, $image ) {
 	$add( 'cashapp_url', 'rr_support', __( 'Cash App link', 'ridgeroad' ), 'url', array( 'description' => __( 'e.g. https://cash.app/$YourCashtag — leave empty to hide the donation box.', 'ridgeroad' ) ) );
 	$add( 'cashapp_label', 'rr_support', __( 'Button text', 'ridgeroad' ) );
 	$image( 'cashapp_qr', 'rr_support', __( 'Cash App QR image (optional)', 'ridgeroad' ), __( 'If empty, a QR code is generated from the link automatically.', 'ridgeroad' ) );
+	$image( 'donate_banner', 'rr_support', __( 'Donation banner (optional)', 'ridgeroad' ), __( 'Your own picture, like a charity’s banner. Tapping it opens the donation link. It shows instead of the button and QR code. Size: about 1200 × 400 pixels (wide), JPG or PNG.', 'ridgeroad' ) );
 	$add( 'social_title', 'rr_support', __( 'Social title', 'ridgeroad' ) );
 	$add( 'social_text', 'rr_support', __( 'Social text', 'ridgeroad' ), 'textarea' );
 	$add( 'social_hashtag', 'rr_support', __( 'Hashtag for visitor photos (leave empty to hide)', 'ridgeroad' ) );

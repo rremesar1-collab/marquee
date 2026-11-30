@@ -1030,7 +1030,7 @@ marquee_geo_row( $s );
 				<div class="mq-sec" id="mq-sec-donate">
 					<p><label for="mq-don"><?php esc_html_e( 'Donation link (optional)', 'marquee' ); ?></label><input id="mq-don" name="cashapp_url" type="url" placeholder="https://cash.app/$yourshow" value="<?php echo esc_attr( $tm( 'cashapp_url' ) ); ?>"><small><?php esc_html_e( 'Cash App, PayPal, Venmo or any link. Empty hides the donation box.', 'marquee' ); ?></small></p>
 				</div>
-					<?php marquee_fields( array( 'donate_title', 'donate_text', 'cashapp_label', 'cashapp_qr' ) ); ?>
+					<?php marquee_fields( array( 'donate_title', 'donate_text', 'donate_banner', 'cashapp_label', 'cashapp_qr' ) ); ?>
 				<?php marquee_pbox_end(); ?>
 
 				<?php marquee_pbox( 'social', __( 'Stay Connected', 'marquee' ), __( 'Your social buttons, a hashtag and Share the Show', 'marquee' ) ); ?>

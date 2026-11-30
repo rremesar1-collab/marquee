@@ -3559,3 +3559,18 @@ msgstr "Tous les soirs"
 #, php-format
 msgid "Nightly %1$s – %2$s (%3$s until %4$s)"
 msgstr "Tous les soirs %1$s – %2$s (%3$s jusqu’à %4$s)"
+
+msgid "YouTube or camera link"
+msgstr "Lien YouTube ou de la caméra"
+
+msgid "YouTube: paste your channel link (youtube.com/channel/UC…) or channel ID, and the section always shows whatever you are streaming. A single live video link also works. IP camera: browsers can’t play a camera’s rtsp:// link, so put it through a service like RTSP.me and paste the embed link it gives you (like https://rtsp.me/embed/…/), or its whole embed code. Leave empty to hide the section."
+msgstr "YouTube : collez le lien de votre chaîne (youtube.com/channel/UC…) ou l’identifiant de la chaîne, et la section affiche toujours ce que vous diffusez. Un lien vers une seule vidéo en direct fonctionne aussi. Caméra IP : les navigateurs ne peuvent pas lire le lien rtsp:// d’une caméra, alors passez par un service comme RTSP.me et collez le lien d’intégration qu’il vous donne (comme https://rtsp.me/embed/…/), ou son code complet. Laissez vide pour masquer la section."
+
+msgid "Donation banner (optional)"
+msgstr "Bannière de don (facultative)"
+
+msgid "Your own picture, like a charity’s banner. Tapping it opens the donation link. It shows instead of the button and QR code. Size: about 1200 × 400 pixels (wide), JPG or PNG."
+msgstr "Votre propre image, comme la bannière d’un organisme de bienfaisance. En la touchant, on ouvre le lien de don. Elle remplace le bouton et le code QR. Taille : environ 1200 × 400 pixels (horizontale), JPG ou PNG."
+
+msgid "Donation QR code"
+msgstr "Code QR de don"

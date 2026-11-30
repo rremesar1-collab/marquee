@@ -5,7 +5,7 @@ Tags: christmas lights, xlights, fpp, remote falcon, light show
 Requires at least: 6.0
 Tested up to: 6.8
 Requires PHP: 7.4
-Stable tag: 0.20.20
+Stable tag: 0.20.21
 License: GPLv2 or later
 License URI: https://www.gnu.org/licenses/gpl-2.0.html
 
@@ -53,6 +53,10 @@ Yes. With the Marquee Festive theme the show sections use its look. With any oth
 Marquee → Settings → "Send feedback", or email support@alateka.com.
 
 == Changelog ==
+
+= 0.20.21 =
+* Donation banner: upload your own picture (like a charity's banner) in Home page → Donate. Tapping it opens your donation link, and it shows instead of the button and QR code. The "$" badge on the QR code only shows for Cash App links.
+* Live camera from an IP camera: the Live camera box now takes an embed link from a service like RTSP.me (or the whole embed code), as well as YouTube.
 
 = 0.20.20 =
 * Pick which nights use the weekend hours (Settings → Show details → Schedule). Friday and Saturday unless you pick others, like Friday through Sunday. The labels follow the nights you pick.
