@@ -88,6 +88,9 @@
 		playlist(np, s.state);
 		var pick = $('[data-rr-rfpick]');
 		if (pick && !pick.hasAttribute('data-preview')) { pick.hidden = s.state !== 'running'; }
+		/* photo frame: only while the show is running (unless set to always); never pulled away from someone using it */
+		var ph = $('[data-rr-frame-when="running"]');
+		if (ph && !ph.querySelector('[data-rr-frame-done]:not([hidden])')) { ph.hidden = s.state !== 'running'; }
 		voteNow(np.title || '');
 		if (d.votes) { voteData(d.votes); }
 		if (cd) { cd.setAttribute('data-state', s.state); }

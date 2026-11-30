@@ -3681,3 +3681,6 @@ msgstr "Lee los mensajes de los visitantes y deja el tuyo"
 
 msgid "Sign It"
 msgstr "Firma"
+
+msgid "When to show it"
+msgstr "Cuándo mostrarlo"

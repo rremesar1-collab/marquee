@@ -602,8 +602,8 @@
 .mq-skin:not(#mq-0) .rr-gbl__meta { display: flex; justify-content: space-between; gap: 10px; margin: 6px 0 0; font-size: 13px; color: #cfd6e8; }
 .mq-skin:not(#mq-0) .rr-gbl__meta b { color: #fde866; }
 .mq-skin:not(#mq-0) .rr-gbl__more { margin: 10px auto 0; background: none; border: 0; cursor: pointer; font: 700 14px var(--f-body); font-family: inherit; }
-.mq-skin:not(#mq-0) .rr-photo--touch { display: none; }
-@media (hover: none) and (pointer: coarse) { .mq-skin:not(#mq-0) .rr-photo--touch { display: block; } }
+.mq-skin:not(#mq-0) .rr-photo[hidden], .mq-skin:not(#mq-0) .rr-photo--touch { display: none; }
+@media (hover: none) and (pointer: coarse) { .mq-skin:not(#mq-0) .rr-photo--touch:not([hidden]) { display: block; } }
 .mq-skin:not(#mq-0) .rr-photo { margin-top: 26px; }
 .mq-skin:not(#mq-0) .rr-photo__panel { padding: 24px; text-align: center; }
 .mq-skin:not(#mq-0) .rr-photo__start[hidden], .mq-skin:not(#mq-0) .rr-photo__done[hidden], .mq-skin:not(#mq-0) .rr-photo__btns [hidden] { display: none !important; }

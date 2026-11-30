@@ -120,6 +120,7 @@ function ridgeroad_defaults( $fresh = false ) {
 		'frame_sub'         => '',   // the small line under them; empty = "Christmas 2026"
 		'frame_logo'        => 0,    // a logo on the sign of the built-in frames
 		'frame_builtin'     => 'red,green,purple,blue', // the built-in frames visitors can pick
+		'frame_when'        => 'running', // only while the show is running, or always
 		'frame_touch'       => 1,    // only on phones and tablets (people at the show), not on computers
 		'frame_pics'        => '',   // the owner's own frames (picture ids, comma separated); visitors pick one
 		// Visitor tips.
@@ -488,6 +489,7 @@ function ridgeroad_customize_fields( $add, $image ) {
 	$add( 'live_text', 'rr_live', __( 'Text under the title', 'ridgeroad' ), 'textarea' );
 	$add( 'show_frame', 'rr_frame', __( 'Show the photo frame section', 'ridgeroad' ), 'checkbox' );
 	$add( 'frame_title', 'rr_frame', __( 'Section title', 'ridgeroad' ) );
+	$add( 'frame_when', 'rr_frame', __( 'When to show it', 'ridgeroad' ), 'select', array( 'choices' => array( 'running' => __( 'Only while the show is running', 'ridgeroad' ), 'always' => __( 'Always', 'ridgeroad' ) ) ) );
 	$add( 'frame_touch', 'rr_frame', __( 'Only show on phones and tablets', 'ridgeroad' ), 'checkbox', array( 'description' => __( 'Computers don’t see it, so it’s for people at the show.', 'ridgeroad' ) ) );
 	$add( 'frame_line', 'rr_frame', __( 'Big words on the frame', 'ridgeroad' ), 'text', array( 'description' => __( 'Leave empty for your show’s name.', 'ridgeroad' ) ) );
 	$add( 'frame_sub', 'rr_frame', __( 'Small line on the frame', 'ridgeroad' ), 'text', array( 'description' => __( 'Leave empty for “Christmas 2026” (the year changes by itself). Your website is added after it.', 'ridgeroad' ) ) );

@@ -61,7 +61,11 @@ wp_localize_script( 'ridgeroad-frame', 'RRFrame', array(
 	),
 ) );
 ?>
-<section id="photo" class="rr-photo<?php echo ridgeroad_mod( 'frame_touch' ) ? ' rr-photo--touch' : ''; ?>" aria-labelledby="rr-frame-h">
+<?php
+$rr_fwhen = 'always' === ridgeroad_mod( 'frame_when' ) ? 'always' : 'running';
+$rr_fctx  = ridgeroad_home_ctx();
+?>
+<section id="photo" class="rr-photo<?php echo ridgeroad_mod( 'frame_touch' ) ? ' rr-photo--touch' : ''; ?>" data-rr-frame-when="<?php echo esc_attr( $rr_fwhen ); ?>"<?php echo 'running' === $rr_fwhen && 'running' !== ( $rr_fctx['status']['state'] ?? '' ) ? ' hidden' : ''; ?> aria-labelledby="rr-frame-h">
 	<h2 id="rr-frame-h" class="rr-ribbon"><span><?php echo esc_html( ridgeroad_mod( 'frame_title' ) ); ?></span></h2>
 	<div class="rr-panel rr-panel--night rr-photo__panel" data-rr-frame>
 		<div class="rr-photo__start" data-rr-frame-start>
