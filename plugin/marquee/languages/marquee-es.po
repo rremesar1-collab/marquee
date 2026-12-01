@@ -5693,3 +5693,6 @@ msgstr "Más alto"
 
 msgid "How loud the spoken names are compared with the music, on the speakers and in PulseMesh. Your FPP picks up the change by itself (FPP plugin 3.18.2 or newer)."
 msgstr "Qué tan fuerte se oyen los nombres comparados con la música, en los parlantes y en PulseMesh. Tu FPP toma el cambio solo (plugin de FPP 3.18.2 o más nuevo)."
+
+msgid "on the screens and said (in the break music)"
+msgstr "en las pantallas y dicho (en la música de la pausa)"

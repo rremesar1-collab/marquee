@@ -248,7 +248,7 @@ function marquee_names_breaks_html() {
 					<?php endif; ?>
 					<?php foreach ( $b['names'] as $n ) : ?>
 						<?php
-						$said = 'said' === $n['voice'];
+						$said = 0 === strpos( (string) $n['voice'], 'said' ); // "said", or "said (in the break music)" when the names are mixed in
 						$bad  = $n['shown'] && '' !== $n['voice'] && ! $said;
 						?>
 						<span class="mq-nbreaks__n<?php echo $bad ? ' is-bad' : ( $n['shown'] ? ' is-ok' : '' ); ?>">
@@ -258,7 +258,7 @@ function marquee_names_breaks_html() {
 							if ( ! $n['shown'] ) {
 								echo esc_html( 'waits for the next break' === $n['voice'] ? __( 'waits for the next break', 'marquee' ) : ( 'no screen took it' === $n['voice'] ? __( 'no screen took it', 'marquee' ) : $n['voice'] ) );
 							} elseif ( $said ) {
-								esc_html_e( 'on the screens and said', 'marquee' );
+								false !== strpos( (string) $n['voice'], 'music' ) ? esc_html_e( 'on the screens and said (in the break music)', 'marquee' ) : esc_html_e( 'on the screens and said', 'marquee' );
 							} elseif ( '' === $n['voice'] ) {
 								esc_html_e( 'on the screens', 'marquee' );
 							} else {

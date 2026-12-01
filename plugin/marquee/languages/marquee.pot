@@ -7161,3 +7161,6 @@ msgstr ""
 
 msgid "How loud the spoken names are compared with the music, on the speakers and in PulseMesh. Your FPP picks up the change by itself (FPP plugin 3.18.2 or newer)."
 msgstr ""
+
+msgid "on the screens and said (in the break music)"
+msgstr ""
