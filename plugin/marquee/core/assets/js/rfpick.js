@@ -43,7 +43,11 @@
 	}
 	var Q = 'query($s:String){getShow(showSubdomain:$s){playingNow playingNext preferences{viewerControlEnabled viewerControlMode locationCheckMethod} sequences{name displayName artist visible active order group imageUrl} requests{sequence{name displayName} position} votes{sequence{name} sequenceGroup{name} votes}}}';
 
-	function say(t, kind) { msg.textContent = t || ''; msg.className = 'rr-rf__msg' + (kind ? ' is-' + kind : ''); }
+	function say(t, kind) {
+		msg.textContent = t || ''; msg.className = 'rr-rf__msg' + (kind ? ' is-' + kind : '');
+		/* on a phone the list is long: make sure the message is on screen */
+		if (t && msg.scrollIntoView) { try { msg.scrollIntoView({ block: 'nearest', behavior: 'smooth' }); } catch (e) { msg.scrollIntoView(false); } }
+	}
 	function items() {
 		var seen = {}, out = [];
 		(show.sequences || []).filter(function (q) { return q.visible && q.active && hide.indexOf(title(q).toLowerCase()) < 0; })
