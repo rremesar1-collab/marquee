@@ -5,7 +5,7 @@ Tags: christmas lights, xlights, fpp, remote falcon, light show
 Requires at least: 6.0
 Tested up to: 6.8
 Requires PHP: 7.4
-Stable tag: 0.20.22
+Stable tag: 0.20.23
 License: GPLv2 or later
 License URI: https://www.gnu.org/licenses/gpl-2.0.html
 
@@ -53,6 +53,9 @@ Yes. With the Marquee Festive theme the show sections use its look. With any oth
 Marquee → Settings → "Send feedback", or email support@alateka.com.
 
 == Changelog ==
+
+= 0.20.23 =
+* Pick the Next Song: on iPhones the Vote/Pick button could wait forever when Safari held back the location question. It now stops after 15 seconds and says what to do. It also stops waiting if Remote Falcon doesn't answer.
 
 = 0.20.22 =
 * Photo frame: visitors take a picture and get it back in a Christmas frame, ready to save or share. The photo never leaves their phone. Turn it on in Settings → Your home page → Photo frame.

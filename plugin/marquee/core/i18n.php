@@ -120,6 +120,7 @@ function ridgeroad_js_strings() {
 		'You already picked a song. You can pick another after yours plays.' => __( 'You already picked a song. You can pick another after yours plays.', 'ridgeroad' ),
 		'The line is full right now. Try again in a few minutes.' => __( 'The line is full right now. Try again in a few minutes.', 'ridgeroad' ),
 		'You need to be at the show to pick songs.' => __( 'You need to be at the show to pick songs.', 'ridgeroad' ),
+		'You need to be at the show to pick songs. If you are, let this website use your location (iPhone: Settings → Privacy & Security → Location Services → Safari Websites → While Using) and try again.' => __( 'You need to be at the show to pick songs. If you are, let this website use your location (iPhone: Settings → Privacy & Security → Location Services → Safari Websites → While Using) and try again.', 'ridgeroad' ),
 		'That song is playing or already in line. Pick another one!' => __( 'That song is playing or already in line. Pick another one!', 'ridgeroad' ),
 		'Song picking isn’t available from this device.' => __( 'Song picking isn’t available from this device.', 'ridgeroad' ),
 		'<b>Now playing:</b> %s' => __( '<b>Now playing:</b> %s', 'ridgeroad' ),

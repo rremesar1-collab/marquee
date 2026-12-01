@@ -30,14 +30,16 @@
 		ALREADY_VOTED: tr('You already voted. Votes start over after the winning song plays.'),
 		ALREADY_REQUESTED: tr('You already picked a song. You can pick another after yours plays.'),
 		QUEUE_FULL: tr('The line is full right now. Try again in a few minutes.'),
-		INVALID_LOCATION: tr('You need to be at the show to pick songs.'),
+		INVALID_LOCATION: tr('You need to be at the show to pick songs. If you are, let this website use your location (iPhone: Settings → Privacy & Security → Location Services → Safari Websites → While Using) and try again.'),
 		SEQUENCE_REQUESTED: tr('That song is playing or already in line. Pick another one!'),
 		NAUGHTY: tr('Song picking isn’t available from this device.')
 	};
 	function esc(s) { return String(s == null ? '' : s).replace(/[&<>"]/g, function (c) { return { '&': '&amp;', '<': '&lt;', '>': '&gt;', '"': '&quot;' }[c]; }); }
 	function gql(query, vars) {
-		return fetch(API, { method: 'POST', headers: { 'Content-Type': 'application/json' }, body: JSON.stringify({ query: query, variables: vars || {} }) })
-			.then(function (r) { return r.json(); });
+		/* never wait forever on Remote Falcon: give up after 15 seconds */
+		var ctl = window.AbortController ? new AbortController() : null, t = ctl ? setTimeout(function () { ctl.abort(); }, 15000) : 0;
+		return fetch(API, { method: 'POST', headers: { 'Content-Type': 'application/json' }, body: JSON.stringify({ query: query, variables: vars || {} }), signal: ctl ? ctl.signal : undefined })
+			.then(function (r) { clearTimeout(t); return r.json(); }, function (e) { clearTimeout(t); throw e; });
 	}
 	var Q = 'query($s:String){getShow(showSubdomain:$s){playingNow playingNext preferences{viewerControlEnabled viewerControlMode locationCheckMethod} sequences{name displayName artist visible active order group imageUrl} requests{sequence{name displayName} position} votes{sequence{name} sequenceGroup{name} votes}}}';
 
@@ -104,7 +106,12 @@
 		return new Promise(function (ok) {
 			if (!navigator.geolocation) { ok(null); return; }
 			say(tr('Checking that you’re at the show…'));
-			navigator.geolocation.getCurrentPosition(function (p) { pos = { lat: p.coords.latitude, lon: p.coords.longitude }; ok(pos); }, function () { ok(null); }, { enableHighAccuracy: true, timeout: 10000, maximumAge: 60000 });
+			/* iPhones can hold the location question back and never answer: stop waiting after 15 seconds */
+			var done = false, give = setTimeout(function () { if (!done) { done = true; ok(null); } }, 15000);
+			navigator.geolocation.getCurrentPosition(function (p) {
+				if (done) { return; } done = true; clearTimeout(give);
+				pos = { lat: p.coords.latitude, lon: p.coords.longitude }; ok(pos);
+			}, function () { if (!done) { done = true; clearTimeout(give); ok(null); } }, { enableHighAccuracy: false, timeout: 12000, maximumAge: 300000 });
 		});
 	}
 	list.addEventListener('click', function (e) {

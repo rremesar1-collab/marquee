@@ -3702,3 +3702,6 @@ msgstr "juegos"
 
 msgid "make a light show"
 msgstr "crea un show de luces"
+
+msgid "You need to be at the show to pick songs. If you are, let this website use your location (iPhone: Settings → Privacy & Security → Location Services → Safari Websites → While Using) and try again."
+msgstr "Tienes que estar en el show para elegir canciones. Si estás aquí, deja que este sitio use tu ubicación (iPhone: Ajustes → Privacidad y seguridad → Localización → Sitios web de Safari → Cuando se use la app) e inténtalo de nuevo."
