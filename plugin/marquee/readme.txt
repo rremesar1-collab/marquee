@@ -5,7 +5,7 @@ Tags: christmas lights, xlights, fpp, remote falcon, light show
 Requires at least: 6.0
 Tested up to: 6.8
 Requires PHP: 7.4
-Stable tag: 0.20.23
+Stable tag: 0.20.24
 License: GPLv2 or later
 License URI: https://www.gnu.org/licenses/gpl-2.0.html
 
@@ -53,6 +53,9 @@ Yes. With the Marquee Festive theme the show sections use its look. With any oth
 Marquee → Settings → "Send feedback", or email support@alateka.com.
 
 == Changelog ==
+
+= 0.20.24 =
+* Top menu: "Vote" is now "Fan Favorite" (the hearts), and while the show is running a "Pick the Next Song" link opens the Remote Falcon picker right away, so visitors don't mix the two up.
 
 = 0.20.23 =
 * Pick the Next Song on phones: the message after tapping Vote now stays on screen (it was off screen above the list). On iPhones the Vote/Pick button could wait forever when Safari held back the location question. It now stops after 15 seconds and says what to do. It also stops waiting if Remote Falcon doesn't answer.

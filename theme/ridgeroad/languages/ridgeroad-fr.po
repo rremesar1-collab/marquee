@@ -3705,3 +3705,6 @@ msgstr "créer un spectacle de lumières"
 
 msgid "You need to be at the show to pick songs. If you are, let this website use your location (iPhone: Settings → Privacy & Security → Location Services → Safari Websites → While Using) and try again."
 msgstr "Vous devez être au spectacle pour choisir des chansons. Si vous y êtes, autorisez ce site à utiliser votre position (iPhone : Réglages → Confidentialité et sécurité → Service de localisation → Sites web Safari → Lorsque l’app est active) et réessayez."
+
+msgid "Fan Favorite"
+msgstr "Coup de cœur"

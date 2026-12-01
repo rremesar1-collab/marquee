@@ -147,6 +147,25 @@
 	function close() { clearInterval(timer); if (dlg.open) { dlg.close(); } }
 	box.querySelector('[data-rf-open]').addEventListener('click', function (e) { e.preventDefault(); open(); });
 
+	/* the "Pick the Next Song" link in the top menu: opens the picker here, and shows only while the button does */
+	var menus = document.querySelectorAll('[data-rr-rfmenu]');
+	function syncMenu() {
+		var off = box.hidden || box.hasAttribute('data-rf-closed');
+		for (var i = 0; i < menus.length; i++) { menus[i].hidden = off; }
+	}
+	if (menus.length) {
+		syncMenu();
+		if (window.MutationObserver) { new MutationObserver(syncMenu).observe(box, { attributes: true, attributeFilter: ['hidden', 'data-rf-closed'] }); }
+	}
+	document.addEventListener('click', function (e) {
+		var a = e.target.closest && e.target.closest('[data-rr-rfmenu-link]');
+		if (a) { e.preventDefault(); open(); }
+	});
+	if (location.hash === '#pick') {
+		try { history.replaceState(null, '', location.pathname + location.search); } catch (e) {}
+		setTimeout(open, 300);
+	}
+
 	/* "Hide" mode: the button shows only while Viewer Control is on in Remote Falcon (checked every 30 s),
 	   for everyone, the owner too. If Remote Falcon can't be reached, it shows. */
 	if (HIDE) {

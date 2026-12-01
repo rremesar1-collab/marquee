@@ -4749,3 +4749,6 @@ msgstr ""
 
 msgid "You need to be at the show to pick songs. If you are, let this website use your location (iPhone: Settings → Privacy & Security → Location Services → Safari Websites → While Using) and try again."
 msgstr ""
+
+msgid "Fan Favorite"
+msgstr ""
