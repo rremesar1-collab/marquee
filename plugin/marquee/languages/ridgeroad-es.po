@@ -3708,3 +3708,33 @@ msgstr "Tienes que estar en el show para elegir canciones. Si estás aquí, deja
 
 msgid "Fan Favorite"
 msgstr "Favorita del público"
+
+msgid "Videos button"
+msgstr "Botón de videos"
+
+msgid "Videos button words"
+msgstr "Texto del botón de videos"
+
+msgid "Leave empty for “Videos”."
+msgstr "Déjalo vacío para “Videos”."
+
+msgid "Fan Favorite button (the hearts)"
+msgstr "Botón Favorita del público (los corazones)"
+
+msgid "Fan Favorite button words"
+msgstr "Texto del botón Favorita del público"
+
+msgid "Leave empty for “Fan Favorite”."
+msgstr "Déjalo vacío para “Favorita del público”."
+
+msgid "Pick the Next Song button (Remote Falcon, only while the show is running)"
+msgstr "Botón Elige la próxima canción (Remote Falcon, solo mientras el show está en marcha)"
+
+msgid "Pick the Next Song button words"
+msgstr "Texto del botón Elige la próxima canción"
+
+msgid "Leave empty for “Pick the Next Song”."
+msgstr "Déjalo vacío para “Elige la próxima canción”."
+
+msgid "Off hides only the card on the home page. The Songs & Videos page, its videos and the voting still work (from the Fan Favorite button in your menu)."
+msgstr "Apagado solo oculta la tarjeta en la página de inicio. La página de canciones y videos, sus videos y la votación siguen funcionando (desde el botón Favorita del público en tu menú)."

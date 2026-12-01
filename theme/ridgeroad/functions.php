@@ -12,7 +12,7 @@ if ( ! defined( 'ABSPATH' ) ) {
 }
 
 if ( ! defined( 'RIDGEROAD_VERSION' ) ) {
-	define( 'RIDGEROAD_VERSION', '2.23.23' );
+	define( 'RIDGEROAD_VERSION', '2.23.24' );
 }
 // Show location: from Marquee → Settings (0,0 until the Marquee plugin is set up).
 $rr_mq = function_exists( 'marquee_get' ) ? marquee_get() : array();
@@ -153,27 +153,33 @@ function ridgeroad_fallback_menu() {
 			$active ? ' class="is-active" aria-current="page"' : ''
 		);
 	};
+	$lab   = function ( $k, $std ) {
+		$v = trim( (string) ridgeroad_mod( $k ) );
+		return '' !== $v ? $v : $std;
+	};
+	$m_vid = ridgeroad_songs_url() && ridgeroad_mod( 'menu_videos' ) && ridgeroad_mod( 'seq_show' ) && ridgeroad_sequence_videos();
+	$m_fav = ridgeroad_songs_url() && ridgeroad_mod( 'menu_fav' ) && ridgeroad_mod( 'songs_show' ) && ridgeroad_song_list();
 	echo '<ul class="rr-menu">';
 	// Only the separate pages: everything else is already on the home page.
 	$li( home_url( '/' ), 'home', __( 'Home', 'ridgeroad' ), is_front_page() );
 	if ( ridgeroad_songs_url() ) {
-		if ( ridgeroad_mod( 'seq_show' ) && ridgeroad_sequence_videos() ) {
-			$li( ridgeroad_songs_url() . '#sequences', 'camera', __( 'Videos', 'ridgeroad' ) );
+		if ( $m_vid ) {
+			$li( ridgeroad_songs_url() . '#sequences', 'camera', $lab( 'menu_videos_label', __( 'Videos', 'ridgeroad' ) ) );
 		}
-		if ( ridgeroad_mod( 'songs_show' ) && ridgeroad_song_list() ) {
-			$li( ridgeroad_songs_url() . '#vote', 'heart', __( 'Fan Favorite', 'ridgeroad' ) );
+		if ( $m_fav ) {
+			$li( ridgeroad_songs_url() . '#vote', 'heart', $lab( 'menu_fav_label', __( 'Fan Favorite', 'ridgeroad' ) ) );
 		}
 	}
 	// Remote Falcon: "Pick the Next Song" opens the picker. Only while the show is running
 	// (and, on the home page, only while the picker button itself is showing).
-	$rf_menu = (bool) preg_match( '#^https?://[a-z0-9-]+\.remotefalcon\.com#i', (string) ridgeroad_mod( 'rf_viewer_url' ) );
+	$rf_menu = ridgeroad_mod( 'menu_pick' ) && (bool) preg_match( '#^https?://[a-z0-9-]+\.remotefalcon\.com#i', (string) ridgeroad_mod( 'rf_viewer_url' ) );
 	if ( $rf_menu ) {
 		$rf_st = function_exists( 'ridgeroad_home_ctx' ) ? ( ridgeroad_home_ctx()['status']['state'] ?? '' ) : '';
 		printf(
 			'<li data-rr-rfmenu%4$s><a href="%1$s" data-rr-rfmenu-link>%2$s<span>%3$s</span></a></li>',
 			esc_url( home_url( '/' ) . '#pick' ),
 			ridgeroad_cicon( 'music' ), // SVG markup from our own icon set.
-			esc_html__( 'Pick the Next Song', 'ridgeroad' ),
+			esc_html( $lab( 'menu_pick_label', __( 'Pick the Next Song', 'ridgeroad' ) ) ),
 			'running' === $rf_st ? '' : ' hidden'
 		);
 	}
@@ -184,7 +190,7 @@ function ridgeroad_fallback_menu() {
 		$li( ridgeroad_facts_url(), 'star', ridgeroad_mod( 'facts_title' ), $cur && $cur === (int) get_option( 'ridgeroad_facts_page' ) );
 	}
 	// the owner's own pages that asked for a button (Marquee page builder)
-	$n = 1 + ( $rf_menu ? 1 : 0 ) + count( array_filter( array( ridgeroad_songs_url() && ridgeroad_mod( 'seq_show' ) && ridgeroad_sequence_videos(), ridgeroad_songs_url() && ridgeroad_mod( 'songs_show' ) && ridgeroad_song_list(), ridgeroad_mod( 'kids_show' ) && ridgeroad_kids_url(), function_exists( 'ridgeroad_facts_on' ) && ridgeroad_facts_on() && ridgeroad_facts_url() ) ) );
+	$n = 1 + ( $rf_menu ? 1 : 0 ) + count( array_filter( array( $m_vid, $m_fav, ridgeroad_mod( 'kids_show' ) && ridgeroad_kids_url(), function_exists( 'ridgeroad_facts_on' ) && ridgeroad_facts_on() && ridgeroad_facts_url() ) ) );
 	foreach ( function_exists( 'marquee_menu_pages' ) ? marquee_menu_pages() : array() as $pg ) {
 		$li( get_permalink( $pg ), 'tree', get_the_title( $pg ), $cur === $pg->ID );
 		$n++;

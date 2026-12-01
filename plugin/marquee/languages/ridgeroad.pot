@@ -4752,3 +4752,33 @@ msgstr ""
 
 msgid "Fan Favorite"
 msgstr ""
+
+msgid "Videos button"
+msgstr ""
+
+msgid "Videos button words"
+msgstr ""
+
+msgid "Leave empty for “Videos”."
+msgstr ""
+
+msgid "Fan Favorite button (the hearts)"
+msgstr ""
+
+msgid "Fan Favorite button words"
+msgstr ""
+
+msgid "Leave empty for “Fan Favorite”."
+msgstr ""
+
+msgid "Pick the Next Song button (Remote Falcon, only while the show is running)"
+msgstr ""
+
+msgid "Pick the Next Song button words"
+msgstr ""
+
+msgid "Leave empty for “Pick the Next Song”."
+msgstr ""
+
+msgid "Off hides only the card on the home page. The Songs & Videos page, its videos and the voting still work (from the Fan Favorite button in your menu)."
+msgstr ""

@@ -723,6 +723,11 @@ marquee_geo_row( $s );
 							<?php endforeach; ?>
 						</select></p>
 						<p><label class="mq__chk"><input type="checkbox" id="mq-vsanta" name="voice_santa" value="1" <?php checked( (bool) $s['voice_santa'] ); ?>> <?php esc_html_e( 'My voice is Santa', 'marquee' ); ?></label><small><?php esc_html_e( 'Then “Hi Santa! Love, Mia” is answered “Ho ho ho! Hi Mia, Santa loves you too!” (the screens still show the kid’s message).', 'marquee' ); ?></small></p>
+						<p><label for="mq-vvol"><?php esc_html_e( 'Voice volume', 'marquee' ); ?></label><select id="mq-vvol" name="voice_volume">
+							<?php foreach ( array( -60 => __( 'Much quieter', 'marquee' ), -45 => __( 'Quieter', 'marquee' ), -30 => __( 'A little quieter', 'marquee' ), -15 => __( 'Slightly quieter', 'marquee' ), 0 => __( 'Normal', 'marquee' ), 15 => __( 'A little louder', 'marquee' ), 30 => __( 'Louder', 'marquee' ) ) as $vv => $vl ) : ?>
+								<option value="<?php echo (int) $vv; ?>" <?php selected( (int) ( $s['voice_volume'] ?? 0 ), $vv ); ?>><?php echo esc_html( $vl ); ?></option>
+							<?php endforeach; ?>
+						</select><small><?php esc_html_e( 'How loud the spoken names are compared with the music, on the speakers and in PulseMesh. Your FPP picks up the change by itself (FPP plugin 3.18.2 or newer).', 'marquee' ); ?></small></p>
 						<p><label class="mq__chk"><input type="checkbox" id="mq-vmix" name="voice_mix" value="1" <?php checked( ! empty( $s['voice_mix'] ) ); ?>> <?php esc_html_e( 'Mix the names into the break music (for PulseMesh)', 'marquee' ); ?></label><small><?php esc_html_e( 'Phone audio apps like PulseMesh play their own copy of each audio file, so they miss names said over the break. With this on, the FPP plugin mixes the next names into the break music a song ahead, and everyone hears them. Names sent after that wait for the next break. Needs your own names break audio (First name at and Closing starts at) and FPP plugin 3.18 or newer.', 'marquee' ); ?></small></p>
 					</div>
 					<audio data-mq-vaudio controls hidden></audio>
@@ -919,6 +924,13 @@ marquee_geo_row( $s );
 					<?php marquee_fields( array( 'subtitle', 'tagline', 'intro' ) ); ?>
 					<p class="mq__fine"><?php echo $theme ? esc_html__( 'Falling snow and your own background photo are under Look & colors.', 'marquee' ) : esc_html__( 'Falling snow and your own background photo are in Appearance → Customize → Show Website → Snow & background.', 'marquee' ); ?></p>
 				<?php marquee_pbox_end(); ?>
+
+				<?php if ( $theme ) : ?>
+				<?php marquee_pbox( 'menu', __( 'Top menu', 'marquee' ), __( 'Turn buttons off and change their words', 'marquee' ) ); ?>
+					<p class="mq__fine"><?php esc_html_e( 'On phones the menu bar fits 4 buttons; the rest go under More. Turn off the ones you don’t need, or use short words. Kids’ Corner and Show Facts use their page titles. (If you made your own menu in Appearance → Menus, that one is used instead.)', 'marquee' ); ?></p>
+					<?php marquee_fields( array( 'menu_videos', 'menu_videos_label', 'menu_fav', 'menu_fav_label', 'menu_pick', 'menu_pick_label' ) ); ?>
+				<?php marquee_pbox_end(); ?>
+				<?php endif; ?>
 
 				<?php marquee_pbox( 'status', __( 'Status banner', 'marquee' ), __( 'Show tonight, canceled or off season. It changes by itself.', 'marquee' ) ); ?>
 					<h4><?php esc_html_e( 'Show tonight', 'marquee' ); ?></h4>

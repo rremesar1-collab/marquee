@@ -54,6 +54,7 @@ function marquee_defaults() {
 		'voice_speed'  => 0.9,               // ElevenLabs speaking speed (0.7–1.2)
 		'voice_santa'  => 0,                 // the voice is Santa: "Hi Santa! Love, Mia" is answered "Hi Mia, Santa loves you too!"
 		'voice_mix'    => 0,                 // FPP plugin 3.18+: mix the names into the break's music a song ahead (PulseMesh and other phone audio)
+		'voice_volume' => 0,                 // FPP plugin 3.18.2+: the spoken names louder or quieter than the music (-60..+30)
 		'names_start'  => 4,                 // seconds into the names break when the first name goes up
 		'names_slot'   => 3.75,              // seconds from one name to the next
 		'names_per_break' => 6,              // names in one break (fewer = each is up longer, so scrolling can be slower)
@@ -154,6 +155,7 @@ function marquee_save( $in ) {
 		'voice_speed'  => isset( $in['voice_speed'] ) ? max( 0.7, min( 1.2, round( (float) $in['voice_speed'], 2 ) ) ) : $cur['voice_speed'],
 		'voice_santa'  => isset( $in['voice_sent'] ) ? (int) ! empty( $in['voice_santa'] ) : $cur['voice_santa'],
 		'voice_mix'    => isset( $in['voice_sent'] ) ? (int) ! empty( $in['voice_mix'] ) : (int) ( $cur['voice_mix'] ?? 0 ),
+		'voice_volume' => isset( $in['voice_volume'] ) ? max( -60, min( 30, (int) $in['voice_volume'] ) ) : (int) ( $cur['voice_volume'] ?? 0 ),
 		'break_intro'  => $txt( 'break_intro', 160 ),
 		'break_outro'  => $txt( 'break_outro', 160 ),
 		'break_seq'    => isset( $in['break_seq'] ) && '' !== trim( (string) $in['break_seq'] ) ? max( 15, min( 120, round( (float) $in['break_seq'], 2 ) ) ) : $cur['break_seq'],
@@ -529,6 +531,7 @@ function marquee_fpp_config() {
 		'every'          => max( 1, min( 6, (int) $s['names_every'] ) ),     // script 3.12+: a names break after every this many songs
 		'repeat_names'   => ! isset( $s['names_repeat'] ) || ! empty( $s['names_repeat'] ), // script 3.17.3+: false = each name goes up once
 		'mix_names'      => ! empty( $s['voice_mix'] ), // script 3.18+: the names mixed into the break's music file (phone audio apps play it)
+		'voice_volume'   => max( -60, min( 30, (int) ( $s['voice_volume'] ?? 0 ) ) ), // script 3.18.2+: the spoken names louder or quieter
 	) + marquee_own_window();
 }
 

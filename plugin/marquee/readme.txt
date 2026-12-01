@@ -5,7 +5,7 @@ Tags: christmas lights, xlights, fpp, remote falcon, light show
 Requires at least: 6.0
 Tested up to: 6.8
 Requires PHP: 7.4
-Stable tag: 0.20.24
+Stable tag: 0.20.25
 License: GPLv2 or later
 License URI: https://www.gnu.org/licenses/gpl-2.0.html
 
@@ -53,6 +53,10 @@ Yes. With the Marquee Festive theme the show sections use its look. With any oth
 Marquee → Settings → "Send feedback", or email support@alateka.com.
 
 == Changelog ==
+
+= 0.20.25 =
+* Voice volume: Names in Lights → Voice has a Voice volume setting (quieter or louder than the music, on the speakers and in PulseMesh). Needs FPP plugin 3.18.2.
+* Top menu: Settings → Home page → Top menu turns the Videos, Fan Favorite and Pick the Next Song buttons on or off and changes their words, so they fit on a phone without More.
 
 = 0.20.24 =
 * Top menu: "Vote" is now "Fan Favorite" (the hearts), and while the show is running a "Pick the Next Song" link opens the Remote Falcon picker right away, so visitors don't mix the two up.

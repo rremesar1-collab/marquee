@@ -5660,3 +5660,36 @@ msgstr "Jusqu’à 6. Taille : 1092 × 1440 pixels (vertical, 3 sur 4), PNG, moi
 
 msgid "Cards that open the Songs page, the Kids’ Corner and the Guestbook page."
 msgstr "Des cartes qui ouvrent la page des chansons, le Coin des enfants et la page du livre d’or."
+
+msgid "Top menu"
+msgstr "Menu du haut"
+
+msgid "Turn buttons off and change their words"
+msgstr "Désactivez des boutons et changez leur texte"
+
+msgid "On phones the menu bar fits 4 buttons; the rest go under More. Turn off the ones you don’t need, or use short words. Kids’ Corner and Show Facts use their page titles. (If you made your own menu in Appearance → Menus, that one is used instead.)"
+msgstr "Sur les téléphones, la barre de menu contient 4 boutons; les autres vont sous Plus. Désactivez ceux dont vous n’avez pas besoin, ou utilisez des mots courts. Le Coin des enfants et les Faits du spectacle utilisent le titre de leur page. (Si vous avez créé votre propre menu dans Apparence → Menus, c’est celui-là qui est utilisé.)"
+
+msgid "Voice volume"
+msgstr "Volume de la voix"
+
+msgid "Much quieter"
+msgstr "Beaucoup plus bas"
+
+msgid "Quieter"
+msgstr "Plus bas"
+
+msgid "A little quieter"
+msgstr "Un peu plus bas"
+
+msgid "Slightly quieter"
+msgstr "Légèrement plus bas"
+
+msgid "A little louder"
+msgstr "Un peu plus fort"
+
+msgid "Louder"
+msgstr "Plus fort"
+
+msgid "How loud the spoken names are compared with the music, on the speakers and in PulseMesh. Your FPP picks up the change by itself (FPP plugin 3.18.2 or newer)."
+msgstr "Le volume des noms prononcés par rapport à la musique, dans les haut-parleurs et dans PulseMesh. Votre FPP prend le changement tout seul (plugin FPP 3.18.2 ou plus récent)."

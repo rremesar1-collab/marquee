@@ -351,7 +351,7 @@ function marquee_support_labels() {
 		'names_start' => __( 'When the first name appears', 'marquee' ), 'names_slot' => __( 'Time between names', 'marquee' ),
 		'live_show_for' => __( 'Seconds each name stays up', 'marquee' ), 'fpp_screens' => __( 'Your screens', 'marquee' ),
 		'voice_on' => __( 'Speak the names', 'marquee' ), 'voice_id' => __( 'Voice', 'marquee' ), 'voice_name' => __( 'Voice', 'marquee' ), 'voice_model' => __( 'Voice quality', 'marquee' ),
-		'voice_speed' => __( 'Speaking speed', 'marquee' ), 'voice_santa' => __( 'My voice is Santa', 'marquee' ), 'voice_effect' => __( 'Talking faces effect', 'marquee' ),
+		'voice_speed' => __( 'Speaking speed', 'marquee' ), 'voice_santa' => __( 'My voice is Santa', 'marquee' ), 'voice_effect' => __( 'Talking faces effect', 'marquee' ), 'voice_volume' => __( 'Voice volume', 'marquee' ),
 		'break_intro' => __( 'Names break intro', 'marquee' ), 'break_outro' => __( 'Names break outro', 'marquee' ), 'break_seq' => __( 'Names sequence length', 'marquee' ), 'break_music' => __( 'Music under the names', 'marquee' ),
 		'themes_on' => __( 'Let kids pick a themed sequence', 'marquee' ), 'themes' => __( 'Themes kids can pick', 'marquee' ), 'classic_img' => __( 'Classic card picture', 'marquee' ),
 		'name_msgs' => __( 'Messages kids can pick', 'marquee' ), 'names_block' => __( 'Blocked names and words', 'marquee' ),

@@ -239,3 +239,21 @@ msgstr "Watch this year’s songs and vote for Fan Favourite Friday"
 
 msgid "Fan Favorite"
 msgstr "Fan Favourite"
+
+msgid "Fan Favorite button (the hearts)"
+msgstr "Fan Favourite button (the hearts)"
+
+msgid "Fan Favorite button words"
+msgstr "Fan Favourite button words"
+
+msgid "Leave empty for “Fan Favorite”."
+msgstr "Leave empty for “Fan Favourite”."
+
+msgid ""
+"Off hides only the card on the home page. The Songs & Videos page, its "
+"videos and the voting still work (from the Fan Favorite button in your "
+"menu)."
+msgstr ""
+"Off hides only the card on the home page. The Songs & Videos page, its "
+"videos and the voting still work (from the Fan Favourite button in your "
+"menu)."

@@ -249,7 +249,7 @@ add_action( 'customize_register', function ( WP_Customize_Manager $wp ) {
 			$c->priority = $p++;
 		}
 	}
-	foreach ( array( 'rr_show', 'rr_weather', 'rr_live', 'rr_frame', 'rr_tips', 'rr_seq', 'rr_songs', 'rr_kids', 'rr_stats', 'rr_support', 'rr_guestbook', 'rr_sponsors', 'rr_facts' ) as $sec ) {
+	foreach ( array( 'rr_show', 'rr_weather', 'rr_live', 'rr_frame', 'rr_menu', 'rr_tips', 'rr_seq', 'rr_songs', 'rr_kids', 'rr_stats', 'rr_support', 'rr_guestbook', 'rr_sponsors', 'rr_facts' ) as $sec ) {
 		$wp->remove_section( $sec );
 	}
 	if ( $look ) {

@@ -7128,3 +7128,36 @@ msgstr ""
 
 msgid "Cards that open the Songs page, the Kids’ Corner and the Guestbook page."
 msgstr ""
+
+msgid "Top menu"
+msgstr ""
+
+msgid "Turn buttons off and change their words"
+msgstr ""
+
+msgid "On phones the menu bar fits 4 buttons; the rest go under More. Turn off the ones you don’t need, or use short words. Kids’ Corner and Show Facts use their page titles. (If you made your own menu in Appearance → Menus, that one is used instead.)"
+msgstr ""
+
+msgid "Voice volume"
+msgstr ""
+
+msgid "Much quieter"
+msgstr ""
+
+msgid "Quieter"
+msgstr ""
+
+msgid "A little quieter"
+msgstr ""
+
+msgid "Slightly quieter"
+msgstr ""
+
+msgid "A little louder"
+msgstr ""
+
+msgid "Louder"
+msgstr ""
+
+msgid "How loud the spoken names are compared with the music, on the speakers and in PulseMesh. Your FPP picks up the change by itself (FPP plugin 3.18.2 or newer)."
+msgstr ""

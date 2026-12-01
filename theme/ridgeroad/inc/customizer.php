@@ -121,7 +121,14 @@ function ridgeroad_defaults( $fresh = false ) {
 		'frame_logo'        => 0,    // a logo on the sign of the built-in frames
 		'frame_builtin'     => 'red,green,purple,blue', // the built-in frames visitors can pick
 		'frame_when'        => 'running', // only while the show is running, or always
-		'frame_touch'       => 1,    // only on phones and tablets (people at the show), not on computers
+		'frame_touch'       => 1,
+		// top menu (the built-in one): each button on or off, and its words (empty = the usual words)
+		'menu_videos'       => 1,
+		'menu_videos_label' => '',
+		'menu_fav'          => 1,
+		'menu_fav_label'    => '',
+		'menu_pick'         => 1,
+		'menu_pick_label'   => '',    // only on phones and tablets (people at the show), not on computers
 		'frame_pics'        => '',   // the owner's own frames (picture ids, comma separated); visitors pick one
 		// Visitor tips.
 		'tips_title'        => __( 'Before You Visit', 'ridgeroad' ),
@@ -351,6 +358,7 @@ add_action( 'customize_register', function ( WP_Customize_Manager $wp ) {
 		'rr_weather' => __( 'Weather', 'ridgeroad' ),
 		'rr_live'    => __( 'Live Camera (YouTube)', 'ridgeroad' ),
 		'rr_frame'   => __( 'Photo Frame', 'ridgeroad' ),
+		'rr_menu'    => __( 'Top Menu', 'ridgeroad' ),
 		'rr_tips'    => __( 'Visitor Tips', 'ridgeroad' ),
 		'rr_seq'     => __( 'Songs Page: Show Videos', 'ridgeroad' ),
 		'rr_songs'   => __( 'Songs Page: Favorite Song Voting', 'ridgeroad' ),
@@ -488,6 +496,12 @@ function ridgeroad_customize_fields( $add, $image ) {
 	$add( 'live_url', 'rr_live', __( 'YouTube or camera link', 'ridgeroad' ), 'text', array( 'description' => __( 'YouTube: paste your channel link (youtube.com/channel/UC…) or channel ID, and the section always shows whatever you are streaming. A single live video link also works. IP camera: browsers can’t play a camera’s rtsp:// link, so put it through a service like RTSP.me and paste the embed link it gives you (like https://rtsp.me/embed/…/), or its whole embed code. Leave empty to hide the section.', 'ridgeroad' ) ) );
 	$add( 'live_title', 'rr_live', __( 'Section title', 'ridgeroad' ) );
 	$add( 'live_text', 'rr_live', __( 'Text under the title', 'ridgeroad' ), 'textarea' );
+	$add( 'menu_videos', 'rr_menu', __( 'Videos button', 'ridgeroad' ), 'checkbox' );
+	$add( 'menu_videos_label', 'rr_menu', __( 'Videos button words', 'ridgeroad' ), 'text', array( 'description' => __( 'Leave empty for “Videos”.', 'ridgeroad' ) ) );
+	$add( 'menu_fav', 'rr_menu', __( 'Fan Favorite button (the hearts)', 'ridgeroad' ), 'checkbox' );
+	$add( 'menu_fav_label', 'rr_menu', __( 'Fan Favorite button words', 'ridgeroad' ), 'text', array( 'description' => __( 'Leave empty for “Fan Favorite”.', 'ridgeroad' ) ) );
+	$add( 'menu_pick', 'rr_menu', __( 'Pick the Next Song button (Remote Falcon, only while the show is running)', 'ridgeroad' ), 'checkbox' );
+	$add( 'menu_pick_label', 'rr_menu', __( 'Pick the Next Song button words', 'ridgeroad' ), 'text', array( 'description' => __( 'Leave empty for “Pick the Next Song”.', 'ridgeroad' ) ) );
 	$add( 'show_frame', 'rr_frame', __( 'Show the photo frame section', 'ridgeroad' ), 'checkbox' );
 	$add( 'frame_title', 'rr_frame', __( 'Section title', 'ridgeroad' ) );
 	$add( 'frame_when', 'rr_frame', __( 'When to show it', 'ridgeroad' ), 'select', array( 'choices' => array( 'running' => __( 'Only while the show is running', 'ridgeroad' ), 'always' => __( 'Always', 'ridgeroad' ) ) ) );
@@ -501,7 +515,7 @@ function ridgeroad_customize_fields( $add, $image ) {
 	$add( 'seq_text', 'rr_seq', __( 'Line under the title', 'ridgeroad' ), 'textarea' );
 
 	// Favorite song voting.
-	$add( 'songs_card', 'rr_songs', __( 'Show the Show Videos & Voting card on the home page', 'ridgeroad' ), 'checkbox', array( 'description' => __( 'Off hides only the card on the home page. The Songs & Videos page, its videos and the voting still work (from the Vote button in your menu).', 'ridgeroad' ) ) );
+	$add( 'songs_card', 'rr_songs', __( 'Show the Show Videos & Voting card on the home page', 'ridgeroad' ), 'checkbox', array( 'description' => __( 'Off hides only the card on the home page. The Songs & Videos page, its videos and the voting still work (from the Fan Favorite button in your menu).', 'ridgeroad' ) ) );
 	$add( 'songs_show', 'rr_songs', __( 'Show favorite song voting (on the Songs & Videos page)', 'ridgeroad' ), 'checkbox', array( 'description' => __( 'See the votes on your WordPress Dashboard. You can clear all votes there to start a new season.', 'ridgeroad' ) ) );
 	$add( 'songs_title', 'rr_songs', __( 'Section title', 'ridgeroad' ) );
 	$add( 'songs_text', 'rr_songs', __( 'Line under the title', 'ridgeroad' ), 'textarea' );

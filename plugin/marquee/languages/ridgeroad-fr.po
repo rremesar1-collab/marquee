@@ -3708,3 +3708,33 @@ msgstr "Vous devez être au spectacle pour choisir des chansons. Si vous y êtes
 
 msgid "Fan Favorite"
 msgstr "Coup de cœur"
+
+msgid "Videos button"
+msgstr "Bouton Vidéos"
+
+msgid "Videos button words"
+msgstr "Texte du bouton Vidéos"
+
+msgid "Leave empty for “Videos”."
+msgstr "Laissez vide pour « Vidéos »."
+
+msgid "Fan Favorite button (the hearts)"
+msgstr "Bouton Coup de cœur (les cœurs)"
+
+msgid "Fan Favorite button words"
+msgstr "Texte du bouton Coup de cœur"
+
+msgid "Leave empty for “Fan Favorite”."
+msgstr "Laissez vide pour « Coup de cœur »."
+
+msgid "Pick the Next Song button (Remote Falcon, only while the show is running)"
+msgstr "Bouton Choisissez la prochaine chanson (Remote Falcon, seulement pendant le spectacle)"
+
+msgid "Pick the Next Song button words"
+msgstr "Texte du bouton Choisissez la prochaine chanson"
+
+msgid "Leave empty for “Pick the Next Song”."
+msgstr "Laissez vide pour « Choisissez la prochaine chanson »."
+
+msgid "Off hides only the card on the home page. The Songs & Videos page, its videos and the voting still work (from the Fan Favorite button in your menu)."
+msgstr "Désactivé cache seulement la carte sur la page d’accueil. La page Chansons et vidéos, ses vidéos et les votes fonctionnent toujours (depuis le bouton Coup de cœur de votre menu)."
