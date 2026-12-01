@@ -5,7 +5,7 @@ Tags: christmas lights, xlights, fpp, remote falcon, light show
 Requires at least: 6.0
 Tested up to: 6.8
 Requires PHP: 7.4
-Stable tag: 0.20.25
+Stable tag: 0.20.26
 License: GPLv2 or later
 License URI: https://www.gnu.org/licenses/gpl-2.0.html
 
@@ -56,8 +56,6 @@ Marquee → Settings → "Send feedback", or email support@alateka.com.
 
 = 0.20.26 =
 * Photo frame, group pictures: a wide (landscape) photo gets the wide version of each built-in frame, with a smaller sign low on the snow so it doesn't cover faces. In your own tall frames, a wide photo is fit whole (nobody cut off) with a soft copy of it filling the rest.
-
-= 0.20.25 =
 * Voice volume: Names in Lights → Voice has a Voice volume setting (quieter or louder than the music, on the speakers and in PulseMesh). Needs FPP plugin 3.18.2.
 * Top menu: Settings → Home page → Top menu turns the Videos, Fan Favorite and Pick the Next Song buttons on or off and changes their words, so they fit on a phone without More.
 
