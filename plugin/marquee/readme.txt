@@ -54,6 +54,9 @@ Marquee → Settings → "Send feedback", or email support@alateka.com.
 
 == Changelog ==
 
+= 0.20.26 =
+* Photo frame, group pictures: a wide (landscape) photo gets the wide version of each built-in frame, with a smaller sign low on the snow so it doesn't cover faces. In your own tall frames, a wide photo is fit whole (nobody cut off) with a soft copy of it filling the rest.
+
 = 0.20.25 =
 * Voice volume: Names in Lights → Voice has a Voice volume setting (quieter or louder than the music, on the speakers and in PulseMesh). Needs FPP plugin 3.18.2.
 * Top menu: Settings → Home page → Top menu turns the Videos, Fan Favorite and Pick the Next Song buttons on or off and changes their words, so they fit on a phone without More.

@@ -126,13 +126,23 @@
 
 	/* the owner's own frames (PNG with a see-through window): the photo goes in the window, the frame on top */
 	var frames = C.frames || [], cur = 0, last = null, fimg = {};
+	function wide(img) { return !!img && img.width > img.height * 1.08; }
 	function loadFrame(i) {
+		var w = wide(last) && frames[i].ul, key = i + (w ? 'l' : '');
 		return new Promise(function (ok) {
-			if (fimg[i]) { ok(fimg[i]); return; }
+			if (fimg[key]) { ok(fimg[key]); return; }
 			var im = new Image();
-			im.onload = function () { fimg[i] = im; ok(im); };
+			im.onload = function () { fimg[key] = im; ok(im); };
 			im.onerror = function () { ok(null); };
-			im.src = frames[i].u;
+			im.src = w ? frames[i].ul : frames[i].u;
+		});
+	}
+	/* the thumbnails show the frame shape that will be used (wide frames for a wide photo) */
+	function thumbs() {
+		var w = wide(last);
+		box.querySelectorAll('[data-rr-frame-pick]').forEach(function (b) {
+			var f = frames[+b.getAttribute('data-rr-frame-pick')], im = b.querySelector('img');
+			if (f && f.sl && im) { im.src = w ? f.sl : f.s; b.classList.toggle('is-wide', w); }
 		});
 	}
 	/* where the window is: the see-through area around the middle of the upper part */
@@ -166,7 +176,18 @@
 		x.fillStyle = '#0c1a46'; x.fillRect(0, 0, fw, fh);
 		var sc = Math.max(bw / img.width, bh / img.height), dw = img.width * sc, dh = img.height * sc;
 		x.save(); x.beginPath(); x.rect(bx, by, bw, bh); x.clip();
-		x.drawImage(img, bx + (bw - dw) / 2, by + (bh - dh) / 2, dw, dh);
+		if (wide(img) !== (bw > bh * 1.08)) {
+			/* a wide photo in a tall frame (or the other way): fit the whole photo so nobody is cut off,
+			   with a soft, darker copy of it filling the rest */
+			var t = document.createElement('canvas'), tw = 32, th = Math.max(1, Math.round(32 * img.height / img.width));
+			t.width = tw; t.height = th; t.getContext('2d').drawImage(img, 0, 0, tw, th);
+			x.imageSmoothingEnabled = true; x.drawImage(t, bx + (bw - dw) / 2, by + (bh - dh) / 2, dw, dh);
+			x.fillStyle = 'rgba(0,0,0,.35)'; x.fillRect(bx, by, bw, bh);
+			var fs = Math.min(bw / img.width, bh / img.height), fw2 = img.width * fs, fh2 = img.height * fs;
+			x.drawImage(img, bx + (bw - fw2) / 2, by + (bh - fh2) / 2, fw2, fh2);
+		} else {
+			x.drawImage(img, bx + (bw - dw) / 2, by + (bh - dh) / 2, dw, dh);
+		}
 		x.restore();
 		x.drawImage(fr, 0, 0, fw, fh);
 		if (frames[cur] && frames[cur].sign) { sign(frames[cur].sign, b); }
@@ -186,11 +207,42 @@
 		x.beginPath(); x.moveTo(X + r, Y); x.arcTo(X + w, Y, X + w, Y + h, r); x.arcTo(X + w, Y + h, X, Y + h, r);
 		x.arcTo(X, Y + h, X, Y, r); x.arcTo(X, Y, X + w, Y, r); x.closePath();
 	}
+	/* with a logo: the logo big at the bottom (like a frame with the show's name painted in), and a small plaque under it */
+	function logoSign(P, Wd, Ht) {
+		var wideF = Wd > Ht, sub = (C.sub || '').trim(), site = (C.site || '').trim();
+		var plH = sub && site ? (wideF ? 78 : 96) : (sub || site ? (wideF ? 52 : 62) : 0);
+		var plW = Math.round(Math.min(Wd * (wideF ? 0.4 : 0.62), 700)), plX = (Wd - plW) / 2, plY = Ht - (wideF ? 26 : 34) - plH;
+		var mw = Wd * (wideF ? 0.36 : 0.8), mh = Ht * (wideF ? 0.27 : 0.3);
+		var sc = Math.min(mw / flogo.width, mh / flogo.height), lw = flogo.width * sc, lh = flogo.height * sc;
+		var ly = (plH ? plY + 18 : Ht - 30) - lh;
+		x.save(); x.shadowColor = 'rgba(0,0,0,.6)'; x.shadowBlur = 24; x.shadowOffsetY = 6;
+		x.drawImage(flogo, (Wd - lw) / 2, ly, lw, lh); x.restore();
+		if (!plH) { return; }
+		x.save(); x.shadowColor = 'rgba(0,0,0,.5)'; x.shadowBlur = 16; x.shadowOffsetY = 4;
+		var g = x.createLinearGradient(0, plY, 0, plY + plH); g.addColorStop(0, P.fill[0]); g.addColorStop(1, P.fill[1]);
+		rrect(plX, plY, plW, plH, plH / 2.4); x.fillStyle = g; x.fill(); x.restore();
+		var t = x.createLinearGradient(0, plY, 0, plY + plH); t.addColorStop(0, P.trim[0]); t.addColorStop(.5, P.trim[1]); t.addColorStop(1, P.trim[2]);
+		x.lineWidth = 5; x.strokeStyle = t; rrect(plX, plY, plW, plH, plH / 2.4); x.stroke();
+		x.textAlign = 'center'; x.textBaseline = 'middle';
+		x.shadowColor = 'rgba(0,0,0,.6)'; x.shadowBlur = 6; x.shadowOffsetY = 2;
+		var f1 = wideF ? 30 : 38, f2 = wideF ? 20 : 25;
+		if (sub && site) {
+			fit(sub, plW - 50, f1, '700', HEAD); x.fillStyle = P.sub; x.fillText(sub, Wd / 2, plY + plH * 0.36);
+			fit(site, plW - 50, f2, '700', BODY); x.fillStyle = P.big; x.fillText(site, Wd / 2, plY + plH * 0.74);
+		} else {
+			var one = sub || site; fit(one, plW - 50, f1, '700', sub ? HEAD : BODY); x.fillStyle = P.sub; x.fillText(one, Wd / 2, plY + plH / 2 + 1);
+		}
+		x.shadowColor = 'transparent'; x.shadowBlur = 0; x.shadowOffsetY = 0; x.textBaseline = 'alphabetic';
+	}
 	function sign(key, b) {
 		var P = PAL[key] || PAL.red, Wd = cv.width, Ht = cv.height;
+		if (flogo) { logoSign(P, Wd, Ht); return; }
 		var big = (C.big || '').trim(), sub = [C.sub, C.site].filter(Boolean).join('  \u2605  ');
-		var bottom = Math.min(b[1] + b[3] - 26, Ht * 0.92), pw = Math.round(Wd * 0.66), px = (Wd - pw) / 2;
+		var wideF = Wd > Ht, z = wideF ? 0.72 : 1;
+		/* wide frames (group pictures): a smaller sign sitting low on the snow, so it doesn't cover faces */
+		var bottom = wideF ? Ht - 22 : Math.min(b[1] + b[3] - 26, Ht * 0.92), pw = Math.round(Math.min(Wd * 0.66, 760)), px = (Wd - pw) / 2;
 		var ph = big && sub ? 150 : (big || sub ? 96 : 0), py = bottom - ph;
+		x.save(); x.translate(Wd / 2, bottom); x.scale(z, z); x.translate(-Wd / 2, -bottom);
 		if (ph) {
 			x.save();
 			x.shadowColor = 'rgba(0,0,0,.55)'; x.shadowBlur = 22; x.shadowOffsetY = 6;
@@ -212,11 +264,15 @@
 			}
 			x.shadowColor = 'transparent'; x.shadowBlur = 0; x.shadowOffsetY = 0;
 		}
+		x.restore();
 		if (flogo) {
-			var mw = Wd * 0.44, mh = Ht * 0.17, sc = Math.min(mw / flogo.width, mh / flogo.height), lw = flogo.width * sc, lh = flogo.height * sc;
-			var ly = ph ? py - lh + 26 : bottom - lh;
+			var mw = Math.min(Wd * 0.44, 520), mh = Math.min(Ht * 0.17, 240), sc, lw, lh, lx, ly;
+			/* same on every frame: centered on top of the sign (smaller on the wide frames, like the sign) */
+			mw *= z; mh *= z;
+			sc = Math.min(mw / flogo.width, mh / flogo.height); lw = flogo.width * sc; lh = flogo.height * sc;
+			lx = (Wd - lw) / 2; ly = ph ? bottom - ph * z - lh + 26 * z : bottom - lh;
 			x.save(); x.shadowColor = 'rgba(0,0,0,.55)'; x.shadowBlur = 18; x.shadowOffsetY = 4;
-			x.drawImage(flogo, (Wd - lw) / 2, ly, lw, lh); x.restore();
+			x.drawImage(flogo, lx, ly, lw, lh); x.restore();
 		}
 	}
 	function render() {
@@ -255,6 +311,7 @@
 			var need = C.frames && C.frames.length ? C.flogo : C.logo, have = function () { return C.frames && C.frames.length ? flogo : logo; };
 			var waitLogo = new Promise(function (ok) { if (!need || have()) { ok(); return; } var t = setInterval(function () { if (have()) { clearInterval(t); ok(); } }, 100); setTimeout(function () { clearInterval(t); ok(); }, 3000); });
 			last = img;
+			thumbs();
 			Promise.all([ready, waitLogo]).then(render);
 		};
 		img.onerror = function () { URL.revokeObjectURL(u); msg(C.t.bad); $('[data-rr-frame-done]').hidden = false; };

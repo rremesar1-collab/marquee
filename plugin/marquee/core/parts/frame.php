@@ -30,6 +30,8 @@ foreach ( ridgeroad_frame_builtin_on() as $rr_k ) {
 	$rr_frames[] = array(
 		'u'    => RR_FEAT_URL . 'assets/frames/' . $rr_k . '.webp',
 		's'    => RR_FEAT_URL . 'assets/frames/' . $rr_k . '-s.webp',
+		'ul'   => RR_FEAT_URL . 'assets/frames/' . $rr_k . '-l.webp',   // wide version, for wide photos
+		'sl'   => RR_FEAT_URL . 'assets/frames/' . $rr_k . '-l-s.webp',
 		't'    => $rr_built[ $rr_k ],
 		'sign' => $rr_k,
 	);
