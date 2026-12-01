@@ -41,7 +41,7 @@ import socket
 import threading
 import urllib.request
 
-VERSION = "3.18.1"
+VERSION = "3.18.2"
 HERE = os.path.dirname(os.path.abspath(__file__))
 # Where the settings file may be: next to this script, or wherever FPP's File Manager
 # put it (it files .json uploads under Uploads or Config, not Scripts).
@@ -259,6 +259,15 @@ def site_config(cfg):
     if "mix_names" in cfg and bool(cfg.get("mix_names")) != bool(S.get("mix_names")):
         S["mix_names"] = bool(cfg.get("mix_names"))
         log("names mixed into the break music (for phone audio like PulseMesh):", "on" if S["mix_names"] else "off")
+    # 3.18.2: the spoken names' volume from the website (-60..+30, added to FPP's volume; also used in the mixed music)
+    if "voice_volume" in cfg:
+        try:
+            vv = max(-60, min(30, int(float(cfg.get("voice_volume") or 0))))
+        except (TypeError, ValueError):
+            vv = int(S.get("voice_volume") or 0)
+        if vv != int(S.get("voice_volume") or 0):
+            S["voice_volume"] = vv
+            log("voice volume from the website:", "%+d" % vv)
     if "talk_effect" in cfg and str(cfg.get("talk_effect") or "").strip() != str(S.get("talk_effect") or "").strip():
         # 3.17.6: the website's box is the one to go by, even emptied (an emptied box used to keep the old effects)
         S["talk_effect"] = str(cfg.get("talk_effect") or "").strip()
