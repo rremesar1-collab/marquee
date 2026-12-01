@@ -553,7 +553,14 @@
 				voteData(VOTE.data);
 			});
 		});
-		var msg = VOTE.el.querySelector('[data-rr-vote-msg]'), ajax = RidgeRoad.endpoint.split('?')[0];
+		var box = VOTE.el.querySelector('[data-rr-vote-msg]'), ajax = RidgeRoad.endpoint.split('?')[0], toastT = 0;
+		/* the message also pops up at the bottom of the screen: on a phone the Leaderboard (where it lives) is below the long list */
+		var toast = document.createElement('div'); toast.className = 'rr-vtoast'; toast.setAttribute('role', 'status'); toast.hidden = true; document.body.appendChild(toast);
+		var msg = { set textContent(t) {
+			if (box) { box.textContent = t; }
+			clearTimeout(toastT); toast.textContent = t; toast.hidden = !t;
+			if (t) { toastT = setTimeout(function () { toast.hidden = true; }, 3500); }
+		} };
 		VOTE.el.querySelector('.rr-vlist').addEventListener('click', function (e) {
 			var btn = e.target.closest('.rr-vlist__vote');
 			if (!btn) { return; }

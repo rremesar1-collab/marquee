@@ -1283,6 +1283,8 @@ img.emoji, img.wp-smiley { display: inline !important; width: 1em !important; he
 .rr-ff__body strong { color: #fff; }
 .rr-grid--vote { grid-template-columns: 1.35fr 1fr; align-items: stretch; }
 .rr-grid--vote > .rr-panel { display: flex; flex-direction: column; }
+.rr-vtoast { position: fixed; left: 50%; bottom: max(84px, calc(env(safe-area-inset-bottom) + 70px)); transform: translateX(-50%); z-index: 9999; max-width: min(92vw, 460px); padding: 12px 20px; border-radius: 999px; background: rgba(10, 14, 30, .95); border: 2px solid #ffd45c; color: #fff; font: 700 15px/1.3 var(--f-body, sans-serif); text-align: center; box-shadow: 0 8px 24px rgba(0, 0, 0, .55); }
+.rr-vtoast[hidden] { display: none; }
 .rr-vlist { list-style: none; margin: 4px 0 0; padding: 0 4px 0 0; display: flex; flex-direction: column; gap: 6px; max-height: 600px; overflow-y: auto; scrollbar-width: thin; scrollbar-color: rgba(247, 201, 90, .6) transparent; }
 .rr-vlist__item { position: relative; display: flex; align-items: center; gap: 10px; padding: 7px 8px 7px 10px; border-radius: 12px; background: rgba(0, 0, 0, .3); border: 1px solid rgba(255, 255, 255, .08); }
 .rr-vlist__num { flex: none; width: 24px; font: 800 13px var(--f-body); color: #f0bdbd; text-align: right; }
