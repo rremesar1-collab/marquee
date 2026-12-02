@@ -81,7 +81,8 @@
 				bn.classList.add('rr-banner--' + d.banner.mod);
 				bn.setAttribute('data-mod', d.banner.mod);
 			}
-			if (bn && bn.hasAttribute('data-ok-hide')) bn.hidden = d.banner.mod === 'ok'; // only when canceled or off season
+			/* the "show on" banner steps aside while the show is running (and always, if the owner turned it off) */
+			if (bn) bn.hidden = d.banner.mod === 'ok' && (bn.hasAttribute('data-ok-hide') || s.state === 'running');
 			set('banner-title', d.banner.title);
 			set('banner-text', d.banner.text);
 		}
