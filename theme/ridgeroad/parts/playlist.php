@@ -18,11 +18,22 @@ if ( ridgeroad_mod( 'show_playlist' ) && ! empty( $np['playlist'] ) ) : ?>
 		<?php
 		// song voting is on: a button straight to it
 		$pl_vote = ridgeroad_mod( 'songs_show' ) && function_exists( 'ridgeroad_songs_url' ) && ridgeroad_songs_url() && function_exists( 'ridgeroad_song_list' ) && ridgeroad_song_list() ? ridgeroad_songs_url() . '#vote' : '';
+		// Remote Falcon picker on: the button opens it instead (picking the next song is what people at the show want).
+		// It shows only while the picker's own button does (rfpick.js keeps [data-rr-rfmenu] in step).
+		$pl_rf = (bool) preg_match( '#^https?://[a-z0-9-]+\.remotefalcon\.com#i', (string) ridgeroad_mod( 'rf_viewer_url' ) );
+		if ( $pl_rf ) {
+			$pl_vote = '';
+			$pl_rf_t = trim( (string) ridgeroad_mod( 'menu_pick_label' ) );
+			$pl_rf_t = '' !== $pl_rf_t ? $pl_rf_t : __( 'Pick the Next Song', 'ridgeroad' );
+		}
 		?>
-		<?php if ( $pl_long || $pl_vote ) : ?>
+		<?php if ( $pl_long || $pl_vote || $pl_rf ) : ?>
 			<div class="rr-pl__top">
 				<?php if ( $pl_long ) : ?>
 					<p class="rr-pl__hint"><?php echo esc_html( sprintf( /* translators: %d: number of songs */ __( '%d songs tonight. Scroll the list to see them all.', 'ridgeroad' ), count( $np['playlist'] ) ) ); ?></p>
+				<?php endif; ?>
+				<?php if ( $pl_rf ) : ?>
+					<a class="rr-btn rr-btn--red rr-pl__vote" href="<?php echo esc_url( home_url( '/' ) . '#pick' ); ?>" data-rr-rfmenu data-rr-rfmenu-link<?php echo 'running' === ( $status['state'] ?? '' ) ? '' : ' hidden'; ?>><?php echo ridgeroad_cicon( 'music' ); ?><?php echo esc_html( $pl_rf_t ); ?></a>
 				<?php endif; ?>
 				<?php if ( $pl_vote ) : ?>
 					<a class="rr-btn rr-btn--red rr-pl__vote" href="<?php echo esc_url( $pl_vote ); ?>"><?php echo ridgeroad_cicon( 'heart' ); ?><?php esc_html_e( 'Vote for your favorite', 'ridgeroad' ); ?></a>

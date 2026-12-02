@@ -323,8 +323,18 @@
 		var file = new File([blob], C.file, { type: 'image/jpeg' });
 		navigator.share({ files: [file], text: C.share + ' ' + C.site }).catch(function () {});
 	});
-	$('[data-rr-frame-save]').addEventListener('click', function () {
-		if (/iPhone|iPad/.test(navigator.userAgent)) { msg(C.t.hold); } else { msg(C.t.saved); }
+	$('[data-rr-frame-save]').addEventListener('click', function (e) {
+		var ios = /iPhone|iPad|iPod/.test(navigator.userAgent) || (navigator.platform === 'MacIntel' && navigator.maxTouchPoints > 1);
+		if (!ios) { msg(C.t.saved); return; }
+		// iPhone/iPad: a download opens a file preview ("Open in WhatsApp / More...") instead of saving to Photos.
+		// The share sheet with just the picture has "Save Image", which puts it in Photos.
+		e.preventDefault();
+		var file = blob ? new File([blob], C.file, { type: 'image/jpeg' }) : null;
+		if (file && navigator.canShare && navigator.canShare({ files: [file] })) {
+			navigator.share({ files: [file] }).catch(function () {});
+		} else {
+			msg(C.t.hold);   // older iPhones: press and hold the picture, then Save to Photos
+		}
 	});
 	$('[data-rr-frame-again]').addEventListener('click', function () { $('[data-rr-frame-file]').click(); });
 })();

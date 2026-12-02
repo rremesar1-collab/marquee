@@ -4,7 +4,7 @@ Theme URI: https://alateka.com/
 Author: Alateka Corporation
 Author URI: https://alateka.com/
 Description: The festive Christmas look for the Marquee light show plugin: garlands, bows, a night-sky scene and glowing show cards for your status, Now Playing, weather, Kids’ Corner and more. Needs the free Marquee plugin (it holds all the show features and settings).
-Version: 2.23.28
+Version: 2.23.29
 Requires at least: 6.0
 Tested up to: 6.8
 Requires PHP: 7.4
@@ -899,6 +899,7 @@ a.rr-sp__card:focus-visible { outline: 2px solid var(--gold); outline-offset: 4p
 .rr-pl__top { display: flex; align-items: center; justify-content: center; flex-wrap: wrap; gap: 8px 16px; margin: 0 0 12px; }
 .rr-pl__top .rr-pl__hint { margin: 0; }
 .rr-pl__vote { padding: 8px 16px; font-size: 14px; }
+.rr-pl__vote[hidden] { display: none; }
 .rr-pl__vote .rr-cicon { width: 20px; height: 20px; }
 .rr-pl__item {
 	break-inside: avoid; display: flex; align-items: center; gap: 10px; margin: 0 0 8px; padding: 9px 12px; border-radius: 10px;
