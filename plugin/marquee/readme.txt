@@ -5,7 +5,7 @@ Tags: christmas lights, xlights, fpp, remote falcon, light show
 Requires at least: 6.0
 Tested up to: 6.8
 Requires PHP: 7.4
-Stable tag: 0.20.27
+Stable tag: 0.20.28
 License: GPLv2 or later
 License URI: https://www.gnu.org/licenses/gpl-2.0.html
 
@@ -53,6 +53,9 @@ Yes. With the Marquee Festive theme the show sections use its look. With any oth
 Marquee → Settings → "Send feedback", or email support@alateka.com.
 
 == Changelog ==
+
+= 0.20.28 =
+* Home page: the photo frame (Take a picture) now comes after Before You Visit.
 
 = 0.20.27 =
 * Home page: the "Show Planned as Scheduled" banner now steps aside while the show is running, and comes back after. A canceled-night banner always shows.

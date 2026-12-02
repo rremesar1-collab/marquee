@@ -84,7 +84,7 @@ function marquee_section_html( $slug ) {
 			ridgeroad_part( 'show' );
 			ridgeroad_part( 'weather' );
 			echo '</div>';
-			foreach ( array( 'playlist', 'live-cam', 'frame', 'visit', 'explore', 'showwall', 'stats', 'guestbook', 'sponsors' ) as $p ) {
+			foreach ( array( 'playlist', 'live-cam', 'visit', 'frame', 'explore', 'showwall', 'stats', 'guestbook', 'sponsors' ) as $p ) {
 				if ( 'guestbook' === $p && function_exists( 'ridgeroad_gb_own_page' ) && ridgeroad_gb_own_page() ) {
 					continue; // on its own page; the Guestbook card links to it
 				}
