@@ -41,7 +41,7 @@ import socket
 import threading
 import urllib.request
 
-VERSION = "3.18.2"
+VERSION = "3.18.3"
 HERE = os.path.dirname(os.path.abspath(__file__))
 # Where the settings file may be: next to this script, or wherever FPP's File Manager
 # put it (it files .json uploads under Uploads or Config, not Scripts).
@@ -1062,7 +1062,10 @@ def queue_break(names=None):
                 pl = bp
         except Exception as e:
             log("could not set the names break's length, using its fixed timing -", e)
-    if pl == bp:
+    if pl in (bp, bp + " 1", bp + " 2"):
+        # 3.18.3: 1 or 2 names get mixed in too (before, only the full break was, so a test with a
+        # name or two never reached PulseMesh). The mixed break plays your own break audio, with the
+        # names at its spots, so it stands in for the short breaks.
         mixed = make_mix(names or [])
         if mixed:
             pl = mixed
@@ -1085,7 +1088,8 @@ MIX_LEAD = 40      # 3.18.1: the break music with the names is made this many se
 
 def mix_later(st, names):
     """Seconds to wait before lining up a names break whose music gets the names mixed in (0 = line it up now)."""
-    if mix_why_not(st) != "" or plan_break(names) != S["break_playlist"]:
+    bp = S["break_playlist"]
+    if mix_why_not(st) != "" or plan_break(names) not in (bp, bp + " 1", bp + " 2"):
         return 0
     try:
         rem = float(st.get("seconds_remaining") or 0)
@@ -1131,6 +1135,10 @@ def mix_plan(everyone):
     S["names_start"], S["slot"] = a, (b - a) / n
     S["show_for"] = max(2.0, S["slot"] - 0.6)
     slots = min(n, int(S["max_names"]))
+    # 3.18.3: 1 or 2 names: each goes up twice, like in the short breaks (not repeated in every spot)
+    for k, name in short_playlists().items():
+        if plan_break(everyone) == name:
+            slots = min(slots, k * 2)
     cands = (eligible(everyone, "") or everyone)[:slots]
     if cands:
         need = max(max(need_secs(c.get("text", "")) + 0.4 for c in cands), max(say_secs(c) for c in cands) + 0.6)
