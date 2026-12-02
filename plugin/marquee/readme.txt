@@ -5,7 +5,7 @@ Tags: christmas lights, xlights, fpp, remote falcon, light show
 Requires at least: 6.0
 Tested up to: 6.8
 Requires PHP: 7.4
-Stable tag: 0.20.30
+Stable tag: 0.20.31
 License: GPLv2 or later
 License URI: https://www.gnu.org/licenses/gpl-2.0.html
 
@@ -53,6 +53,9 @@ Yes. With the Marquee Festive theme the show sections use its look. With any oth
 Marquee → Settings → "Send feedback", or email support@alateka.com.
 
 == Changelog ==
+
+= 0.20.31 =
+* Sponsors: new Logo size setting (Normal / Large) so logos with small print are readable. On phones, more than 4 sponsors show as one row you swipe sideways.
 
 = 0.20.30 =
 * Tonight's Playlist: with the Remote Falcon picker set up, the button opens it (Pick the Next Song) instead of going to Fan Favorite.

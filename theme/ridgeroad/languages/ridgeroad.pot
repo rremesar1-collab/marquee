@@ -4782,3 +4782,12 @@ msgstr ""
 
 msgid "Off hides only the card on the home page. The Songs & Videos page, its videos and the voting still work (from the Fan Favorite button in your menu)."
 msgstr ""
+
+msgid "Logo size"
+msgstr ""
+
+msgid "Normal"
+msgstr ""
+
+msgid "Large makes logos with small print (a phone number, a tagline) easier to read."
+msgstr ""

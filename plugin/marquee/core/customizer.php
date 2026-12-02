@@ -171,6 +171,7 @@ function ridgeroad_defaults( $fresh = false ) {
 		'sp_intro'          => __( 'These local businesses help keep the lights on. Please stop by and say thanks!', 'ridgeroad' ),
 		'sp_ask'            => '',
 		'sp_color'          => 'green',
+		'sp_size'           => 'normal',          // sponsor logo boxes: normal | large (small print readable)
 		'facts_show'        => 0,
 		'facts_title'       => __( 'Show Facts', 'ridgeroad' ),
 		'facts_tagline'     => '',
@@ -624,6 +625,10 @@ function ridgeroad_customize_fields( $add, $image ) {
 	$add( 'sp_color', 'rr_sponsors', __( 'Box color', 'ridgeroad' ), 'select', array(
 		'choices'     => array( 'green' => __( 'Green', 'ridgeroad' ), 'red' => __( 'Red', 'ridgeroad' ), 'blue' => __( 'Blue', 'ridgeroad' ) ),
 		'description' => __( 'When Box colors (in Look) is set to one color for every box, that color is used here too.', 'ridgeroad' ),
+	) );
+	$add( 'sp_size', 'rr_sponsors', __( 'Logo size', 'ridgeroad' ), 'select', array(
+		'choices'     => array( 'normal' => __( 'Normal', 'ridgeroad' ), 'large' => __( 'Large', 'ridgeroad' ) ),
+		'description' => __( 'Large makes logos with small print (a phone number, a tagline) easier to read.', 'ridgeroad' ),
 	) );
 	$add( 'sp_title', 'rr_sponsors', __( 'Title', 'ridgeroad' ) );
 	$add( 'sp_intro', 'rr_sponsors', __( 'Thank-you line (leave empty to hide it)', 'ridgeroad' ), 'textarea' );

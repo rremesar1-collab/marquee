@@ -3738,3 +3738,12 @@ msgstr "Déjalo vacío para “Elige la próxima canción”."
 
 msgid "Off hides only the card on the home page. The Songs & Videos page, its videos and the voting still work (from the Fan Favorite button in your menu)."
 msgstr "Apagado solo oculta la tarjeta en la página de inicio. La página de canciones y videos, sus videos y la votación siguen funcionando (desde el botón Favorita del público en tu menú)."
+
+msgid "Logo size"
+msgstr "Tamaño del logo"
+
+msgid "Normal"
+msgstr "Normal"
+
+msgid "Large makes logos with small print (a phone number, a tagline) easier to read."
+msgstr "Grande hace que los logos con letra pequeña (un teléfono, un eslogan) se lean mejor."

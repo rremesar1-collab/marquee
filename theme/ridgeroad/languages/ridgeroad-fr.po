@@ -3738,3 +3738,12 @@ msgstr "Laissez vide pour « Choisissez la prochaine chanson »."
 
 msgid "Off hides only the card on the home page. The Songs & Videos page, its videos and the voting still work (from the Fan Favorite button in your menu)."
 msgstr "Désactivé cache seulement la carte sur la page d’accueil. La page Chansons et vidéos, ses vidéos et les votes fonctionnent toujours (depuis le bouton Coup de cœur de votre menu)."
+
+msgid "Logo size"
+msgstr "Taille du logo"
+
+msgid "Normal"
+msgstr "Normale"
+
+msgid "Large makes logos with small print (a phone number, a tagline) easier to read."
+msgstr "Grande rend plus lisibles les logos avec du petit texte (un numéro de téléphone, un slogan)."

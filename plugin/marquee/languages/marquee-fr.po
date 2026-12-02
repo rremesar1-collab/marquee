@@ -5702,3 +5702,12 @@ msgstr "Afficher les noms encore en attente à la fin du spectacle"
 
 msgid "When your show stops for the night (near the closing time in Show Hours) and names are still waiting, the names break plays one last time for them. Needs FPP plugin 3.18.4 or newer."
 msgstr "Quand votre spectacle s’arrête pour la nuit (près de l’heure de fermeture dans les heures du spectacle) et que des noms attendent encore, la pause des noms joue une dernière fois pour eux. Nécessite le plugin FPP 3.18.4 ou plus récent."
+
+msgid "Logo size"
+msgstr "Taille du logo"
+
+msgid "Sponsors logo size"
+msgstr "Taille des logos des commanditaires"
+
+msgid "Large makes logos with small print (a phone number, a tagline) easier to read. On phones they stay two per row; with more than 4 sponsors, phones show one row you swipe sideways."
+msgstr "Grande rend plus lisibles les logos avec du petit texte (un numéro de téléphone, un slogan). Sur les téléphones, ils restent deux par rangée; avec plus de 4 commanditaires, les téléphones affichent une seule rangée à faire glisser de côté."

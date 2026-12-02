@@ -21,7 +21,15 @@ if ( ridgeroad_mod( 'sp_show' ) && $sp_list ) :
 		<?php if ( '' !== trim( (string) $sp_text ) ) : ?>
 			<p class="rr-sp__intro"><?php echo esc_html( $sp_text ); ?></p>
 		<?php endif; ?>
-		<ul class="rr-sp" style="--cols:<?php echo (int) $sp_cols; ?>">
+		<?php
+		$sp_cls = 'large' === ridgeroad_mod( 'sp_size' ) ? ' rr-sp--large' : '';
+		$sp_cls .= $sp_n > 4 ? ' rr-sp--swipe' : '';   // phones: more than 4 sponsors = one row you swipe sideways
+		if ( 'large' === ridgeroad_mod( 'sp_size' ) ) {
+			$sp_cols = min( $sp_cols, 4 ); // big boxes: at most 4 per row on a computer
+			$sp_cols = (int) ceil( $sp_n / ceil( $sp_n / $sp_cols ) );
+		}
+		?>
+		<ul class="rr-sp<?php echo esc_attr( $sp_cls ); ?>" style="--cols:<?php echo (int) $sp_cols; ?>">
 			<?php
 			foreach ( $sp_list as $s ) :
 				$img  = $s['logo'] ? wp_get_attachment_image_url( $s['logo'], 'medium' ) : '';

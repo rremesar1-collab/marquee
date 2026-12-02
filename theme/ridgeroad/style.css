@@ -4,7 +4,7 @@ Theme URI: https://alateka.com/
 Author: Alateka Corporation
 Author URI: https://alateka.com/
 Description: The festive Christmas look for the Marquee light show plugin: garlands, bows, a night-sky scene and glowing show cards for your status, Now Playing, weather, Kids’ Corner and more. Needs the free Marquee plugin (it holds all the show features and settings).
-Version: 2.23.29
+Version: 2.23.30
 Requires at least: 6.0
 Tested up to: 6.8
 Requires PHP: 7.4
@@ -491,6 +491,17 @@ a.rr-sp__card:focus-visible { outline: 2px solid var(--gold); outline-offset: 4p
 	.rr-sp__logo { height: 84px; padding: 10px; }
 	.rr-sp__name { font-size: 13.5px; }
 	.rr-sp__line { font-size: 12.5px; }
+}
+/* Sponsors: Logo size Large (small print readable) */
+.rr-sp--large { max-width: calc(var(--cols, 4) * 280px + (var(--cols, 4) - 1) * 16px); }
+.rr-sp--large .rr-sp__item { width: 280px; }
+.rr-sp--large .rr-sp__logo { height: 170px; padding: 10px; }
+@media (max-width: 640px) {
+	.rr-sp--large .rr-sp__item { width: calc(50% - 6px); }
+	.rr-sp--large .rr-sp__logo { height: 118px; padding: 6px; }
+	/* more than 4 sponsors on a phone: one row you swipe sideways (2 and a bit show, so it's clear there's more) */
+	.rr-sp--swipe { flex-wrap: nowrap; justify-content: flex-start; overflow-x: auto; scroll-snap-type: x mandatory; -webkit-overflow-scrolling: touch; padding-bottom: 10px; scrollbar-width: thin; }
+	.rr-sp--swipe .rr-sp__item, .rr-sp--large.rr-sp--swipe .rr-sp__item { flex: 0 0 40%; width: auto; scroll-snap-align: start; }
 }
 
 /* ---------- Compact desktop sizing (matches the mockup's proportions) ---------- */
