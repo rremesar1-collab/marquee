@@ -7164,3 +7164,9 @@ msgstr ""
 
 msgid "on the screens and said (in the break music)"
 msgstr ""
+
+msgid "Play names still waiting when the show ends"
+msgstr ""
+
+msgid "When your show stops for the night (near the closing time in Show Hours) and names are still waiting, the names break plays one last time for them. Needs FPP plugin 3.18.4 or newer."
+msgstr ""

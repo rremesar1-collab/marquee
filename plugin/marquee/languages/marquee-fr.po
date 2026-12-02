@@ -5696,3 +5696,9 @@ msgstr "Le volume des noms prononcés par rapport à la musique, dans les haut-p
 
 msgid "on the screens and said (in the break music)"
 msgstr "sur les écrans et dit (dans la musique de la pause)"
+
+msgid "Play names still waiting when the show ends"
+msgstr "Afficher les noms encore en attente à la fin du spectacle"
+
+msgid "When your show stops for the night (near the closing time in Show Hours) and names are still waiting, the names break plays one last time for them. Needs FPP plugin 3.18.4 or newer."
+msgstr "Quand votre spectacle s’arrête pour la nuit (près de l’heure de fermeture dans les heures du spectacle) et que des noms attendent encore, la pause des noms joue une dernière fois pour eux. Nécessite le plugin FPP 3.18.4 ou plus récent."

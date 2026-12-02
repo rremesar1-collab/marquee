@@ -41,7 +41,7 @@ import socket
 import threading
 import urllib.request
 
-VERSION = "3.18.3"
+VERSION = "3.18.4"
 HERE = os.path.dirname(os.path.abspath(__file__))
 # Where the settings file may be: next to this script, or wherever FPP's File Manager
 # put it (it files .json uploads under Uploads or Config, not Scripts).
@@ -84,6 +84,8 @@ DEFAULTS = {
     "scroll": "auto",                 # old setting (each screen has its own Text style now): "auto", "always" or "never"
     "check_every": 20,                # seconds between website checks during songs
     "voice": True,                    # play spoken names when the website sends them (false = never)
+    "end_break": True,                # 3.18.4: the show stops for the night with names waiting: one last names break
+    "show_end": 0,                    # 3.18.4: tonight's closing time from the website (a timestamp)
     "voice_volume": 0,                # -100..100, added to FPP's volume for the spoken names
     "voice_slot": 2,                  # FPP media stream slot for the names (slot 1 is the break's own music)
     "short_breaks": True,             # 1 or 2 names: use "<break playlist> 1" / "<break playlist> 2" if they exist
@@ -259,6 +261,15 @@ def site_config(cfg):
     if "mix_names" in cfg and bool(cfg.get("mix_names")) != bool(S.get("mix_names")):
         S["mix_names"] = bool(cfg.get("mix_names"))
         log("names mixed into the break music (for phone audio like PulseMesh):", "on" if S["mix_names"] else "off")
+    # 3.18.4: one last names break when the show ends with names waiting, and tonight's closing time
+    if "end_break" in cfg and bool(cfg.get("end_break")) != bool(S.get("end_break")):
+        S["end_break"] = bool(cfg.get("end_break"))
+        log("names still waiting when the show ends:", "one last names break" if S["end_break"] else "wait for the next show")
+    if "show_end" in cfg:
+        try:
+            S["show_end"] = int(float(cfg.get("show_end") or 0))
+        except (TypeError, ValueError):
+            pass
     # 3.18.2: the spoken names' volume from the website (-60..+30, added to FPP's volume; also used in the mixed music)
     if "voice_volume" in cfg:
         try:
@@ -1041,7 +1052,7 @@ def break_due(waiting):
     return every <= 1 or SONGS["played"] >= every - 1 or waiting >= int(S["max_names"])
 
 
-def queue_break(names=None):
+def queue_break(names=None, start=False):
     # the short breaks for 1 or 2 names have to exist before picking one (just after switching to a
     # names break between songs they may not yet, and the full break would repeat 2 names to fill it)
     try:
@@ -1069,8 +1080,42 @@ def queue_break(names=None):
         mixed = make_mix(names or [])
         if mixed:
             pl = mixed
-    fpp_command(MASTER, "Insert Playlist After Current", [pl, -1, -1, "true"])
+    if start:
+        # 3.18.4: the show has stopped: start the names break on its own (not if something else is playing by then)
+        fpp_command(MASTER, "Start Playlist", [pl, "false", "true"])
+    else:
+        fpp_command(MASTER, "Insert Playlist After Current", [pl, -1, -1, "true"])
     return pl
+
+
+END_BREAK_NEAR = 20 * 60     # the show stopping this close to its closing time counts as the end of the night
+
+
+def end_break(st):
+    """3.18.4: the show just stopped. Near tonight's closing time, with names still waiting, play the names
+    break one last time for them (they won't be around for the next show). Stopping the show early to fix
+    something doesn't count."""
+    if not S.get("end_break") or live():
+        return
+    end = int(S.get("show_end") or 0)
+    if not end or abs(time.time() - end) > END_BREAK_NEAR:
+        return
+    if LAST.get("end_break_for") == end:          # once a night
+        return
+    try:
+        data = pull([], st) or {}
+    except Exception as e:
+        log("show ended - could not ask the website for names still waiting:", e)
+        return
+    names = data.get("names") or []
+    if not names:
+        return
+    LAST["end_break_for"] = end
+    try:
+        pl = queue_break(names, start=True)
+        log("the show ended with %d name(s) still waiting - one last names break: '%s'" % (len(names), pl))
+    except Exception as e:
+        log("show ended with names waiting, but the last names break could not start:", e)
 
 
 # ------------------------------------ names mixed into the break's music ----
@@ -2764,8 +2809,15 @@ def main():
             if res is not None and "_failed" in res:
                 done = res["_failed"] + done
                 res = None
+            if status_name(st) == "playing" and names_allowed(st):
+                LAST["show_t"] = time.time()             # 3.18.4: the show is on (for the last names break when it stops)
             if status_name(st) != "playing":
                 queued = QUEUED['on'] = False
+                if LAST.get("show_t") and time.time() - LAST["show_t"] < 30:
+                    LAST["show_t"] = 0
+                    if BG["thread"] is not None:
+                        BG["thread"].join(5)
+                    end_break(st)
                 if res:
                     waiting = len(res.get("names") or [])
                     WAITING["n"] = waiting

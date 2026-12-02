@@ -40,6 +40,7 @@ function marquee_defaults() {
 		'fpp_playlist' => 'Names in Lights', // FPP playlist holding the names break
 		'names_playlists' => array(),        // names go up only while one of these FPP playlists plays (empty = any playlist)
 		'fpp_screens'  => array(),           // [ name, fpp address, overlay model ] for the names script
+		'names_end'    => 1,                 // the show stops with names still waiting: one last names break for them
 		'names_repeat' => 1,                 // fewer names than spots in a names break: go round them again (0 = each name once)
 		'names_simple' => 1,                 // no names break playlist on the FPP: the script (3.10+) makes a simple one, no sequence needed
 		'break_own'    => 0,                 // the show uses its own names break audio: Marquee doesn't put its break audio in the playlists
@@ -143,6 +144,7 @@ function marquee_save( $in ) {
 		'fpp_screens'  => isset( $in['fpp_sent'] ) ? marquee_clean_screens( isset( $in['fpp_screens'] ) ? (array) wp_unslash( $in['fpp_screens'] ) : array() ) : $cur['fpp_screens'],
 		'names_simple' => isset( $in['fpp_sent'] ) ? (int) ! empty( $in['names_simple'] ) : $cur['names_simple'],
 		'names_repeat' => isset( $in['fpp_sent'] ) ? (int) ! empty( $in['names_repeat'] ) : ( $cur['names_repeat'] ?? 1 ),
+		'names_end'    => isset( $in['fpp_sent'] ) ? (int) ! empty( $in['names_end'] ) : ( $cur['names_end'] ?? 1 ),
 		'break_own'    => isset( $in['break_own_sent'] ) ? (int) ! empty( $in['break_own'] ) : $cur['break_own'],
 		'own_start'    => isset( $in['own_start'] ) ? max( 0, min( 120, round( (float) $in['own_start'], 2 ) ) ) : (float) ( $cur['own_start'] ?? 0 ),
 		'own_end'      => isset( $in['own_end'] ) ? max( 0, min( 180, round( (float) $in['own_end'], 2 ) ) ) : (float) ( $cur['own_end'] ?? 0 ),
@@ -532,7 +534,28 @@ function marquee_fpp_config() {
 		'repeat_names'   => ! isset( $s['names_repeat'] ) || ! empty( $s['names_repeat'] ), // script 3.17.3+: false = each name goes up once
 		'mix_names'      => ! empty( $s['voice_mix'] ), // script 3.18+: the names mixed into the break's music file (phone audio apps play it)
 		'voice_volume'   => max( -60, min( 30, (int) ( $s['voice_volume'] ?? 0 ) ) ), // script 3.18.2+: the spoken names louder or quieter
+		// script 3.18.4+: the show stops for the night with names waiting: one last names break for them
+		'end_break'      => ! isset( $s['names_end'] ) || ! empty( $s['names_end'] ),
+		'show_end'       => marquee_show_end(),
 	) + marquee_own_window();
+}
+
+/** When tonight's show closes (Show Hours), as a timestamp: the closing nearest now (a night that ran past midnight counts). 0 = not known. */
+function marquee_show_end() {
+	if ( ! function_exists( 'ridgeroad_night' ) || ! function_exists( 'ridgeroad_tz' ) ) {
+		return 0;
+	}
+	$now   = time();
+	$today = new DateTimeImmutable( 'today', ridgeroad_tz() );
+	$best  = 0;
+	foreach ( array( '-1 day', 'today', '+1 day' ) as $d ) {
+		$n = ridgeroad_night( 'today' === $d ? $today : $today->modify( $d ) );
+		$e = $n['end']->getTimestamp();
+		if ( ! $best || abs( $e - $now ) < abs( $best - $now ) ) {
+			$best = $e;
+		}
+	}
+	return $best;
 }
 
 /**
