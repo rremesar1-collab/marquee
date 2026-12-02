@@ -98,6 +98,8 @@
 		if (ph && !ph.querySelector('[data-rr-frame-done]:not([hidden])')) { ph.hidden = s.state !== 'running'; }
 		voteNow(np.title || '');
 		if (d.votes) { voteData(d.votes); }
+		/* the live refresh is never cached: its time is the real server time */
+		if (d.time) { skew = Math.round(d.time * 1000 - Date.now()); }
 		if (cd) { cd.setAttribute('data-state', s.state); }
 		if (cd && s.start_ts) {
 			cd.setAttribute('data-start', s.start_ts); cd.setAttribute('data-end', s.end_ts);
@@ -236,7 +238,11 @@
 	function countdown() {
 		cd = $('[data-rr-count]');
 		if (!cd) { return; }
+		/* the page's own clock: a cached copy of the page (SiteGround and other hosts keep them) can be an hour old,
+		   so a big difference means the page is stale, not the visitor's clock. Trust it only when it's close;
+		   the first live refresh sets the real difference anyway. */
 		skew = parseInt(cd.getAttribute('data-now'), 10) * 1000 - Date.now();
+		if (!isFinite(skew) || Math.abs(skew) > 120000) { skew = 0; }
 		tick();
 		setInterval(tick, 1000);
 	}
