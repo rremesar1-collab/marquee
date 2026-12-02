@@ -55,6 +55,7 @@ Marquee → Settings → "Send feedback", or email support@alateka.com.
 == Changelog ==
 
 = 0.20.31 =
+* Donate: the QR code hides on phones and tablets, where the Donate button does the job.
 * Sponsors: new Logo size setting (Normal / Large) so logos with small print are readable. On phones they stay two per row, just taller.
 
 = 0.20.30 =

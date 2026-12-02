@@ -1656,3 +1656,8 @@ dialog.mq-skin:not(#mq-0) { display: revert; container: none; }
 	.mq-skin:not(#mq-0) .rr-sp--large .rr-sp__item { width: calc(50% - 6px); }
 	.mq-skin:not(#mq-0) .rr-sp--large .rr-sp__logo { height: 118px; padding: 6px; }
 }
+/* Donate: no QR code on phones and tablets */
+@media (max-width: 860px), (hover: none) and (pointer: coarse) {
+	.mq-skin:not(#mq-0) .rr-donate .rr-qr { display: none; }
+	.mq-skin:not(#mq-0) .rr-donate:not(.rr-donate--banner) { grid-template-columns: 1fr; }
+}

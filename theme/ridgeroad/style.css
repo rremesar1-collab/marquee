@@ -396,6 +396,12 @@ body.rr-scene .rr-scroll::-webkit-scrollbar-thumb { background: rgba(247, 201, 9
 .rr-donate__banner img { display: block; width: 100%; height: auto; }
 .rr-donate__art, .rr-kids-teaser__art { display: none; } /* pictures for the Christmas Village and North Pole looks */
 .rr-donate p { margin: 10px 0 14px; font-size: 15px; color: #f6e2d8; }
+
+/* Donate: no QR code on phones and tablets (you can't scan a code on the phone you're holding; the button does the job) */
+@media (max-width: 860px), (hover: none) and (pointer: coarse) {
+	.rr-donate .rr-qr { display: none; }
+	.rr-donate:not(.rr-donate--banner) { grid-template-columns: 1fr; }
+}
 .rr-qr { position: relative; width: 150px; height: 150px; padding: 8px; background: #fff; border-radius: 12px; box-shadow: 0 0 18px rgba(255, 255, 255, .25); }
 .rr-qr img, .rr-qr__gen, .rr-qr__gen svg { display: block; width: 100% !important; height: 100% !important; }
 .rr-qr__badge {
