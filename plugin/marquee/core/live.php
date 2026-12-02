@@ -577,6 +577,23 @@ function ridgeroad_weather() {
 	return $out;
 }
 
+/**
+ * Is the show playlist actually playing? Only the Marquee FPP plugin knows: when it has checked in lately
+ * and says the FPP is idle (show not started yet, or stopped early), this is false. No word from an FPP = true,
+ * so shows without the FPP plugin work as before.
+ */
+function ridgeroad_show_playing() {
+	$f = get_option( 'ridgeroad_fpp' );
+	if ( ! is_array( $f ) || empty( $f['status'] ) ) {
+		return true;
+	}
+	$seen = (int) ( $f['seen'] ?? get_option( 'ridgeroad_names_seen' ) );
+	if ( ! $seen || time() - $seen > 180 ) {
+		return true;    // the FPP hasn't checked in for a while: don't guess
+	}
+	return 'playing' === $f['status'];
+}
+
 /* -------------------------------------------------------------------------
  * REST endpoint for the live refresh: /wp-json/ridgeroad/v1/live
  * ---------------------------------------------------------------------- */
@@ -586,6 +603,7 @@ function ridgeroad_live_payload() {
 	$wx     = ridgeroad_weather();
 	return array(
 		'status'     => $status,
+		'playing'    => ridgeroad_show_playing(),   // false: the show playlist isn't on (the FPP says it's idle)
 		'banner'     => ridgeroad_banner( $status ),
 		'nowPlaying' => $np,
 		'weather'    => $wx['ok'] ? array(

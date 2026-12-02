@@ -57,6 +57,7 @@ Marquee → Settings → "Send feedback", or email support@alateka.com.
 = 0.20.30 =
 * Tonight's Playlist: with the Remote Falcon picker set up, the button opens it (Pick the Next Song) instead of going to Fan Favorite.
 * Photo frame: on iPhone and iPad, Save the picture opens the share sheet with Save Image, so the picture goes straight to Photos.
+* Pick the Next Song hides when the FPP says the show playlist isn't playing, not just outside show hours.
 
 = 0.20.29 =
 * Names still waiting when the show ends: when the show stops for the night (near closing time) with names waiting, the names break plays one last time for them. On by default (Names in Lights settings). Needs FPP plugin 3.18.4.

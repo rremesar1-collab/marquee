@@ -180,7 +180,7 @@ function ridgeroad_fallback_menu() {
 			esc_url( home_url( '/' ) . '#pick' ),
 			ridgeroad_cicon( 'music' ), // SVG markup from our own icon set.
 			esc_html( $lab( 'menu_pick_label', __( 'Pick the Next Song', 'ridgeroad' ) ) ),
-			'running' === $rf_st ? '' : ' hidden'
+			( 'running' === $rf_st && ( ! function_exists( 'ridgeroad_show_playing' ) || ridgeroad_show_playing() ) ) ? '' : ' hidden'
 		);
 	}
 	if ( ridgeroad_mod( 'kids_show' ) && ridgeroad_kids_url() ) {

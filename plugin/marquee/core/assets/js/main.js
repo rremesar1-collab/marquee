@@ -88,9 +88,11 @@
 		}
 		playlist(np, s.state);
 		var pick = $('[data-rr-rfpick]');
-		if (pick && !pick.hasAttribute('data-preview')) { pick.hidden = s.state !== 'running'; }
+		/* picking a song only while the show is running AND its playlist is playing (the FPP plugin says so) */
+		var pickOn = s.state === 'running' && d.playing !== false;
+		if (pick && !pick.hasAttribute('data-preview')) { pick.hidden = !pickOn; }
 		/* top menu "Pick the Next Song" on pages without the picker (on the home page the picker keeps it in step) */
-		if (!pick) { document.querySelectorAll('[data-rr-rfmenu]').forEach(function (m) { m.hidden = s.state !== 'running'; }); }
+		if (!pick) { document.querySelectorAll('[data-rr-rfmenu]').forEach(function (m) { m.hidden = !pickOn; }); }
 		/* photo frame: only while the show is running (unless set to always); never pulled away from someone using it */
 		var ph = $('[data-rr-frame-when="running"]');
 		if (ph && !ph.querySelector('[data-rr-frame-done]:not([hidden])')) { ph.hidden = s.state !== 'running'; }

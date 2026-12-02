@@ -33,7 +33,7 @@ if ( ridgeroad_mod( 'show_playlist' ) && ! empty( $np['playlist'] ) ) : ?>
 					<p class="rr-pl__hint"><?php echo esc_html( sprintf( /* translators: %d: number of songs */ __( '%d songs tonight. Scroll the list to see them all.', 'ridgeroad' ), count( $np['playlist'] ) ) ); ?></p>
 				<?php endif; ?>
 				<?php if ( $pl_rf ) : ?>
-					<a class="rr-btn rr-btn--red rr-pl__vote" href="<?php echo esc_url( home_url( '/' ) . '#pick' ); ?>" data-rr-rfmenu data-rr-rfmenu-link<?php echo 'running' === ( $status['state'] ?? '' ) ? '' : ' hidden'; ?>><?php echo ridgeroad_cicon( 'music' ); ?><?php echo esc_html( $pl_rf_t ); ?></a>
+					<a class="rr-btn rr-btn--red rr-pl__vote" href="<?php echo esc_url( home_url( '/' ) . '#pick' ); ?>" data-rr-rfmenu data-rr-rfmenu-link<?php echo ( 'running' === ( $status['state'] ?? '' ) && ridgeroad_show_playing() ) ? '' : ' hidden'; ?>><?php echo ridgeroad_cicon( 'music' ); ?><?php echo esc_html( $pl_rf_t ); ?></a>
 				<?php endif; ?>
 				<?php if ( $pl_vote ) : ?>
 					<a class="rr-btn rr-btn--red rr-pl__vote" href="<?php echo esc_url( $pl_vote ); ?>"><?php echo ridgeroad_cicon( 'heart' ); ?><?php esc_html_e( 'Vote for your favorite', 'ridgeroad' ); ?></a>
