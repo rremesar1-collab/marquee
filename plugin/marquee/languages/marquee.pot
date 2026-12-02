@@ -7179,3 +7179,6 @@ msgstr ""
 
 msgid "Large makes logos with small print (a phone number, a tagline) easier to read. On phones they stay two per row; with more than 4 sponsors, phones show one row you swipe sideways."
 msgstr ""
+
+msgid "Large makes logos with small print (a phone number, a tagline) easier to read. On phones they stay two per row, just taller."
+msgstr ""

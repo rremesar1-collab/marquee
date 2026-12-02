@@ -23,7 +23,6 @@ if ( ridgeroad_mod( 'sp_show' ) && $sp_list ) :
 		<?php endif; ?>
 		<?php
 		$sp_cls = 'large' === ridgeroad_mod( 'sp_size' ) ? ' rr-sp--large' : '';
-		$sp_cls .= $sp_n > 4 ? ' rr-sp--swipe' : '';   // phones: more than 4 sponsors = one row you swipe sideways
 		if ( 'large' === ridgeroad_mod( 'sp_size' ) ) {
 			$sp_cols = min( $sp_cols, 4 ); // big boxes: at most 4 per row on a computer
 			$sp_cols = (int) ceil( $sp_n / ceil( $sp_n / $sp_cols ) );

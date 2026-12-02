@@ -55,7 +55,7 @@ Marquee → Settings → "Send feedback", or email support@alateka.com.
 == Changelog ==
 
 = 0.20.31 =
-* Sponsors: new Logo size setting (Normal / Large) so logos with small print are readable. On phones, more than 4 sponsors show as one row you swipe sideways.
+* Sponsors: new Logo size setting (Normal / Large) so logos with small print are readable. On phones they stay two per row, just taller.
 
 = 0.20.30 =
 * Tonight's Playlist: with the Remote Falcon picker set up, the button opens it (Pick the Next Song) instead of going to Fan Favorite.

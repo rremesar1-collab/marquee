@@ -499,9 +499,6 @@ a.rr-sp__card:focus-visible { outline: 2px solid var(--gold); outline-offset: 4p
 @media (max-width: 640px) {
 	.rr-sp--large .rr-sp__item { width: calc(50% - 6px); }
 	.rr-sp--large .rr-sp__logo { height: 118px; padding: 6px; }
-	/* more than 4 sponsors on a phone: one row you swipe sideways (2 and a bit show, so it's clear there's more) */
-	.rr-sp--swipe { flex-wrap: nowrap; justify-content: flex-start; overflow-x: auto; scroll-snap-type: x mandatory; -webkit-overflow-scrolling: touch; padding-bottom: 10px; scrollbar-width: thin; }
-	.rr-sp--swipe .rr-sp__item, .rr-sp--large.rr-sp--swipe .rr-sp__item { flex: 0 0 40%; width: auto; scroll-snap-align: start; }
 }
 
 /* ---------- Compact desktop sizing (matches the mockup's proportions) ---------- */

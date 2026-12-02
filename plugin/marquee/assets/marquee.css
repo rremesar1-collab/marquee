@@ -1655,7 +1655,4 @@ dialog.mq-skin:not(#mq-0) { display: revert; container: none; }
 @media (max-width: 640px) {
 	.mq-skin:not(#mq-0) .rr-sp--large .rr-sp__item { width: calc(50% - 6px); }
 	.mq-skin:not(#mq-0) .rr-sp--large .rr-sp__logo { height: 118px; padding: 6px; }
-	/* more than 4 sponsors on a phone: one row you swipe sideways (2 and a bit show, so it's clear there's more) */
-	.mq-skin:not(#mq-0) .rr-sp--swipe { flex-wrap: nowrap; justify-content: flex-start; overflow-x: auto; scroll-snap-type: x mandatory; -webkit-overflow-scrolling: touch; padding-bottom: 10px; scrollbar-width: thin; }
-	.mq-skin:not(#mq-0) .rr-sp--swipe .rr-sp__item, .mq-skin:not(#mq-0) .rr-sp--large.rr-sp--swipe .rr-sp__item { flex: 0 0 40%; width: auto; scroll-snap-align: start; }
 }

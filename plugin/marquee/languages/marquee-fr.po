@@ -5711,3 +5711,6 @@ msgstr "Taille des logos des commanditaires"
 
 msgid "Large makes logos with small print (a phone number, a tagline) easier to read. On phones they stay two per row; with more than 4 sponsors, phones show one row you swipe sideways."
 msgstr "Grande rend plus lisibles les logos avec du petit texte (un numéro de téléphone, un slogan). Sur les téléphones, ils restent deux par rangée; avec plus de 4 commanditaires, les téléphones affichent une seule rangée à faire glisser de côté."
+
+msgid "Large makes logos with small print (a phone number, a tagline) easier to read. On phones they stay two per row, just taller."
+msgstr "Grande rend plus lisibles les logos avec du petit texte (un numéro de téléphone, un slogan). Sur les téléphones, ils restent deux par rangée, simplement plus hauts."

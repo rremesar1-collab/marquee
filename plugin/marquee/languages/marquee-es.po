@@ -5711,3 +5711,6 @@ msgstr "Tamaño de los logos de patrocinadores"
 
 msgid "Large makes logos with small print (a phone number, a tagline) easier to read. On phones they stay two per row; with more than 4 sponsors, phones show one row you swipe sideways."
 msgstr "Grande hace que los logos con letra pequeña (un teléfono, un eslogan) se lean mejor. En los teléfonos siguen dos por fila; con más de 4 patrocinadores, los teléfonos muestran una sola fila que se desliza de lado."
+
+msgid "Large makes logos with small print (a phone number, a tagline) easier to read. On phones they stay two per row, just taller."
+msgstr "Grande hace que los logos con letra pequeña (un teléfono, un eslogan) se lean mejor. En los teléfonos siguen dos por fila, solo más altos."
