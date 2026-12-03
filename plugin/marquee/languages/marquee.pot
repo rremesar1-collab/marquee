@@ -7182,3 +7182,30 @@ msgstr ""
 
 msgid "Large makes logos with small print (a phone number, a tagline) easier to read. On phones they stay two per row, just taller."
 msgstr ""
+
+msgid "Become a Sponsor"
+msgstr ""
+
+msgid "Why sponsor your show, what sponsors get, your sponsor levels and a request form (Marquee → Settings → Home page → Sponsors)."
+msgstr ""
+
+msgid "Become a Sponsor page"
+msgstr ""
+
+msgid "View your Become a Sponsor page"
+msgstr ""
+
+msgid "Sponsor requests"
+msgstr ""
+
+msgid "None yet. Each request is also emailed to you."
+msgstr ""
+
+msgid "Clear this list when I save"
+msgstr ""
+
+msgid "Your sponsors"
+msgstr ""
+
+msgid "An email address or a web page. Adds “Want to sponsor the show? Get in touch” under the logos. Leave it empty to hide it. With the Become a Sponsor page on, the link opens that page instead."
+msgstr ""

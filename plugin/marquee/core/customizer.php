@@ -171,7 +171,24 @@ function ridgeroad_defaults( $fresh = false ) {
 		'sp_intro'          => __( 'These local businesses help keep the lights on. Please stop by and say thanks!', 'ridgeroad' ),
 		'sp_ask'            => '',
 		'sp_color'          => 'green',
-		'sp_size'           => 'normal',          // sponsor logo boxes: normal | large (small print readable)
+		'sp_size'           => 'normal',
+		// Become a Sponsor page (its own page, linked from the Sponsors box)
+		'sp_page'           => 0,
+		'sp_page_title'     => __( 'Become a Sponsor', 'ridgeroad' ),
+		'sp_page_intro'     => __( 'Our light show is free for everyone, every night of the season. Local businesses help us keep it that way, and we make sure every family who comes by knows who helped.', 'ridgeroad' ),
+		'sp_perks'          => __( "Your logo on our website, with a link to your business\nA thank-you post on our Facebook page\nThe thanks of a lot of happy families", 'ridgeroad' ),
+		'sp_levels'         => 1,
+		'sp_l1_name'        => __( 'Friend of the Show', 'ridgeroad' ),
+		'sp_l1_price'       => '$50',
+		'sp_l1_what'        => __( 'Your business name on our sponsors list', 'ridgeroad' ),
+		'sp_l2_name'        => __( 'Show Sponsor', 'ridgeroad' ),
+		'sp_l2_price'       => '$100',
+		'sp_l2_what'        => __( 'Your logo on our website, with a link to your business', 'ridgeroad' ),
+		'sp_l3_name'        => __( 'Star Sponsor', 'ridgeroad' ),
+		'sp_l3_price'       => '$250',
+		'sp_l3_what'        => __( 'Your logo on our website, plus a thank-you post on our Facebook page', 'ridgeroad' ),
+		'sp_cars'           => '',
+		'sp_email'          => '',          // sponsor logo boxes: normal | large (small print readable)
 		'facts_show'        => 0,
 		'facts_title'       => __( 'Show Facts', 'ridgeroad' ),
 		'facts_tagline'     => '',
@@ -630,6 +647,18 @@ function ridgeroad_customize_fields( $add, $image ) {
 		'choices'     => array( 'normal' => __( 'Normal', 'ridgeroad' ), 'large' => __( 'Large', 'ridgeroad' ) ),
 		'description' => __( 'Large makes logos with small print (a phone number, a tagline) easier to read.', 'ridgeroad' ),
 	) );
+	$add( 'sp_page', 'rr_sponsors', __( 'Make a Become a Sponsor page', 'ridgeroad' ), 'checkbox', array( 'description' => __( 'A page that tells businesses why to sponsor your show and lets them send you a request. “Want to sponsor the show?” under the logos opens it.', 'ridgeroad' ) ) );
+	$add( 'sp_page_title', 'rr_sponsors', __( 'Sponsor page title', 'ridgeroad' ) );
+	$add( 'sp_page_intro', 'rr_sponsors', __( 'Why sponsor (a few sentences)', 'ridgeroad' ), 'textarea' );
+	$add( 'sp_perks', 'rr_sponsors', __( 'What sponsors get (one per line)', 'ridgeroad' ), 'textarea' );
+	$add( 'sp_levels', 'rr_sponsors', __( 'Show sponsor levels with prices', 'ridgeroad' ), 'checkbox', array( 'description' => __( 'Up to three levels. Leave a level’s name empty to hide it.', 'ridgeroad' ) ) );
+	foreach ( array( 1, 2, 3 ) as $n ) {
+		$add( "sp_l{$n}_name", 'rr_sponsors', sprintf( __( 'Level %d name', 'ridgeroad' ), $n ) );
+		$add( "sp_l{$n}_price", 'rr_sponsors', sprintf( __( 'Level %d price', 'ridgeroad' ), $n ) );
+		$add( "sp_l{$n}_what", 'rr_sponsors', sprintf( __( 'Level %d: what’s included', 'ridgeroad' ), $n ) );
+	}
+	$add( 'sp_cars', 'rr_sponsors', __( 'About how many cars come by on a busy night (optional)', 'ridgeroad' ), 'text', array( 'description' => __( 'Shown on the sponsor page. Businesses like to know how many people will see their name.', 'ridgeroad' ) ) );
+	$add( 'sp_email', 'rr_sponsors', __( 'Email for sponsor requests (optional)', 'ridgeroad' ), 'text', array( 'description' => __( 'Leave it empty to use your WordPress email.', 'ridgeroad' ) ) );
 	$add( 'sp_title', 'rr_sponsors', __( 'Title', 'ridgeroad' ) );
 	$add( 'sp_intro', 'rr_sponsors', __( 'Thank-you line (leave empty to hide it)', 'ridgeroad' ), 'textarea' );
 	$add( 'sp_ask', 'rr_sponsors', __( '“Want to sponsor the show?” link: an email or a web page (leave empty to hide it)', 'ridgeroad' ) );

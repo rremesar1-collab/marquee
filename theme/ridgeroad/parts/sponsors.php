@@ -13,6 +13,11 @@ if ( ridgeroad_mod( 'sp_show' ) && $sp_list ) :
 	$sp_n    = count( $sp_list );
 	$sp_cols = (int) ceil( $sp_n / ceil( $sp_n / 5 ) ); // even rows: 6 = 3 + 3, 7 = 4 + 3, never 5 + 1
 	$sp_ask  = ridgeroad_sponsor_ask_url();
+	if ( function_exists( 'ridgeroad_sp_page_on' ) && ridgeroad_sp_page_on() ) {
+		// the Become a Sponsor page; no link to itself when the logos show on that page
+		$sp_pid = (int) get_option( 'ridgeroad_sponsor_page' );
+		$sp_ask = ( $sp_pid && is_page( $sp_pid ) ) ? '' : ridgeroad_sp_page_url();
+	}
 	$sp_text = ridgeroad_mod( 'sp_intro' );
 	?>
 <section id="sponsors" class="rr-sponsors" aria-labelledby="rr-sp-h">
@@ -45,7 +50,7 @@ if ( ridgeroad_mod( 'sp_show' ) && $sp_list ) :
 			<?php endforeach; ?>
 		</ul>
 		<?php if ( $sp_ask ) : ?>
-			<p class="rr-sp__ask"><?php esc_html_e( 'Want to sponsor the show?', 'ridgeroad' ); ?> <a href="<?php echo esc_url( $sp_ask ); ?>"<?php echo 0 === strpos( $sp_ask, 'mailto:' ) ? '' : ' target="_blank" rel="noopener"'; ?>><?php esc_html_e( 'Get in touch', 'ridgeroad' ); ?></a></p>
+			<p class="rr-sp__ask"><?php esc_html_e( 'Want to sponsor the show?', 'ridgeroad' ); ?> <a href="<?php echo esc_url( $sp_ask ); ?>"<?php echo ( 0 === strpos( $sp_ask, 'mailto:' ) || 0 === strpos( $sp_ask, home_url() ) ) ? '' : ' target="_blank" rel="noopener"'; ?>><?php esc_html_e( 'Get in touch', 'ridgeroad' ); ?></a></p>
 		<?php endif; ?>
 	</div>
 </section>

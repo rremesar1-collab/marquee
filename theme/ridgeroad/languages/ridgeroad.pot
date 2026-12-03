@@ -4791,3 +4791,163 @@ msgstr ""
 
 msgid "Large makes logos with small print (a phone number, a tagline) easier to read."
 msgstr ""
+
+msgid "Become a Sponsor"
+msgstr ""
+
+msgid "Our light show is free for everyone, every night of the season. Local businesses help us keep it that way, and we make sure every family who comes by knows who helped."
+msgstr ""
+
+msgid ""
+"Your logo on our website, with a link to your business\n"
+"A thank-you post on our Facebook page\n"
+"The thanks of a lot of happy families"
+msgstr ""
+
+msgid "Friend of the Show"
+msgstr ""
+
+msgid "Your business name on our sponsors list"
+msgstr ""
+
+msgid "Show Sponsor"
+msgstr ""
+
+msgid "Your logo on our website, with a link to your business"
+msgstr ""
+
+msgid "Star Sponsor"
+msgstr ""
+
+msgid "Your logo on our website, plus a thank-you post on our Facebook page"
+msgstr ""
+
+msgid "Make a Become a Sponsor page"
+msgstr ""
+
+msgid "A page that tells businesses why to sponsor your show and lets them send you a request. “Want to sponsor the show?” under the logos opens it."
+msgstr ""
+
+msgid "Sponsor page title"
+msgstr ""
+
+msgid "Why sponsor (a few sentences)"
+msgstr ""
+
+msgid "What sponsors get (one per line)"
+msgstr ""
+
+msgid "Show sponsor levels with prices"
+msgstr ""
+
+msgid "Up to three levels. Leave a level’s name empty to hide it."
+msgstr ""
+
+#, php-format
+msgid "Level %d name"
+msgstr ""
+
+#, php-format
+msgid "Level %d price"
+msgstr ""
+
+#, php-format
+msgid "Level %d: what’s included"
+msgstr ""
+
+msgid "About how many cars come by on a busy night (optional)"
+msgstr ""
+
+msgid "Shown on the sponsor page. Businesses like to know how many people will see their name."
+msgstr ""
+
+msgid "Email for sponsor requests (optional)"
+msgstr ""
+
+msgid "Leave it empty to use your WordPress email."
+msgstr ""
+
+msgid "cars on a busy night"
+msgstr ""
+
+msgid "website visits this season"
+msgstr ""
+
+msgid "kids’ names in lights this season"
+msgstr ""
+
+msgid "Please type your business name."
+msgstr ""
+
+msgid "Please give us an email or a phone number so we can get back to you."
+msgstr ""
+
+msgid "That email address doesn’t look right."
+msgstr ""
+
+msgid "Thanks! We already have your request. We’ll be in touch soon."
+msgstr ""
+
+msgid "A business would like to sponsor your show."
+msgstr ""
+
+msgid "Business:"
+msgstr ""
+
+msgid "Contact:"
+msgstr ""
+
+msgid "Email:"
+msgstr ""
+
+msgid "Phone:"
+msgstr ""
+
+msgid "Level:"
+msgstr ""
+
+#, php-format
+msgid "New sponsor request: %s"
+msgstr ""
+
+msgid "Thank you! We got your request and we’ll be in touch soon."
+msgstr ""
+
+msgid "That didn’t go through. Please try again."
+msgstr ""
+
+msgid "What sponsors get"
+msgstr ""
+
+msgid "Choose this"
+msgstr ""
+
+msgid "Ask about sponsoring"
+msgstr ""
+
+msgid "Send us a note and we’ll get back to you."
+msgstr ""
+
+msgid "Business name"
+msgstr ""
+
+msgid "Email"
+msgstr ""
+
+msgid "Phone"
+msgstr ""
+
+msgid "Level"
+msgstr ""
+
+msgid "Not sure yet"
+msgstr ""
+
+msgid "Message (optional)"
+msgstr ""
+
+msgid "Send"
+msgstr ""
+
+msgid "Thanks for your interest! Please get in touch with us to talk about sponsoring the show."
+msgstr ""

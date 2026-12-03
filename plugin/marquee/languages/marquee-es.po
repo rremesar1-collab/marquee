@@ -5714,3 +5714,30 @@ msgstr "Grande hace que los logos con letra pequeña (un teléfono, un eslogan) 
 
 msgid "Large makes logos with small print (a phone number, a tagline) easier to read. On phones they stay two per row, just taller."
 msgstr "Grande hace que los logos con letra pequeña (un teléfono, un eslogan) se lean mejor. En los teléfonos siguen dos por fila, solo más altos."
+
+msgid "Become a Sponsor"
+msgstr "Hazte patrocinador"
+
+msgid "Why sponsor your show, what sponsors get, your sponsor levels and a request form (Marquee → Settings → Home page → Sponsors)."
+msgstr "Por qué patrocinar tu show, lo que reciben los patrocinadores, tus niveles y un formulario de solicitud (Marquee → Ajustes → Página de inicio → Patrocinadores)."
+
+msgid "Become a Sponsor page"
+msgstr "Página Hazte patrocinador"
+
+msgid "View your Become a Sponsor page"
+msgstr "Ver tu página Hazte patrocinador"
+
+msgid "Sponsor requests"
+msgstr "Solicitudes de patrocinio"
+
+msgid "None yet. Each request is also emailed to you."
+msgstr "Ninguna todavía. Cada solicitud también te llega por correo."
+
+msgid "Clear this list when I save"
+msgstr "Borrar esta lista al guardar"
+
+msgid "Your sponsors"
+msgstr "Tus patrocinadores"
+
+msgid "An email address or a web page. Adds “Want to sponsor the show? Get in touch” under the logos. Leave it empty to hide it. With the Become a Sponsor page on, the link opens that page instead."
+msgstr "Un correo o una página web. Agrega “¿Quieres patrocinar el show? Contáctanos” debajo de los logos. Déjalo vacío para ocultarlo. Con la página Hazte patrocinador activada, el enlace abre esa página."

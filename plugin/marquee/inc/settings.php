@@ -749,6 +749,9 @@ function marquee_save_sponsors( $in ) {
 	if ( isset( $in['sp_intro'] ) ) {
 		set_theme_mod( 'sp_intro', mb_substr( sanitize_text_field( wp_unslash( $in['sp_intro'] ) ), 0, 160 ) );
 	}
+	if ( ! empty( $in['sp_sent'] ) && ! empty( $in['sp_req_clear'] ) ) {
+		delete_option( 'marquee_sp_requests' );
+	}
 	if ( isset( $in['sp_size'] ) ) {
 		set_theme_mod( 'sp_size', 'large' === $in['sp_size'] ? 'large' : 'normal' );
 	}

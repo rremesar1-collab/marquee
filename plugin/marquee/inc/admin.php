@@ -1026,7 +1026,35 @@ marquee_geo_row( $s );
 					<p><label for="mq-sp-size"><?php esc_html_e( 'Logo size', 'marquee' ); ?></label><select id="mq-sp-size" name="sp_size"><?php foreach ( array( 'normal' => __( 'Normal', 'marquee' ), 'large' => __( 'Large', 'marquee' ) ) as $mq_c => $mq_l ) : ?><option value="<?php echo esc_attr( $mq_c ); ?>" <?php selected( $tm( 'sp_size' ), $mq_c ); ?>><?php echo esc_html( $mq_l ); ?></option><?php endforeach; ?></select><small><?php esc_html_e( 'Large makes logos with small print (a phone number, a tagline) easier to read. On phones they stay two per row, just taller.', 'marquee' ); ?></small></p>
 					<p><label for="mq-sp-title"><?php esc_html_e( 'Title', 'marquee' ); ?></label><input id="mq-sp-title" name="sp_title" type="text" maxlength="60" value="<?php echo esc_attr( $tm( 'sp_title' ) ); ?>"></p>
 					<p><label for="mq-sp-intro"><?php esc_html_e( 'Thank-you line (optional)', 'marquee' ); ?></label><input id="mq-sp-intro" name="sp_intro" type="text" maxlength="160" value="<?php echo esc_attr( $tm( 'sp_intro' ) ); ?>"><small><?php esc_html_e( 'Shows under the title. Leave it empty for just the logos.', 'marquee' ); ?></small></p>
-					<p><label for="mq-sp-ask"><?php esc_html_e( '“Want to sponsor the show?” link (optional)', 'marquee' ); ?></label><input id="mq-sp-ask" name="sp_ask" type="text" placeholder="you@example.com" value="<?php echo esc_attr( $tm( 'sp_ask' ) ); ?>"><small><?php esc_html_e( 'An email address or a web page. Adds “Want to sponsor the show? Get in touch” under the logos. Leave it empty to hide it.', 'marquee' ); ?></small></p>
+					<p><label for="mq-sp-ask"><?php esc_html_e( '“Want to sponsor the show?” link (optional)', 'marquee' ); ?></label><input id="mq-sp-ask" name="sp_ask" type="text" placeholder="you@example.com" value="<?php echo esc_attr( $tm( 'sp_ask' ) ); ?>"><small><?php esc_html_e( 'An email address or a web page. Adds “Want to sponsor the show? Get in touch” under the logos. Leave it empty to hide it. With the Become a Sponsor page on, the link opens that page instead.', 'marquee' ); ?></small></p>
+					<h4><?php esc_html_e( 'Become a Sponsor page', 'marquee' ); ?></h4>
+					<?php marquee_fields( array( 'sp_page' ) ); ?>
+					<?php if ( function_exists( 'ridgeroad_sp_page_on' ) && ridgeroad_sp_page_on() && ridgeroad_sp_page_url() ) : ?>
+						<p class="mq__fine"><a href="<?php echo esc_url( ridgeroad_sp_page_url() ); ?>" target="_blank" rel="noopener"><?php esc_html_e( 'View your Become a Sponsor page', 'marquee' ); ?></a></p>
+					<?php endif; ?>
+					<?php marquee_fields( array( 'sp_page_title', 'sp_page_intro', 'sp_perks', 'sp_cars', 'sp_email', 'sp_levels' ) ); ?>
+					<?php for ( $i = 1; $i <= 3; $i++ ) : ?>
+						<div class="mq__row mq__row--3 mq-pbox__item"><?php marquee_fields( array( "sp_l{$i}_name", "sp_l{$i}_price", "sp_l{$i}_what" ) ); ?></div>
+					<?php endfor; ?>
+					<?php
+					$mq_req = get_option( 'marquee_sp_requests', array() );
+					$mq_req = is_array( $mq_req ) ? $mq_req : array();
+					?>
+					<h4><?php esc_html_e( 'Sponsor requests', 'marquee' ); ?></h4>
+					<?php if ( ! $mq_req ) : ?>
+						<p class="mq__fine"><?php esc_html_e( 'None yet. Each request is also emailed to you.', 'marquee' ); ?></p>
+					<?php else : ?>
+						<ul class="mq-spreq">
+							<?php foreach ( array_slice( $mq_req, 0, 20 ) as $mq_r ) : ?>
+								<li><b><?php echo esc_html( $mq_r['biz'] ); ?></b> <small><?php echo esc_html( wp_date( get_option( 'date_format' ), (int) $mq_r['t'] ) ); ?></small><br>
+									<?php echo esc_html( implode( ' · ', array_filter( array( $mq_r['who'], $mq_r['email'], $mq_r['phone'], $mq_r['level'] ) ) ) ); ?>
+									<?php if ( '' !== $mq_r['msg'] ) : ?><br><em><?php echo esc_html( $mq_r['msg'] ); ?></em><?php endif; ?>
+								</li>
+							<?php endforeach; ?>
+						</ul>
+						<p><label><input type="checkbox" name="sp_req_clear" value="1"> <?php esc_html_e( 'Clear this list when I save', 'marquee' ); ?></label></p>
+					<?php endif; ?>
+					<h4><?php esc_html_e( 'Your sponsors', 'marquee' ); ?></h4>
 					<?php
 					$mq_sp = function_exists( 'ridgeroad_sponsors' ) ? ridgeroad_sponsors() : array();
 					$mq_sp_row = function ( $r ) {

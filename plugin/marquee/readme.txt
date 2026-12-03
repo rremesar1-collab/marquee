@@ -55,6 +55,7 @@ Marquee → Settings → "Send feedback", or email support@alateka.com.
 == Changelog ==
 
 = 0.20.31 =
+* New Become a Sponsor page: why sponsor, real numbers from your season, what sponsors get, up to three levels with prices, and a request form that emails you and keeps the request in Marquee.
 * Countdown: no longer counts down to a show that has already started when the host serves an old cached copy of the page.
 * Donate: the QR code hides on phones and tablets, where the Donate button does the job.
 * Sponsors: new Logo size setting (Normal / Large) so logos with small print are readable. On phones they stay two per row, just taller.

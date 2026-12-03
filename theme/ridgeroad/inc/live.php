@@ -800,6 +800,171 @@ add_filter( 'template_include', function ( $t ) {
 } );
 add_action( 'after_switch_theme', 'ridgeroad_kids_url' );
 
+/* -------------------------------------------------------------------------
+ * Become a Sponsor page: why sponsor, what sponsors get, levels, and a request form.
+ * ---------------------------------------------------------------------- */
+
+/** The Become a Sponsor page is on (and the Sponsors box links to it). */
+function ridgeroad_sp_page_on() {
+	return (bool) ridgeroad_mod( 'sp_page' );
+}
+
+/** The page's address (created on first use, slug "sponsor"). */
+function ridgeroad_sp_page_url() {
+	$id = (int) get_option( 'ridgeroad_sponsor_page' );
+	if ( ! $id || 'page' !== get_post_type( $id ) || 'trash' === get_post_status( $id ) ) {
+		$found = get_page_by_path( 'sponsor' );
+		$id    = $found ? (int) $found->ID : (int) wp_insert_post( array(
+			'post_type'      => 'page',
+			'post_status'    => 'publish',
+			'post_title'     => __( 'Become a Sponsor', 'ridgeroad' ),
+			'post_name'      => 'sponsor',
+			'post_content'   => '',
+			'comment_status' => 'closed',
+			'ping_status'    => 'closed',
+		) );
+		if ( $id ) {
+			update_option( 'ridgeroad_sponsor_page', $id, true );
+		}
+	}
+	return $id ? get_permalink( $id ) : '';
+}
+
+/* Use the sponsor template for that page even if its address is changed. */
+add_filter( 'template_include', function ( $t ) {
+	$id = (int) get_option( 'ridgeroad_sponsor_page' );
+	if ( $id && is_page( $id ) ) {
+		$k = locate_template( 'page-sponsor.php' );
+		return $k ? $k : $t;
+	}
+	return $t;
+} );
+
+/** The sponsor levels that have a name: array of [name, price, what]. */
+function ridgeroad_sp_levels() {
+	$out = array();
+	if ( ! ridgeroad_mod( 'sp_levels' ) ) {
+		return $out;
+	}
+	foreach ( array( 1, 2, 3 ) as $n ) {
+		$name = trim( (string) ridgeroad_mod( "sp_l{$n}_name" ) );
+		if ( '' !== $name ) {
+			$out[] = array( 'name' => $name, 'price' => trim( (string) ridgeroad_mod( "sp_l{$n}_price" ) ), 'what' => trim( (string) ridgeroad_mod( "sp_l{$n}_what" ) ) );
+		}
+	}
+	return $out;
+}
+
+/** Real numbers from this season for the sponsor page (only ones big enough to be worth showing). */
+function ridgeroad_sp_numbers() {
+	$out  = array();
+	$cars = trim( (string) ridgeroad_mod( 'sp_cars' ) );
+	if ( '' !== $cars ) {
+		$out[] = array( $cars, __( 'cars on a busy night', 'ridgeroad' ) );
+	}
+	// this season's totals from Marquee's own counts (Show Control → Stats): since June 1
+	$y     = (int) wp_date( 'Y' ) - ( (int) wp_date( 'n' ) < 6 ? 1 : 0 );
+	$since = sprintf( '%d-06-01', $y );
+	$sum   = array( 'visit' => 0, 'name_shown' => 0 );
+	foreach ( (array) get_option( 'ridgeroad_stats', array() ) as $day => $ev ) {
+		if ( is_array( $ev ) && (string) $day >= $since ) {
+			foreach ( $sum as $k => $v ) {
+				$sum[ $k ] += isset( $ev[ $k ] ) ? (int) $ev[ $k ] : 0;
+			}
+		}
+	}
+	if ( $sum['visit'] >= 100 ) {
+		$out[] = array( number_format_i18n( $sum['visit'] ), __( 'website visits this season', 'ridgeroad' ) );
+	}
+	if ( $sum['name_shown'] >= 25 ) {
+		$out[] = array( number_format_i18n( $sum['name_shown'] ), __( 'kids’ names in lights this season', 'ridgeroad' ) );
+	}
+	$vp = function_exists( 'ridgeroad_votes_public' ) ? ridgeroad_votes_public() : null;
+	if ( is_array( $vp ) && ! empty( $vp['total'] ) ) {
+		$v = (int) $vp['total'];
+		if ( $v >= 25 ) {
+			$out[] = array( number_format_i18n( $v ), __( 'votes for favorite songs', 'ridgeroad' ) );
+		}
+	}
+	return $out;
+}
+
+/** A fresh form key (pages can be cached, so the form asks for one before sending). */
+function ridgeroad_sp_nonce() {
+	nocache_headers();
+	wp_send_json_success( array( 'nonce' => wp_create_nonce( 'rr_sp_ask' ) ) );
+}
+add_action( 'wp_ajax_rr_sp_nonce', 'ridgeroad_sp_nonce' );
+add_action( 'wp_ajax_nopriv_rr_sp_nonce', 'ridgeroad_sp_nonce' );
+
+/** A business asks to sponsor the show: email the owner and keep it in Marquee. */
+function ridgeroad_sp_ask() {
+	nocache_headers();
+	$fail = function ( $m ) {
+		wp_send_json_error( array( 'message' => $m ), 400 );
+	};
+	if ( ! check_ajax_referer( 'rr_sp_ask', 'nonce', false ) ) {
+		$fail( __( 'Please refresh the page and try again.', 'ridgeroad' ) );
+	}
+	if ( ! empty( $_POST['website'] ) ) { // the hidden box only robots fill in
+		wp_send_json_success();
+	}
+	$f = function ( $k, $max ) {
+		return isset( $_POST[ $k ] ) ? mb_substr( trim( sanitize_text_field( wp_unslash( $_POST[ $k ] ) ) ), 0, $max ) : ''; // phpcs:ignore WordPress.Security.NonceVerification
+	};
+	$r = array(
+		'biz'   => $f( 'biz', 80 ),
+		'who'   => $f( 'who', 60 ),
+		'email' => sanitize_email( $f( 'email', 100 ) ),
+		'phone' => $f( 'phone', 30 ),
+		'level' => $f( 'level', 60 ),
+		'msg'   => isset( $_POST['msg'] ) ? mb_substr( trim( sanitize_textarea_field( wp_unslash( $_POST['msg'] ) ) ), 0, 800 ) : '', // phpcs:ignore WordPress.Security.NonceVerification
+		't'     => time(),
+	);
+	if ( '' === $r['biz'] ) {
+		$fail( __( 'Please type your business name.', 'ridgeroad' ) );
+	}
+	if ( '' === $r['email'] && '' === $r['phone'] ) {
+		$fail( __( 'Please give us an email or a phone number so we can get back to you.', 'ridgeroad' ) );
+	}
+	if ( '' !== $f( 'email', 100 ) && '' === $r['email'] ) {
+		$fail( __( 'That email address doesn’t look right.', 'ridgeroad' ) );
+	}
+	// a few requests an hour from one network is plenty
+	$ip  = isset( $_SERVER['REMOTE_ADDR'] ) ? sanitize_text_field( wp_unslash( $_SERVER['REMOTE_ADDR'] ) ) : '';
+	$key = 'rr_sp_ask_' . md5( $ip );
+	$n   = (int) get_transient( $key );
+	if ( $n >= 3 ) {
+		$fail( __( 'Thanks! We already have your request. We’ll be in touch soon.', 'ridgeroad' ) );
+	}
+	set_transient( $key, $n + 1, HOUR_IN_SECONDS );
+
+	$list = get_option( 'marquee_sp_requests', array() );
+	$list = is_array( $list ) ? $list : array();
+	array_unshift( $list, $r );
+	update_option( 'marquee_sp_requests', array_slice( $list, 0, 100 ), false );
+
+	$to = sanitize_email( (string) ridgeroad_mod( 'sp_email' ) );
+	$to = $to ? $to : get_option( 'admin_email' );
+	$lines = array(
+		__( 'A business would like to sponsor your show.', 'ridgeroad' ),
+		'',
+		__( 'Business:', 'ridgeroad' ) . ' ' . $r['biz'],
+		__( 'Contact:', 'ridgeroad' ) . ' ' . $r['who'],
+		__( 'Email:', 'ridgeroad' ) . ' ' . $r['email'],
+		__( 'Phone:', 'ridgeroad' ) . ' ' . $r['phone'],
+		__( 'Level:', 'ridgeroad' ) . ' ' . $r['level'],
+		'',
+		$r['msg'],
+	);
+	$headers = $r['email'] ? array( 'Reply-To: ' . ( $r['who'] ? $r['who'] : $r['biz'] ) . ' <' . $r['email'] . '>' ) : array();
+	wp_mail( $to, sprintf( __( 'New sponsor request: %s', 'ridgeroad' ), $r['biz'] ), implode( "\n", $lines ), $headers );
+
+	wp_send_json_success( array( 'message' => __( 'Thank you! We got your request and we’ll be in touch soon.', 'ridgeroad' ) ) );
+}
+add_action( 'wp_ajax_rr_sp_ask', 'ridgeroad_sp_ask' );
+add_action( 'wp_ajax_nopriv_rr_sp_ask', 'ridgeroad_sp_ask' );
+
 /** URL of the Songs & Sequences page (created on first use, slug "songs"). */
 function ridgeroad_songs_url() {
 	$id = (int) get_option( 'ridgeroad_songs_page' );

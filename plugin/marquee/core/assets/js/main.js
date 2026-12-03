@@ -658,6 +658,40 @@
 		});
 	}
 
+	/* Become a Sponsor: "Choose this" fills in the level; the form asks for a fresh key, then sends */
+	function sponsorForm() {
+		var form = $('[data-rr-spu]');
+		if (!form) { return; }
+		var ajax = cfg.ajax || (window.RidgeRoad && RidgeRoad.endpoint ? RidgeRoad.endpoint.split('?')[0] : '');
+		var msg = form.querySelector('[data-rr-spu-msg]'), btn = form.querySelector('button[type="submit"]');
+		document.querySelectorAll('[data-rr-spu-pick]').forEach(function (a) {
+			a.addEventListener('click', function () {
+				var sel = form.querySelector('select[name="level"]');
+				if (sel) { sel.value = a.getAttribute('data-rr-spu-pick'); }
+				setTimeout(function () { var f = form.querySelector('input[name="biz"]'); if (f) { f.focus({ preventScroll: true }); } }, 400);
+			});
+		});
+		var say = function (t, bad) { msg.textContent = t; msg.classList.toggle('is-bad', !!bad); };
+		form.addEventListener('submit', function (e) {
+			e.preventDefault();
+			if (!form.biz.value.trim()) { say(tr('Please type your business name.'), true); form.biz.focus(); return; }
+			if (!form.email.value.trim() && !form.phone.value.trim()) { say(tr('Please give us an email or a phone number so we can get back to you.'), true); form.email.focus(); return; }
+			btn.disabled = true; say(tr('Sending…'));
+			fetch(ajax + '?action=rr_sp_nonce&_=' + Date.now(), { credentials: 'same-origin' }).then(function (r) { return r.json(); }).then(function (j) {
+				var fd = new FormData(form); fd.append('action', 'rr_sp_ask'); fd.append('nonce', j && j.data ? j.data.nonce : '');
+				return fetch(ajax, { method: 'POST', body: fd, credentials: 'same-origin' }).then(function (r) { return r.json(); });
+			}).then(function (j) {
+				if (j && j.success) {
+					form.querySelectorAll('input, select, textarea, button').forEach(function (el) { el.disabled = true; });
+					say((j.data && j.data.message) || tr('Thank you! We got your request and we’ll be in touch soon.'));
+				} else {
+					btn.disabled = false;
+					say((j && j.data && j.data.message) || tr('That didn’t go through. Please try again.'), true);
+				}
+			}).catch(function () { btn.disabled = false; say(tr('That didn’t go through. Please try again.'), true); });
+		});
+	}
+
 	function init() {
 		moreMenu();
 		presence();
@@ -670,6 +704,7 @@
 		countdown();
 		stats();
 		favYears();
+		sponsorForm();
 		share();
 		live();
 		fixHead();

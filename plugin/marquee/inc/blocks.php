@@ -29,6 +29,7 @@ function marquee_sections() {
 		'showwall'  => array( __( 'Kids’ Show Wall', 'marquee' ), __( 'The newest kids’ light shows from the contest, with their hearts (shows only when the contest has approved shows).', 'marquee' ), 'format-gallery' ),
 		'stats'     => array( __( 'Behind the Lights', 'marquee' ), __( 'Your show’s numbers (lights, channels, songs…).', 'marquee' ), 'chart-bar' ),
 		'guestbook' => array( __( 'Guestbook', 'marquee' ), __( 'Visitor messages and the sign-the-guestbook form.', 'marquee' ), 'book' ),
+		'sponsor-us' => array( __( 'Become a Sponsor', 'marquee' ), __( 'Why sponsor your show, what sponsors get, your sponsor levels and a request form (Marquee → Settings → Home page → Sponsors).', 'marquee' ), 'megaphone' ),
 		'sponsors'  => array( __( 'Sponsors', 'marquee' ), __( 'Thank You to Our Sponsors: the logos of local businesses that support your show.', 'marquee' ), 'groups' ),
 		'donate'    => array( __( 'Donate', 'marquee' ), __( 'Your donation link with a QR code.', 'marquee' ), 'heart' ),
 		'social'    => array( __( 'Stay Connected', 'marquee' ), __( 'Facebook, TikTok and Share the Show buttons.', 'marquee' ), 'share' ),
@@ -64,6 +65,9 @@ function marquee_drawn_by_theme( $slug ) {
 	}
 	if ( 'home' === $slug ) {
 		return is_front_page();
+	}
+	if ( 'sponsor-us' === $slug ) {
+		return is_page() && (int) get_option( 'ridgeroad_sponsor_page' ) === get_queried_object_id();
 	}
 	return in_array( $slug, array( 'kids', 'songs', 'facts', 'guestbook' ), true ) && is_page() && (int) get_option( 'ridgeroad_' . $slug . '_page' ) === get_queried_object_id();
 }
@@ -242,6 +246,7 @@ add_filter( 'the_content', function ( $content ) {
 		'songs' => (int) get_option( 'ridgeroad_songs_page' ),
 		'facts' => (int) get_option( 'ridgeroad_facts_page' ),
 		'guestbook' => (int) get_option( 'ridgeroad_guestbook_page' ),
+		'sponsor-us' => (int) get_option( 'ridgeroad_sponsor_page' ),
 	);
 	foreach ( $map as $slug => $page ) {
 		if ( $page && $id === $page && ! has_block( 'marquee/' . $slug ) && ! has_shortcode( $content, 'marquee_' . $slug ) && false === strpos( $content, 'section="' . $slug . '"' ) ) {

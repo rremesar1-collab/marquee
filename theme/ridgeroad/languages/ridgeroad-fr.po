@@ -3747,3 +3747,166 @@ msgstr "Normale"
 
 msgid "Large makes logos with small print (a phone number, a tagline) easier to read."
 msgstr "Grande rend plus lisibles les logos avec du petit texte (un numéro de téléphone, un slogan)."
+
+msgid "Become a Sponsor"
+msgstr "Devenez commanditaire"
+
+msgid "Our light show is free for everyone, every night of the season. Local businesses help us keep it that way, and we make sure every family who comes by knows who helped."
+msgstr "Notre spectacle de lumières est gratuit pour tous, chaque soir de la saison. Les entreprises d’ici nous aident à le garder ainsi, et nous veillons à ce que chaque famille qui passe sache qui a aidé."
+
+msgid ""
+"Your logo on our website, with a link to your business\n"
+"A thank-you post on our Facebook page\n"
+"The thanks of a lot of happy families"
+msgstr ""
+"Votre logo sur notre site, avec un lien vers votre entreprise\n"
+"Une publication de remerciement sur notre page Facebook\n"
+"Les remerciements de beaucoup de familles heureuses"
+
+msgid "Friend of the Show"
+msgstr "Ami du spectacle"
+
+msgid "Your business name on our sponsors list"
+msgstr "Le nom de votre entreprise sur notre liste de commanditaires"
+
+msgid "Show Sponsor"
+msgstr "Commanditaire du spectacle"
+
+msgid "Your logo on our website, with a link to your business"
+msgstr "Votre logo sur notre site, avec un lien vers votre entreprise"
+
+msgid "Star Sponsor"
+msgstr "Commanditaire vedette"
+
+msgid "Your logo on our website, plus a thank-you post on our Facebook page"
+msgstr "Votre logo sur notre site, plus une publication de remerciement sur notre page Facebook"
+
+msgid "Make a Become a Sponsor page"
+msgstr "Créer une page Devenez commanditaire"
+
+msgid "A page that tells businesses why to sponsor your show and lets them send you a request. “Want to sponsor the show?” under the logos opens it."
+msgstr "Une page qui explique aux entreprises pourquoi commanditer votre spectacle et leur permet de vous envoyer une demande. « Vous voulez commanditer le spectacle ? » sous les logos l’ouvre."
+
+msgid "Sponsor page title"
+msgstr "Titre de la page des commanditaires"
+
+msgid "Why sponsor (a few sentences)"
+msgstr "Pourquoi commanditer (quelques phrases)"
+
+msgid "What sponsors get (one per line)"
+msgstr "Ce que reçoivent les commanditaires (un par ligne)"
+
+msgid "Show sponsor levels with prices"
+msgstr "Afficher les niveaux de commandite avec les prix"
+
+msgid "Up to three levels. Leave a level’s name empty to hide it."
+msgstr "Jusqu’à trois niveaux. Laissez le nom d’un niveau vide pour le masquer."
+
+#, php-format
+msgid "Level %d name"
+msgstr "Nom du niveau %d"
+
+#, php-format
+msgid "Level %d price"
+msgstr "Prix du niveau %d"
+
+#, php-format
+msgid "Level %d: what’s included"
+msgstr "Niveau %d : ce qui est inclus"
+
+msgid "About how many cars come by on a busy night (optional)"
+msgstr "Environ combien de voitures passent un soir achalandé (facultatif)"
+
+msgid "Shown on the sponsor page. Businesses like to know how many people will see their name."
+msgstr "Affiché sur la page des commanditaires. Les entreprises aiment savoir combien de gens verront leur nom."
+
+msgid "Email for sponsor requests (optional)"
+msgstr "Courriel pour les demandes de commandite (facultatif)"
+
+msgid "Leave it empty to use your WordPress email."
+msgstr "Laissez vide pour utiliser votre courriel WordPress."
+
+msgid "cars on a busy night"
+msgstr "voitures un soir achalandé"
+
+msgid "website visits this season"
+msgstr "visites du site cette saison"
+
+msgid "kids’ names in lights this season"
+msgstr "noms d’enfants en lumières cette saison"
+
+msgid "Please type your business name."
+msgstr "Veuillez indiquer le nom de votre entreprise."
+
+msgid "Please give us an email or a phone number so we can get back to you."
+msgstr "Donnez-nous un courriel ou un numéro de téléphone pour que nous puissions vous répondre."
+
+msgid "That email address doesn’t look right."
+msgstr "Cette adresse courriel ne semble pas correcte."
+
+msgid "Thanks! We already have your request. We’ll be in touch soon."
+msgstr "Merci ! Nous avons déjà votre demande. Nous vous contacterons bientôt."
+
+msgid "A business would like to sponsor your show."
+msgstr "Une entreprise aimerait commanditer votre spectacle."
+
+msgid "Business:"
+msgstr "Entreprise :"
+
+msgid "Contact:"
+msgstr "Contact :"
+
+msgid "Email:"
+msgstr "Courriel :"
+
+msgid "Phone:"
+msgstr "Téléphone :"
+
+msgid "Level:"
+msgstr "Niveau :"
+
+#, php-format
+msgid "New sponsor request: %s"
+msgstr "Nouvelle demande de commandite : %s"
+
+msgid "Thank you! We got your request and we’ll be in touch soon."
+msgstr "Merci ! Nous avons reçu votre demande et nous vous contacterons bientôt."
+
+msgid "That didn’t go through. Please try again."
+msgstr "L’envoi n’a pas fonctionné. Veuillez réessayer."
+
+msgid "What sponsors get"
+msgstr "Ce que reçoivent les commanditaires"
+
+msgid "Choose this"
+msgstr "Choisir celui-ci"
+
+msgid "Ask about sponsoring"
+msgstr "Renseignez-vous sur la commandite"
+
+msgid "Send us a note and we’ll get back to you."
+msgstr "Envoyez-nous un mot et nous vous répondrons."
+
+msgid "Business name"
+msgstr "Nom de l’entreprise"
+
+msgid "Email"
+msgstr "Courriel"
+
+msgid "Phone"
+msgstr "Téléphone"
+
+msgid "Level"
+msgstr "Niveau"
+
+msgid "Not sure yet"
+msgstr "Pas encore sûr"
+
+msgid "Message (optional)"
+msgstr "Message (facultatif)"
+
+msgid "Send"
+msgstr "Envoyer"
+
+msgid "Thanks for your interest! Please get in touch with us to talk about sponsoring the show."
+msgstr "Merci de votre intérêt ! Contactez-nous pour parler de commandite."

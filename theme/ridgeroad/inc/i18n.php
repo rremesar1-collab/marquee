@@ -11,6 +11,11 @@ if ( ! defined( 'ABSPATH' ) ) {
 /** English => translation, only the ones that differ (empty on English sites). */
 function ridgeroad_js_strings() {
 	$all = array(
+		// Become a Sponsor form
+		'Please type your business name.' => __( 'Please type your business name.', 'ridgeroad' ),
+		'Please give us an email or a phone number so we can get back to you.' => __( 'Please give us an email or a phone number so we can get back to you.', 'ridgeroad' ),
+		'Thank you! We got your request and we’ll be in touch soon.' => __( 'Thank you! We got your request and we’ll be in touch soon.', 'ridgeroad' ),
+		'That didn’t go through. Please try again.' => __( 'That didn’t go through. Please try again.', 'ridgeroad' ),
 		// kids' pictures
 		'Take or pick a picture' => __( 'Take or pick a picture', 'ridgeroad' ),
 		'Use a different picture' => __( 'Use a different picture', 'ridgeroad' ),
