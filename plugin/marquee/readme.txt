@@ -55,6 +55,7 @@ Marquee → Settings → "Send feedback", or email support@alateka.com.
 == Changelog ==
 
 = 0.20.32 =
+* Top menu on phones: long button words (like "Vote For Next Song") wrap onto two lines instead of running into the next button.
 * Kids' Show Wall: a Leaders box with the top 3 shows by hearts (tap one to watch it) and a few numbers: shows made, hearts given, designers' ages and the favorite song.
 
 = 0.20.31 =

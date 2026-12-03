@@ -1411,6 +1411,9 @@ img.emoji, img.wp-smiley { display: inline !important; width: 1em !important; he
 @media (max-width: 560px) {
 	.rr-menu a { flex-direction: column; gap: 3px; padding: 7px 2px; font-size: 13px; }
 	.rr-menu a .rr-cicon { width: 22px; height: 22px; }
+	/* long button words (your own, like "Vote For Next Song") wrap onto a second line instead of running into the next button */
+	.rr-menu a, .rr-menu__more button { white-space: normal; text-align: center; line-height: 1.15; justify-content: flex-start; height: 100%; }
+	.rr-menu a > span, .rr-menu__more button > span { overflow-wrap: anywhere; hyphens: auto; }
 }
 
 /* Your Name in Lights (2.5.0) */
