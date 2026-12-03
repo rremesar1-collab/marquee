@@ -285,6 +285,8 @@ function ridgeroad_js_strings() {
 		'Themed picks' => __( 'Themed picks', 'ridgeroad' ),
 		'names sent with a theme' => __( 'names sent with a theme', 'ridgeroad' ),
 		'Social posts' => __( 'Social posts', 'ridgeroad' ),
+		'Sponsor logos seen' => __( 'Sponsor logos seen', 'ridgeroad' ),
+		'%s logo clicks' => __( '%s logo clicks', 'ridgeroad' ),
 		'Traffic alerts' => __( 'Traffic alerts', 'ridgeroad' ),
 		'Phone alerts on' => __( 'Phone alerts on', 'ridgeroad' ),
 		'people who turned alerts on' => __( 'people who turned alerts on', 'ridgeroad' ),

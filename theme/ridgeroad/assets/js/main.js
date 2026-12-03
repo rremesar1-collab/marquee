@@ -692,6 +692,26 @@
 		});
 	}
 
+	/* Sponsors: how many times the logos were seen (once a visit) and which ones get clicked */
+	function sponsorStats() {
+		var sec = $('#sponsors');
+		if (!sec) { return; }
+		document.querySelectorAll('[data-rr-spc]').forEach(function (a) {
+			a.addEventListener('click', function () { statSend('sp_click', a.getAttribute('data-rr-spc')); });
+		});
+		var seen = false;
+		try { seen = !!sessionStorage.getItem('rrSpSeen'); } catch (e) {}
+		if (seen || !('IntersectionObserver' in window)) { return; }
+		var io = new IntersectionObserver(function (es) {
+			if (es.some(function (e) { return e.isIntersecting; })) {
+				io.disconnect();
+				try { sessionStorage.setItem('rrSpSeen', '1'); } catch (e) {}
+				statSend('sp_view');
+			}
+		}, { threshold: 0.4 });
+		io.observe(sec);
+	}
+
 	function init() {
 		moreMenu();
 		presence();
@@ -705,6 +725,7 @@
 		stats();
 		favYears();
 		sponsorForm();
+		sponsorStats();
 		share();
 		live();
 		fixHead();

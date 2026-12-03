@@ -35,10 +35,10 @@ if ( ridgeroad_mod( 'sp_show' ) && $sp_list ) :
 		?>
 		<ul class="rr-sp<?php echo esc_attr( $sp_cls ); ?>" style="--cols:<?php echo (int) $sp_cols; ?>">
 			<?php
-			foreach ( $sp_list as $s ) :
+			foreach ( $sp_list as $sp_i => $s ) :
 				$img  = $s['logo'] ? wp_get_attachment_image_url( $s['logo'], 'medium' ) : '';
 				$tag  = $s['url'] ? 'a' : 'div';
-				$attr = $s['url'] ? ' href="' . esc_url( $s['url'] ) . '" target="_blank" rel="noopener"' : '';
+				$attr = $s['url'] ? ' href="' . esc_url( $s['url'] ) . '" target="_blank" rel="noopener" data-rr-spc="' . esc_attr( function_exists( 'ridgeroad_sp_key' ) ? ridgeroad_sp_key( $s, $sp_i ) : '' ) . '"' : '';
 				?>
 				<li class="rr-sp__item">
 					<<?php echo $tag . $attr; // phpcs:ignore WordPress.Security.EscapeOutput -- built from esc_url above ?> class="rr-sp__card">

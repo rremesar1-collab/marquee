@@ -1055,6 +1055,9 @@ marquee_geo_row( $s );
 						<p><label><input type="checkbox" name="sp_req_clear" value="1"> <?php esc_html_e( 'Clear this list when I save', 'marquee' ); ?></label></p>
 					<?php endif; ?>
 					<h4><?php esc_html_e( 'Your sponsors', 'marquee' ); ?></h4>
+					<?php if ( function_exists( 'ridgeroad_stat_season' ) ) : ?>
+						<p class="mq__fine"><?php printf( esc_html__( 'This season, visitors have seen your sponsor logos %1$s times and clicked a logo %2$s times. The clicks for each sponsor are under its name. Handy to share with your sponsors.', 'marquee' ), '<b>' . esc_html( number_format_i18n( ridgeroad_stat_season( 'sp_view' ) ) ) . '</b>', '<b>' . esc_html( number_format_i18n( ridgeroad_stat_season( 'sp_click' ) ) ) . '</b>' ); ?></p>
+					<?php endif; ?>
 					<?php
 					$mq_sp = function_exists( 'ridgeroad_sponsors' ) ? ridgeroad_sponsors() : array();
 					$mq_sp_row = function ( $r ) {
@@ -1066,6 +1069,9 @@ marquee_geo_row( $s );
 								<p><label><?php esc_html_e( 'Their website (optional)', 'marquee' ); ?><input name="sp_url[]" type="text" placeholder="https://" value="<?php echo esc_attr( $r['url'] ); ?>"></label></p>
 								<p><label><?php esc_html_e( 'Short line under the name (optional)', 'marquee' ); ?><input name="sp_line[]" type="text" maxlength="90" placeholder="<?php esc_attr_e( 'Hot cocoa for visitors on Friday nights', 'marquee' ); ?>" value="<?php echo esc_attr( $r['line'] ); ?>"></label></p>
 							</div>
+							<?php if ( ! empty( $r['name'] ) && function_exists( 'ridgeroad_sp_clicks' ) ) : ?>
+								<p class="mq__fine mq-sp__clicks"><?php echo empty( $r['url'] ) ? esc_html__( 'Add their website so visitors can click their logo (and you can count the clicks).', 'marquee' ) : esc_html( sprintf( _n( '%s click on their logo this season', '%s clicks on their logo this season', ridgeroad_sp_clicks( ridgeroad_sp_key( $r ) ), 'marquee' ), number_format_i18n( ridgeroad_sp_clicks( ridgeroad_sp_key( $r ) ) ) ) ); ?></p>
+							<?php endif; ?>
 							<p class="mq-sp__tools">
 								<button type="button" class="button" data-mq-spmove="-1" aria-label="<?php esc_attr_e( 'Move up', 'marquee' ); ?>">↑</button>
 								<button type="button" class="button" data-mq-spmove="1" aria-label="<?php esc_attr_e( 'Move down', 'marquee' ); ?>">↓</button>

@@ -15,7 +15,7 @@ if ( ! defined( 'ABSPATH' ) ) {
 /* -------------------------------------------------------------------------
  * Stats
  * ---------------------------------------------------------------------- */
-const RR_STAT_EVENTS = array( 'visit', 'kids', 'lab_play', 'lab_save', 'elf', 'trivia', 'coloring', 'name_sent', 'name_shown', 'entry', 'heart', 'song_vote', 'app_install', 'app_open', 'alerts_on', 'buzz_sent', 'voice_made', 'social_post', 'traffic', 'name_theme' );
+const RR_STAT_EVENTS = array( 'visit', 'kids', 'lab_play', 'lab_save', 'elf', 'trivia', 'coloring', 'name_sent', 'name_shown', 'entry', 'heart', 'song_vote', 'app_install', 'app_open', 'alerts_on', 'buzz_sent', 'voice_made', 'social_post', 'traffic', 'name_theme', 'sp_view', 'sp_click' );
 
 /** Show-night date: anything before 6 AM counts toward the night before. */
 function ridgeroad_stat_day( $ts = null ) {
@@ -41,6 +41,60 @@ function ridgeroad_stat_add( $ev, $n = 1, $sum = null ) {
 		$all[ $d ][ $ev . '_sum' ] = ( isset( $all[ $d ][ $ev . '_sum' ] ) ? (int) $all[ $d ][ $ev . '_sum' ] : 0 ) + (int) $sum;
 	}
 	update_option( 'ridgeroad_stats', $all, false );
+}
+
+/** The season a date belongs to (a season runs June to May, so January counts with the December before). */
+function ridgeroad_season_year( $ts = null ) {
+	$ts = $ts ? $ts : time();
+	return (int) wp_date( 'Y', $ts, ridgeroad_tz() ) - ( (int) wp_date( 'n', $ts, ridgeroad_tz() ) < 6 ? 1 : 0 );
+}
+
+/** Sponsor logo clicks, kept per season: [ season => [ sponsor key => clicks ] ]. */
+function ridgeroad_sp_click_add( $key ) {
+	$key = substr( sanitize_key( $key ), 0, 60 );
+	$valid = array();
+	if ( function_exists( 'ridgeroad_sponsors' ) ) {
+		foreach ( ridgeroad_sponsors() as $i => $s ) {
+			$valid[] = ridgeroad_sp_key( $s, $i );
+		}
+	}
+	if ( ! in_array( $key, $valid, true ) ) {
+		return; // only the sponsors you have
+	}
+	$all = get_option( 'ridgeroad_sp_clicks', array() );
+	$all = is_array( $all ) ? $all : array();
+	$y   = ridgeroad_season_year();
+	$all[ $y ][ $key ] = ( isset( $all[ $y ][ $key ] ) ? (int) $all[ $y ][ $key ] : 0 ) + 1;
+	ridgeroad_stat_add( 'sp_click' );
+	update_option( 'ridgeroad_sp_clicks', array_slice( $all, -5, null, true ), false );
+}
+
+/** This season's clicks for one sponsor. */
+function ridgeroad_sp_clicks( $key ) {
+	$all = get_option( 'ridgeroad_sp_clicks', array() );
+	$y   = ridgeroad_season_year();
+	return isset( $all[ $y ][ $key ] ) ? (int) $all[ $y ][ $key ] : 0;
+}
+
+/** This season's total of one daily stat (for example how many times the sponsor logos were seen). */
+function ridgeroad_stat_season( $ev ) {
+	$since = sprintf( '%d-06-01', ridgeroad_season_year() );
+	$n     = 0;
+	foreach ( (array) get_option( 'ridgeroad_stats', array() ) as $day => $e ) {
+		if ( is_array( $e ) && (string) $day >= $since && isset( $e[ $ev ] ) ) {
+			$n += (int) $e[ $ev ];
+		}
+	}
+	return $n;
+}
+
+/** A sponsor's key for counting clicks (from its name; the logo picture if it has no name). */
+function ridgeroad_sp_key( $s, $i = 0 ) {
+	$k = sanitize_key( sanitize_title( (string) ( $s['name'] ?? '' ) ) );
+	if ( '' === $k ) {
+		$k = 'logo-' . (int) ( $s['logo'] ?? $i );
+	}
+	return substr( $k, 0, 60 );
 }
 
 /** Who is on the site right now (hashed, kept for 2.5 minutes). */
@@ -70,7 +124,17 @@ function ridgeroad_stat_ajax() {
 		ridgeroad_presence( 'kids' === $v ? 'kids' : 'site' );
 		wp_send_json_success();
 	}
-	if ( ! in_array( $ev, array( 'visit', 'kids', 'lab_play', 'lab_save', 'elf', 'trivia', 'coloring', 'app_install', 'app_open' ), true ) ) {
+	if ( 'sp_click' === $ev ) {
+		// a click on a sponsor's logo: counted once per visitor per sponsor every half hour
+		$k = 'rr_spc_' . md5( ridgeroad_ip_hash() . $v );
+		if ( '' === $v || get_transient( $k ) ) {
+			wp_send_json_success();
+		}
+		set_transient( $k, 1, 30 * MINUTE_IN_SECONDS );
+		ridgeroad_sp_click_add( $v );
+		wp_send_json_success();
+	}
+	if ( ! in_array( $ev, array( 'visit', 'kids', 'lab_play', 'lab_save', 'elf', 'trivia', 'coloring', 'app_install', 'app_open', 'sp_view' ), true ) ) {
 		wp_send_json_error( null, 400 );
 	}
 	// a little flood protection: one of each event per visitor every 3 seconds

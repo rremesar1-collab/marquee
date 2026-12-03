@@ -232,7 +232,7 @@
 			[tr('Elf names'), s.elf, ''], [tr('Trivia games'), s.trivia, avg.replace(' · ', '')], [tr('Coloring pages'), s.coloring, tr('opened to print')],
 			[tr('Kids’ Corner visits'), s.kids, ''], [tr('Website visits'), s.visit, ''],
 			[tr('Names said out loud'), s.voice_made, tr('new voice clips')], [tr('Themed picks'), s.name_theme, tr('names sent with a theme')], [tr('Social posts'), s.social_post, 'Facebook, Instagram, Threads'],
-			[tr('Traffic alerts'), s.traffic, ''], [tr('Phone alerts on'), s.alerts_on, tr('people who turned alerts on')], [tr('App installs'), s.app_install, '']].forEach(function (t) {
+			[tr('Sponsor logos seen'), s.sp_view, tr('%s logo clicks').replace('%s', (s.sp_click || 0).toLocaleString())], [tr('Traffic alerts'), s.traffic, ''], [tr('Phone alerts on'), s.alerts_on, tr('people who turned alerts on')], [tr('App installs'), s.app_install, '']].forEach(function (t) {
 			var d = el('div', 'rrc__tile'); d.appendChild(el('small', '', t[0])); d.appendChild(el('b', '', (t[1] || 0).toLocaleString())); d.appendChild(el('span', '', t[2] || ' '));
 			box.appendChild(d);
 		});

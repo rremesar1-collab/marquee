@@ -4951,3 +4951,10 @@ msgstr ""
 
 msgid "Thanks for your interest! Please get in touch with us to talk about sponsoring the show."
 msgstr ""
+
+msgid "Sponsor logos seen"
+msgstr ""
+
+#, php-format
+msgid "%s logo clicks"
+msgstr ""

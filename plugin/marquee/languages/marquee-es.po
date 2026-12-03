@@ -5741,3 +5741,16 @@ msgstr "Tus patrocinadores"
 
 msgid "An email address or a web page. Adds “Want to sponsor the show? Get in touch” under the logos. Leave it empty to hide it. With the Become a Sponsor page on, the link opens that page instead."
 msgstr "Un correo o una página web. Agrega “¿Quieres patrocinar el show? Contáctanos” debajo de los logos. Déjalo vacío para ocultarlo. Con la página Hazte patrocinador activada, el enlace abre esa página."
+
+#, php-format
+msgid "This season, visitors have seen your sponsor logos %1$s times and clicked a logo %2$s times. The clicks for each sponsor are under its name. Handy to share with your sponsors."
+msgstr "Esta temporada, los visitantes han visto los logos de tus patrocinadores %1$s veces y han hecho clic en un logo %2$s veces. Los clics de cada patrocinador están debajo de su nombre. Útil para compartir con tus patrocinadores."
+
+msgid "Add their website so visitors can click their logo (and you can count the clicks)."
+msgstr "Agrega su sitio web para que los visitantes puedan hacer clic en su logo (y puedas contar los clics)."
+
+#, php-format
+msgid "%s click on their logo this season"
+msgid_plural "%s clicks on their logo this season"
+msgstr[0] "%s clic en su logo esta temporada"
+msgstr[1] "%s clics en su logo esta temporada"

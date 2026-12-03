@@ -7209,3 +7209,16 @@ msgstr ""
 
 msgid "An email address or a web page. Adds “Want to sponsor the show? Get in touch” under the logos. Leave it empty to hide it. With the Become a Sponsor page on, the link opens that page instead."
 msgstr ""
+
+#, php-format
+msgid "This season, visitors have seen your sponsor logos %1$s times and clicked a logo %2$s times. The clicks for each sponsor are under its name. Handy to share with your sponsors."
+msgstr ""
+
+msgid "Add their website so visitors can click their logo (and you can count the clicks)."
+msgstr ""
+
+#, php-format
+msgid "%s click on their logo this season"
+msgid_plural "%s clicks on their logo this season"
+msgstr[0] ""
+msgstr[1] ""

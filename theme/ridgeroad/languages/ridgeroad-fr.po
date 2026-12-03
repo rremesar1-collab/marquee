@@ -3910,3 +3910,10 @@ msgstr "Envoyer"
 
 msgid "Thanks for your interest! Please get in touch with us to talk about sponsoring the show."
 msgstr "Merci de votre intérêt ! Contactez-nous pour parler de commandite."
+
+msgid "Sponsor logos seen"
+msgstr "Logos des commanditaires vus"
+
+#, php-format
+msgid "%s logo clicks"
+msgstr "%s clics sur les logos"
