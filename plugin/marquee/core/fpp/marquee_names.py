@@ -41,7 +41,7 @@ import socket
 import threading
 import urllib.request
 
-VERSION = "3.18.4"
+VERSION = "3.18.5"
 HERE = os.path.dirname(os.path.abspath(__file__))
 # Where the settings file may be: next to this script, or wherever FPP's File Manager
 # put it (it files .json uploads under Uploads or Config, not Scripts).
@@ -2831,6 +2831,18 @@ def main():
                         done = []
                 time.sleep(0.5)          # watch closely: a names break started by hand is caught within half a second
                 continue
+            # 3.18.5: FPP keeps one "play after this song" spot. If a Remote Falcon request (or anything else) is put
+            # there after our names break, it replaces the break: a new song starts instead and the names never go up.
+            # Seen that? Line the break up again after this song (before, it waited for a break that never came).
+            if queued and QUEUED.get("seq") is not None:
+                seq_now = str(st.get("current_sequence") or "")
+                if seq_now and seq_now != QUEUED["seq"]:
+                    queued = QUEUED['on'] = False
+                    QUEUED["seq"] = None
+                    LAST["mix_wait_said"] = False
+                    log("the names break didn't play - another song took its place after '%s' (often a Remote Falcon "
+                        "request) - lining it up again after this song" % (playlist_name(st) or "the song"))
+                    last_check = 0.0
             adv = ADVISORY["now"]
             if adv and adv.get("text") and time.time() - ADVISORY["last"] >= float(adv.get("every") or 180):
                 ADVISORY["last"] = time.time()
@@ -2890,6 +2902,7 @@ def main():
                                 pass
                         pl = queue_break(names_now)
                         queued = QUEUED['on'] = True
+                        QUEUED["seq"] = str(st.get("current_sequence") or "")   # 3.18.5: to notice if another song takes its place
                         log("%d name(s) waiting - '%s' queued after the current song" % (len(names_now), pl))
             time.sleep(0.25 if queued else 1)   # a break is coming: catch its start within a quarter second
         except Exception as e:
