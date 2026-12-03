@@ -41,7 +41,7 @@ import socket
 import threading
 import urllib.request
 
-VERSION = "3.18.5"
+VERSION = "3.18.6"
 HERE = os.path.dirname(os.path.abspath(__file__))
 # Where the settings file may be: next to this script, or wherever FPP's File Manager
 # put it (it files .json uploads under Uploads or Config, not Scripts).
@@ -964,9 +964,11 @@ def slots_for(st):
         # 3.17.4: your own break audio sets where the names go; the break's full length (its closing, the
         # Kids' Corner part) is no room for more names, so never more spots than fit before the closing
         slots = min(slots, want)
-    if short:
+    if short and not (b and S.get("repeat_names", True)):
         # a short break has room for each name twice and no more: its length also holds the announcer's
-        # closing (several seconds, not one), so counting from the length would put names over it
+        # closing (several seconds, not one), so counting from the length would put names over it.
+        # 3.18.6: with your own break audio and "Repeat names" on, the names fill your quiet part instead
+        # (it's the same length in every break, so capping it left seconds of silence)
         slots = min(slots, short)
     # names are said only up to the closing; any spots after it show names already said, no voice
     QUIET["until"] = b if b else float(S["names_start"]) + slots * float(S["slot"])
@@ -1180,10 +1182,13 @@ def mix_plan(everyone):
     S["names_start"], S["slot"] = a, (b - a) / n
     S["show_for"] = max(2.0, S["slot"] - 0.6)
     slots = min(n, int(S["max_names"]))
-    # 3.18.3: 1 or 2 names: each goes up twice, like in the short breaks (not repeated in every spot)
-    for k, name in short_playlists().items():
-        if plan_break(everyone) == name:
-            slots = min(slots, k * 2)
+    # 3.18.3: 1 or 2 names: each goes up twice, like in the short breaks (not repeated in every spot).
+    # 3.18.6: only with "Repeat names to fill the break" off - with it on, the names fill the whole break
+    # (one name said once and then 20 seconds of quiet was what people heard on PulseMesh)
+    if not S.get("repeat_names", True):
+        for k, name in short_playlists().items():
+            if plan_break(everyone) == name:
+                slots = min(slots, k * 2)
     cands = (eligible(everyone, "") or everyone)[:slots]
     if cands:
         need = max(max(need_secs(c.get("text", "")) + 0.4 for c in cands), max(say_secs(c) for c in cands) + 0.6)
