@@ -257,3 +257,6 @@ msgstr ""
 "Off hides only the card on the home page. The Songs & Videos page, its "
 "videos and the voting still work (from the Fan Favourite button in your "
 "menu)."
+
+msgid "favorite song to light up"
+msgstr "favourite song to light up"

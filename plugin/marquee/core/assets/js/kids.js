@@ -175,6 +175,16 @@
 
 	/* ---------- Show Wall (step 3) ---------- */
 	var wall = document.querySelector('[data-rr-wall]');
+	/* the Leaders box above the wall: tap a leader to watch their show */
+	var lead = document.querySelector('.rr-lead');
+	if (lead) {
+		lead.addEventListener('click', function (e) {
+			var w = e.target.closest('.rr-wall__watch');
+			if (w && lab()) {
+				try { openShow(JSON.parse(w.getAttribute('data-show')), w.getAttribute('data-label'), w.getAttribute('data-name')); } catch (err) {}
+			}
+		});
+	}
 	if (wall) {
 		var voted = store('rrShowVotes') || [];
 		wall.querySelectorAll('.rr-wall__heart').forEach(function (h) {

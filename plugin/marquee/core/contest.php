@@ -86,6 +86,7 @@ function ridgeroad_art_entries( $limit = 60 ) {
 			'img'    => $img,
 			'show'   => get_post_meta( $p->ID, '_rr_show', true ),
 			'title'  => get_post_meta( $p->ID, '_rr_showname', true ),
+			'song'   => (string) get_post_meta( $p->ID, '_rr_song', true ),
 			'votes'  => (int) get_post_meta( $p->ID, '_rr_votes', true ),
 			'judges' => (bool) get_post_meta( $p->ID, '_rr_judges', true ),
 			'people' => (bool) get_post_meta( $p->ID, '_rr_people', true ),

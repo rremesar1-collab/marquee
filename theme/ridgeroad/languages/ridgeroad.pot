@@ -4958,3 +4958,28 @@ msgstr ""
 #, php-format
 msgid "%s logo clicks"
 msgstr ""
+
+msgid "Leaders so far"
+msgstr ""
+
+msgid "Most hearts"
+msgstr ""
+
+msgid "hearts"
+msgstr ""
+
+msgid "show made"
+msgid_plural "shows made"
+msgstr[0] ""
+msgstr[1] ""
+
+msgid "heart given"
+msgid_plural "hearts given"
+msgstr[0] ""
+msgstr[1] ""
+
+msgid "ages of our designers"
+msgstr ""
+
+msgid "favorite song to light up"
+msgstr ""

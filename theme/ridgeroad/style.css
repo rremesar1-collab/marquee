@@ -4,7 +4,7 @@ Theme URI: https://alateka.com/
 Author: Alateka Corporation
 Author URI: https://alateka.com/
 Description: The festive Christmas look for the Marquee light show plugin: garlands, bows, a night-sky scene and glowing show cards for your status, Now Playing, weather, Kids’ Corner and more. Needs the free Marquee plugin (it holds all the show features and settings).
-Version: 2.23.30
+Version: 2.23.31
 Requires at least: 6.0
 Tested up to: 6.8
 Requires PHP: 7.4
@@ -2462,4 +2462,27 @@ body.rr-glass.rr-boxes--blue .rr-stat:nth-child(even) {
 	.rr-spu__row { grid-template-columns: 1fr; }
 	.rr-spu__intro { font-size: 15.5px; }
 	.rr-spu__nums li { min-width: 0; flex: 1 1 40%; }
+}
+
+/* Show Wall: Leaders box */
+.rr-lead { margin: 0 auto 20px; max-width: 900px; padding: 14px 16px 12px; border-radius: 14px; background: rgba(0, 0, 0, .28); border: 1px solid rgba(247, 201, 90, .4); }
+.rr-lead__h { margin: 0 0 10px; text-align: center; font-size: 18px; color: #fde866; }
+.rr-lead__list { list-style: none; margin: 0; padding: 0; display: grid; grid-template-columns: repeat(3, minmax(0, 1fr)); gap: 10px; }
+.rr-lead__watch { position: relative; display: flex; align-items: center; gap: 10px; width: 100%; padding: 8px 10px; border: 0; border-radius: 12px; background: #fffaf0; color: #2a2a2a; font: inherit; text-align: left; cursor: pointer; }
+.rr-lead__watch:focus-visible { outline: 3px solid #f7c95a; outline-offset: 2px; }
+.rr-lead__place { flex: none; width: 28px; height: 28px; border-radius: 50%; display: grid; place-items: center; font-weight: 900; font-size: 15px; color: #fff; background: #b8860b; }
+.rr-lead__item--1 .rr-lead__place { background: #d4a017; box-shadow: 0 0 10px rgba(255, 210, 60, .8); }
+.rr-lead__item--2 .rr-lead__place { background: #8f9aa6; }
+.rr-lead__item--3 .rr-lead__place { background: #b06a33; }
+.rr-lead__item--1 .rr-lead__watch { outline: 2px solid #f7c95a; }
+.rr-lead__watch img { flex: none; width: 54px; height: 40px; object-fit: cover; border-radius: 6px; background: #000; }
+.rr-lead__who { flex: 1; min-width: 0; display: flex; flex-direction: column; line-height: 1.2; }
+.rr-lead__who strong { font-size: 14px; color: #7a0e13; white-space: nowrap; overflow: hidden; text-overflow: ellipsis; }
+.rr-lead__who span { font-size: 12.5px; color: #555; white-space: nowrap; overflow: hidden; text-overflow: ellipsis; }
+.rr-lead__hearts { flex: none; font-weight: 800; font-size: 15px; color: #c8102e; }
+.rr-lead__stats { list-style: none; margin: 12px 0 0; padding: 0; display: flex; flex-wrap: wrap; justify-content: center; gap: 6px 18px; font-size: 13.5px; color: #f0e6d2; }
+.rr-lead__stats b { color: #fde866; font-size: 15px; }
+@media (max-width: 760px) {
+	.rr-lead__list { grid-template-columns: 1fr; }
+	.rr-lead__stats { flex-direction: column; align-items: center; gap: 4px; }
 }

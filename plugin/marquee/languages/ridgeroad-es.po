@@ -3917,3 +3917,28 @@ msgstr "Logos de patrocinadores vistos"
 #, php-format
 msgid "%s logo clicks"
 msgstr "%s clics en logos"
+
+msgid "Leaders so far"
+msgstr "Los líderes hasta ahora"
+
+msgid "Most hearts"
+msgstr "Más corazones"
+
+msgid "hearts"
+msgstr "corazones"
+
+msgid "show made"
+msgid_plural "shows made"
+msgstr[0] "show hecho"
+msgstr[1] "shows hechos"
+
+msgid "heart given"
+msgid_plural "hearts given"
+msgstr[0] "corazón dado"
+msgstr[1] "corazones dados"
+
+msgid "ages of our designers"
+msgstr "edades de nuestros diseñadores"
+
+msgid "favorite song to light up"
+msgstr "canción favorita para iluminar"
