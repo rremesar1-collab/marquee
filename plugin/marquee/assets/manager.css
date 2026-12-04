@@ -106,6 +106,9 @@ select { flex: none; min-height: 40px; padding: 6px 10px; border-radius: 10px; b
 .mm-list li { display: flex; align-items: center; gap: 12px; padding: 12px 0; border-top: 1px solid var(--line-2); flex-wrap: wrap; }
 .mm-list li:first-child { border-top: 0; padding-top: 0; }
 .mm-list li.empty { color: var(--muted); }
+.mm-list li.mm-day { display: block; padding: 14px 0 4px; border-top: 0; font-size: .8rem; font-weight: 700; color: var(--gold); }
+.mm-list li.mm-day:first-child { padding-top: 0; }
+.mm-list li.mm-day + li { border-top: 0; }
 .mm-n { flex: none; width: 28px; height: 28px; border-radius: 50%; border: 1px solid var(--line); display: grid; place-items: center; font-size: .85rem; color: var(--gold); }
 .mm-t { flex: 1; min-width: 0; }
 .mm-t b { display: block; overflow-wrap: anywhere; }

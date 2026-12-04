@@ -5,7 +5,7 @@ Tags: christmas lights, xlights, fpp, remote falcon, light show
 Requires at least: 6.0
 Tested up to: 6.8
 Requires PHP: 7.4
-Stable tag: 0.20.33
+Stable tag: 0.20.34
 License: GPLv2 or later
 License URI: https://www.gnu.org/licenses/gpl-2.0.html
 
@@ -54,8 +54,8 @@ Marquee → Settings → "Send feedback", or email support@alateka.com.
 
 == Changelog ==
 
-= 0.20.33 =
-* Show Control: Just shown is grouped by night (Tonight, Last night, then the day and date), so tonight's names don't mix with yesterday's.
+= 0.20.34 =
+* Show Control and the Show Manager on your phone: Just shown is grouped by night (Tonight, Last night, then the day and date), so tonight's names don't mix with yesterday's.
 
 = 0.20.32 =
 * Top menu on phones: long button words (like "Vote For Next Song") wrap onto two lines instead of running into the next button.
