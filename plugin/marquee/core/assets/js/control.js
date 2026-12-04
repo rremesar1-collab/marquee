@@ -74,7 +74,12 @@
 		});
 		var sh = $('[data-rrc-list="shown"]'); sh.innerHTML = '';
 		if (!d.names.shown.length) { sh.appendChild(el('li', 'empty', tr('Nothing shown yet.'))); }
-		d.names.shown.forEach(function (n) { var li = el('li'), t = el('span', 't'); t.appendChild(el('b', '', n.text)); t.appendChild(el('small', '', n.time)); li.appendChild(t); sh.appendChild(li); });
+		/* grouped by night ("Tonight", "Last night", "Monday, Dec 1") so tonight's names don't mix with yesterday's */
+		var day = null;
+		d.names.shown.forEach(function (n) {
+			if (n.day && n.day !== day) { day = n.day; sh.appendChild(el('li', 'day', day)); }
+			var li = el('li'), t = el('span', 't'); t.appendChild(el('b', '', n.text)); t.appendChild(el('small', '', n.time)); li.appendChild(t); sh.appendChild(li);
+		});
 
 		/* contest */
 		var c = d.contest;

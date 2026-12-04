@@ -71,6 +71,8 @@
 .rrc__list { list-style: none; margin: 0; padding: 0; }
 .rrc__list li { display: flex; flex-wrap: wrap; align-items: center; gap: 8px 10px; padding: 10px 0; border-bottom: 1px solid #f0f0f1; }
 .rrc__list li:last-child { border-bottom: 0; }
+.rrc__list li.day { display: block; padding: 10px 0 4px; border-bottom: 0; font-size: 12px; font-weight: 700; color: #3b4aa8; }
+.rrc__list li.day + li { border-top: 1px solid #e6e8f5; }
 .rrc__list .n { flex: none; width: 26px; height: 26px; border-radius: 50%; display: grid; place-items: center; background: #eef2ff; font-size: 12px; font-weight: 700; color: #3b4aa8; font-variant-numeric: tabular-nums; }
 .rrc__list .t { flex: 1 1 160px; min-width: 0; }
 .rrc__list .t b { display: block; font-weight: 600; overflow-wrap: anywhere; }

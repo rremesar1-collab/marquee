@@ -4983,3 +4983,9 @@ msgstr ""
 
 msgid "favorite song to light up"
 msgstr ""
+
+msgid "Last night"
+msgstr ""
+
+msgid "l, M j"
+msgstr ""

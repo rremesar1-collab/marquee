@@ -3942,3 +3942,9 @@ msgstr "âges de nos créateurs"
 
 msgid "favorite song to light up"
 msgstr "chanson préférée à illuminer"
+
+msgid "Last night"
+msgstr "Hier soir"
+
+msgid "l, M j"
+msgstr "l j M"

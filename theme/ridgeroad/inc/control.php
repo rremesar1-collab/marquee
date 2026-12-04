@@ -405,14 +405,23 @@ function ridgeroad_control_state() {
 	$q     = get_posts( array(
 		'post_type'   => 'rr_shoutout',
 		'post_status' => 'publish',
-		'numberposts' => 5,
+		'numberposts' => 8,
 		'meta_key'    => '_rr_shown', // phpcs:ignore
 		'orderby'     => 'meta_value_num',
 		'order'       => 'DESC',
 		'meta_query'  => array( array( 'key' => '_rr_shown', 'value' => 0, 'compare' => '>', 'type' => 'NUMERIC' ) ), // phpcs:ignore
 	) );
+	// which show night a time belongs to (a night that runs past midnight still counts as that night)
+	$night_of = function ( $ts ) {
+		return wp_date( 'Y-m-d', $ts - 6 * HOUR_IN_SECONDS, ridgeroad_tz() );
+	};
+	$tonight = $night_of( time() );
+	$lastnt  = wp_date( 'Y-m-d', strtotime( $tonight . ' 12:00 -1 day' ), ridgeroad_tz() );
 	foreach ( $q as $p ) {
-		$shown[] = array( 'text' => get_post_meta( $p->ID, '_rr_text', true ), 'time' => wp_date( __( 'g:i A', 'ridgeroad' ), (int) get_post_meta( $p->ID, '_rr_shown', true ) ) );
+		$ts  = (int) get_post_meta( $p->ID, '_rr_shown', true );
+		$nt  = $night_of( $ts );
+		$day = $nt === $tonight ? __( 'Tonight', 'ridgeroad' ) : ( $nt === $lastnt ? __( 'Last night', 'ridgeroad' ) : wp_date( __( 'l, M j', 'ridgeroad' ), strtotime( $nt . ' 12:00' ), ridgeroad_tz() ) );
+		$shown[] = array( 'text' => get_post_meta( $p->ID, '_rr_text', true ), 'time' => wp_date( __( 'g:i A', 'ridgeroad' ), $ts ), 'day' => $day );
 	}
 
 	$pending = array();
