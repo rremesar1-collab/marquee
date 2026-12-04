@@ -40,7 +40,8 @@ function marquee_defaults() {
 		'fpp_playlist' => 'Names in Lights', // FPP playlist holding the names break
 		'names_playlists' => array(),        // names go up only while one of these FPP playlists plays (empty = any playlist)
 		'fpp_screens'  => array(),           // [ name, fpp address, overlay model ] for the names script
-		'names_end'    => 1,                 // the show stops with names still waiting: one last names break for them
+		'names_end'    => 1,
+		'cancel_stop'  => 1,                 // canceling a night (Show Control, the Show Manager) stops the show on the FPP                 // the show stops with names still waiting: one last names break for them
 		'names_repeat' => 1,                 // fewer names than spots in a names break: go round them again (0 = each name once)
 		'names_simple' => 1,                 // no names break playlist on the FPP: the script (3.10+) makes a simple one, no sequence needed
 		'break_own'    => 0,                 // the show uses its own names break audio: Marquee doesn't put its break audio in the playlists
@@ -145,6 +146,7 @@ function marquee_save( $in ) {
 		'names_simple' => isset( $in['fpp_sent'] ) ? (int) ! empty( $in['names_simple'] ) : $cur['names_simple'],
 		'names_repeat' => isset( $in['fpp_sent'] ) ? (int) ! empty( $in['names_repeat'] ) : ( $cur['names_repeat'] ?? 1 ),
 		'names_end'    => isset( $in['fpp_sent'] ) ? (int) ! empty( $in['names_end'] ) : ( $cur['names_end'] ?? 1 ),
+		'cancel_stop'  => isset( $in['fpp_sent'] ) ? (int) ! empty( $in['cancel_stop'] ) : ( $cur['cancel_stop'] ?? 1 ),
 		'break_own'    => isset( $in['break_own_sent'] ) ? (int) ! empty( $in['break_own'] ) : $cur['break_own'],
 		'own_start'    => isset( $in['own_start'] ) ? max( 0, min( 120, round( (float) $in['own_start'], 2 ) ) ) : (float) ( $cur['own_start'] ?? 0 ),
 		'own_end'      => isset( $in['own_end'] ) ? max( 0, min( 180, round( (float) $in['own_end'], 2 ) ) ) : (float) ( $cur['own_end'] ?? 0 ),
@@ -537,6 +539,9 @@ function marquee_fpp_config() {
 		// script 3.18.4+: the show stops for the night with names waiting: one last names break for them
 		'end_break'      => ! isset( $s['names_end'] ) || ! empty( $s['names_end'] ),
 		'show_end'       => marquee_show_end(),
+		// script 3.18.7+: tonight is canceled (Show Control / the Show Manager): stop the show on the FPP
+		'cancel_stop'    => ! isset( $s['cancel_stop'] ) || ! empty( $s['cancel_stop'] ),
+		'canceled'       => function_exists( 'ridgeroad_is_canceled' ) && ridgeroad_is_canceled(),
 	) + marquee_own_window();
 }
 

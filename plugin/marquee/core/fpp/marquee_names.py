@@ -41,7 +41,7 @@ import socket
 import threading
 import urllib.request
 
-VERSION = "3.18.6"
+VERSION = "3.18.7"
 HERE = os.path.dirname(os.path.abspath(__file__))
 # Where the settings file may be: next to this script, or wherever FPP's File Manager
 # put it (it files .json uploads under Uploads or Config, not Scripts).
@@ -84,6 +84,8 @@ DEFAULTS = {
     "scroll": "auto",                 # old setting (each screen has its own Text style now): "auto", "always" or "never"
     "check_every": 20,                # seconds between website checks during songs
     "voice": True,                    # play spoken names when the website sends them (false = never)
+    "cancel_stop": True,              # 3.18.7: canceling tonight on the website stops the show playlist on this FPP
+    "canceled": False,                # 3.18.7: tonight is canceled (from the website)
     "end_break": True,                # 3.18.4: the show stops for the night with names waiting: one last names break
     "show_end": 0,                    # 3.18.4: tonight's closing time from the website (a timestamp)
     "voice_volume": 0,                # -100..100, added to FPP's volume for the spoken names
@@ -270,6 +272,12 @@ def site_config(cfg):
             S["show_end"] = int(float(cfg.get("show_end") or 0))
         except (TypeError, ValueError):
             pass
+    # 3.18.7: tonight canceled on the website (Show Control / Show Manager), and whether that stops the show here
+    if "cancel_stop" in cfg:
+        S["cancel_stop"] = bool(cfg.get("cancel_stop"))
+    if "canceled" in cfg and bool(cfg.get("canceled")) != bool(S.get("canceled")):
+        S["canceled"] = bool(cfg.get("canceled"))
+        log("tonight's show is canceled on the website" if S["canceled"] else "tonight's show is back on (not canceled on the website)")
     # 3.18.2: the spoken names' volume from the website (-60..+30, added to FPP's volume; also used in the mixed music)
     if "voice_volume" in cfg:
         try:
@@ -2835,6 +2843,24 @@ def main():
                         last_check = time.time()
                         done = []
                 time.sleep(0.5)          # watch closely: a names break started by hand is caught within half a second
+                continue
+            # 3.18.7: tonight is canceled on the website: stop the show playlist (and keep it stopped if the
+            # scheduler starts it again). Only your show playlists when you've picked them ("names only during"),
+            # so a static display keeps playing; with none picked, whatever is playing.
+            if S.get("canceled") and S.get("cancel_stop", True) and not in_break(st) and names_allowed(st):
+                if time.time() - LAST.get("cancel_cmd", 0) > 20:
+                    LAST["cancel_cmd"] = time.time()
+                    LAST["show_t"] = 0           # not the end of a show night: no last names break for this
+                    queued = QUEUED['on'] = False
+                    try:
+                        fpp_command(MASTER, "Stop Now", [])
+                        log("tonight's show is canceled on the website - stopped '%s' on this FPP" % (playlist_name(st) or "the show"))
+                    except Exception as e:
+                        log("tonight's show is canceled, but the show couldn't be stopped:", e)
+                if time.time() - last_check >= 20 and bg_pull(done, st):   # keep checking in, to hear if it's back on
+                    last_check = time.time()
+                    done = []
+                time.sleep(1)
                 continue
             # 3.18.5: FPP keeps one "play after this song" spot. If a Remote Falcon request (or anything else) is put
             # there after our names break, it replaces the break: a new song starts instead and the names never go up.

@@ -7222,3 +7222,9 @@ msgid "%s click on their logo this season"
 msgid_plural "%s clicks on their logo this season"
 msgstr[0] ""
 msgstr[1] ""
+
+msgid "Stop the show when I cancel a night"
+msgstr ""
+
+msgid "When you cancel tonight’s show (Show Control or the Show Manager on your phone), the FPP stops your show playlist right away and keeps it off for the rest of the night. If you’ve picked which playlists names play during, only those stop, so a static display keeps playing. Needs FPP plugin 3.18.7 or newer."
+msgstr ""

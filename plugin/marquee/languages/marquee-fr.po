@@ -5754,3 +5754,9 @@ msgid "%s click on their logo this season"
 msgid_plural "%s clicks on their logo this season"
 msgstr[0] "%s clic sur leur logo cette saison"
 msgstr[1] "%s clics sur leur logo cette saison"
+
+msgid "Stop the show when I cancel a night"
+msgstr "Arrêter le spectacle quand j’annule une soirée"
+
+msgid "When you cancel tonight’s show (Show Control or the Show Manager on your phone), the FPP stops your show playlist right away and keeps it off for the rest of the night. If you’ve picked which playlists names play during, only those stop, so a static display keeps playing. Needs FPP plugin 3.18.7 or newer."
+msgstr "Quand vous annulez le spectacle de ce soir (Contrôle du spectacle ou le Gestionnaire du spectacle sur votre téléphone), le FPP arrête aussitôt votre liste du spectacle et la garde éteinte le reste de la soirée. Si vous avez choisi les listes pendant lesquelles les noms passent, seules celles-ci s’arrêtent, donc un décor fixe continue de jouer. Nécessite le plugin FPP 3.18.7 ou plus récent."
