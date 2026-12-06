@@ -5,7 +5,7 @@ Tags: christmas lights, xlights, fpp, remote falcon, light show
 Requires at least: 6.0
 Tested up to: 6.8
 Requires PHP: 7.4
-Stable tag: 0.20.35
+Stable tag: 0.20.36
 License: GPLv2 or later
 License URI: https://www.gnu.org/licenses/gpl-2.0.html
 
@@ -53,6 +53,10 @@ Yes. With the Marquee Festive theme the show sections use its look. With any oth
 Marquee → Settings → "Send feedback", or email support@alateka.com.
 
 == Changelog ==
+
+= 0.20.36 =
+* Tonight's playlist leaves out the songs ticked under "Leave out of song voting" (the Pick the Next Song list already did).
+* FPP plugin 3.18.9 script copy: the log says when a names break stops early.
 
 = 0.20.35 =
 * Canceling tonight's show (Show Control or the Show Manager) now also stops the show playlist on the FPP and keeps it off for the night (FPP plugin 3.18.7). On by default.

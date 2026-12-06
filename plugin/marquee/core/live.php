@@ -242,8 +242,10 @@ function ridgeroad_now_playing() {
 	};
 	$next = isset( $data['playingNext'] ) ? $data['playingNext'] : ( isset( $data['playingNextFromSchedule'] ) ? $data['playingNextFromSchedule'] : '' );
 
-	// Full playlist (in Remote Falcon's order), hidden sequences left out.
-	$list = array();
+	// Full playlist (in Remote Falcon's order), hidden sequences left out, and the songs ticked
+	// under "Leave out of song voting" too (the Pick the Next Song list leaves them out already)
+	$list    = array();
+	$pl_hide = function_exists( 'marquee_get' ) ? (array) marquee_get( 'vote_hide' ) : array();
 	if ( ! empty( $data['sequences'] ) && is_array( $data['sequences'] ) ) {
 		$seqs = $data['sequences'];
 		usort( $seqs, function ( $a, $b ) {
@@ -254,7 +256,13 @@ function ridgeroad_now_playing() {
 				continue;
 			}
 			if ( isset( $q['name'] ) ) {
-				$list[] = ! empty( $q['displayName'] ) ? $q['displayName'] : $pretty( $q['name'] );
+				$pl_t = ! empty( $q['displayName'] ) ? $q['displayName'] : $pretty( $q['name'] );
+				// the same key the Songs list gives the song
+				$pl_k = sanitize_title( ! empty( $q['displayName'] ) ? $q['displayName'] : trim( str_replace( '_', ' ', preg_replace( '/\.(fseq|xsq|mp3)$/i', '', $q['name'] ) ) ) );
+				if ( $pl_hide && in_array( $pl_k, $pl_hide, true ) ) {
+					continue;
+				}
+				$list[] = $pl_t;
 			}
 		}
 	}
