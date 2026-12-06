@@ -32,6 +32,7 @@ Install (once) - the full guide is "Marquee names - setup guide.txt":
      Log: File Manager -> Logs -> marquee_names.log
 """
 import json
+import re
 import os
 import sys
 import time
@@ -41,7 +42,7 @@ import socket
 import threading
 import urllib.request
 
-VERSION = "3.18.8"
+VERSION = "3.18.9"
 HERE = os.path.dirname(os.path.abspath(__file__))
 # Where the settings file may be: next to this script, or wherever FPP's File Manager
 # put it (it files .json uploads under Uploads or Config, not Scripts).
@@ -1166,6 +1167,19 @@ def ffmpeg_bin():
     return shutil.which("ffmpeg") or ("/usr/bin/ffmpeg" if os.path.exists("/usr/bin/ffmpeg") else "")
 
 
+def audio_length(path):
+    """Seconds long an audio file is (from ffmpeg's report), 0 when it can't tell."""
+    import subprocess
+    try:
+        r = subprocess.run([ffmpeg_bin(), "-hide_banner", "-i", path], stdout=subprocess.PIPE, stderr=subprocess.PIPE, timeout=15)
+        m = re.search(r"Duration: (\d+):(\d+):(\d+(?:\.\d+)?)", (r.stderr or b"").decode("utf-8", "replace"))
+        if m:
+            return int(m.group(1)) * 3600 + int(m.group(2)) * 60 + float(m.group(3))
+    except Exception:
+        pass
+    return 0.0
+
+
 def mix_why_not(st):
     """'' when the next break can have its names mixed into its music, else why not (for the log)."""
     if not S.get("mix_names"):
@@ -1294,6 +1308,11 @@ def make_mix(everyone):
         names, slots, outro_at = mix_plan(everyone)
         if not names:
             return ""
+        alen = audio_length(os.path.join(MUSIC, media))
+        if alen and outro_at > alen - 0.5 and time.time() - LAST.get("len_said", 0) > 1800:
+            LAST["len_said"] = time.time()
+            log("the names run to %.1fs, but the break audio (%s) is only %.1fs long - the last name gets cut off. "
+                "Check 'Closing starts at' on the website" % (outro_at, media, alen))
         turns, first, says = mix_schedule(names, slots, outro_at)
         if not says:
             log("names not mixed into the break music - no spoken names to mix")
@@ -1994,7 +2013,7 @@ def show(text, color):
 
 
 # --------------------------------------------------------------- break ----
-BRK = {"t0": 0.0, "end": 0.0}
+BRK = {"t0": 0.0, "end": 0.0, "len": 0.0, "el": 0.0}
 
 
 def bg_pull(done, st):
@@ -2035,6 +2054,7 @@ def bg_take():
 def run_break(color):
     """Called when the break starts: fetch names, show them on the break's clock."""
     BRK["t0"] = time.time()
+    BRK["len"], BRK["el"] = 0.0, 0.0
     keep = (S["names_start"], S["slot"], S["show_for"])
     try:
         return _run_break(color)
@@ -2075,12 +2095,18 @@ def _run_break(color):
         QUIET["until"] = MIX["until"]
         names, slots = MIX["names"], MIX["slots"]
         LAST["spots"] = slots
+        BRK["len"] = break_length(st0)
         CUR.update(kind="timed (names in the break music)", note="")
         log("break started with %d name(s), %d slot(s) - names in the break music" % (len(names), slots))
         try:
             shown = _show_names(names, slots, MIX.get("color") or color)
         finally:
             MIX["pl"] = ""
+        # 3.18.9: say when the break stopped, if it was before its end (a name cut off at the end of a break)
+        ran, length = BRK["el"], BRK["len"]
+        if length and ran and ran < length - 2.0:
+            log("the names break stopped %.1fs in, %.1fs before its end (it runs %.1fs) - now playing: '%s'"
+                % (ran, length - ran, length, playlist_name(master_status()) or "nothing"))
         for i in shown:
             SKIPS.pop(i, None)
         return shown
@@ -2369,7 +2395,11 @@ def _show_turns(names, slots, color, rows):
                 break
             time.sleep(0.1)
         clear_pictures()
-    while in_break(master_status()):       # let the break finish
+    while True:                            # let the break finish
+        st = master_status()
+        if not in_break(st):
+            break
+        BRK["el"] = max(BRK["el"], elapsed(st))
         if talk_until and time.time() >= talk_until:
             stop_talking()
             talk_until = 0
