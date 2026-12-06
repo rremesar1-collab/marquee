@@ -41,7 +41,7 @@ import socket
 import threading
 import urllib.request
 
-VERSION = "3.18.7"
+VERSION = "3.18.8"
 HERE = os.path.dirname(os.path.abspath(__file__))
 # Where the settings file may be: next to this script, or wherever FPP's File Manager
 # put it (it files .json uploads under Uploads or Config, not Scripts).
@@ -1062,7 +1062,7 @@ def break_due(waiting):
     return every <= 1 or SONGS["played"] >= every - 1 or waiting >= int(S["max_names"])
 
 
-def queue_break(names=None, start=False):
+def queue_break(names=None, start=False, now=False):
     # the short breaks for 1 or 2 names have to exist before picking one (just after switching to a
     # names break between songs they may not yet, and the full break would repeat 2 names to fill it)
     try:
@@ -1093,6 +1093,10 @@ def queue_break(names=None, start=False):
     if start:
         # 3.18.4: the show has stopped: start the names break on its own (not if something else is playing by then)
         fpp_command(MASTER, "Start Playlist", [pl, "false", "true"])
+    elif now:
+        # 3.18.8: the break was bumped by a Remote Falcon request: FPP pauses the song that just started,
+        # plays the names break, then picks the song up right where it paused (nobody's pick is lost)
+        fpp_command(MASTER, "Insert Playlist Immediate", [pl, 0, 0, "true"])
     else:
         fpp_command(MASTER, "Insert Playlist After Current", [pl, -1, -1, "true"])
     return pl
@@ -2804,6 +2808,7 @@ def main():
                 BRK["end"] = time.time()
                 SONGS.update(key=None, played=0)          # start counting songs again
                 queued = QUEUED['on'] = False
+                QUEUED["now_t"] = 0
                 try:
                     try:
                         now_st = master_status()
@@ -2871,9 +2876,28 @@ def main():
                     queued = QUEUED['on'] = False
                     QUEUED["seq"] = None
                     LAST["mix_wait_said"] = False
-                    log("the names break didn't play - another song took its place after '%s' (often a Remote Falcon "
-                        "request) - lining it up again after this song" % (playlist_name(st) or "the song"))
+                    names_q = QUEUED.get("names") or []
+                    # 3.18.8: a Remote Falcon request goes in last, a few seconds before the song ends, so lining the
+                    # break up again after the next song just gets it bumped again on a busy night. Play it now:
+                    # FPP pauses the song that just started and picks it up where it paused after the names.
+                    if names_q and elapsed(st) < 4:
+                        try:
+                            pl = queue_break(names_q, now=True)
+                            queued = QUEUED['on'] = True
+                            QUEUED["now_t"] = time.time()
+                            log("the names break got bumped by another song (often a Remote Falcon request) - playing "
+                                "it now, then '%s' picks up where it paused" % (seq_now.rsplit(".", 1)[0] or "the song"))
+                        except Exception as e:
+                            log("the names break got bumped and could not be played now:", e, "- lining it up again after this song")
+                    else:
+                        log("the names break didn't play - another song took its place after '%s' (often a Remote Falcon "
+                            "request) - lining it up again after this song" % (playlist_name(st) or "the song"))
                     last_check = 0.0
+            # 3.18.8: a break put in "now" that never started (FPP refused it): line it up the normal way
+            if queued and QUEUED.get("now_t") and time.time() - QUEUED["now_t"] > 20:
+                QUEUED["now_t"] = 0
+                queued = QUEUED['on'] = False
+                log("the names break didn't start - lining it up again after this song")
             adv = ADVISORY["now"]
             if adv and adv.get("text") and time.time() - ADVISORY["last"] >= float(adv.get("every") or 180):
                 ADVISORY["last"] = time.time()
@@ -2932,6 +2956,8 @@ def main():
                             except Exception:
                                 pass
                         pl = queue_break(names_now)
+                        QUEUED["names"] = names_now
+                        QUEUED["now_t"] = 0
                         queued = QUEUED['on'] = True
                         QUEUED["seq"] = str(st.get("current_sequence") or "")   # 3.18.5: to notice if another song takes its place
                         log("%d name(s) waiting - '%s' queued after the current song" % (len(names_now), pl))
