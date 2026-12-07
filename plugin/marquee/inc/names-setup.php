@@ -48,6 +48,14 @@ add_filter( 'ridgeroad_names_pull_data', function ( $data ) {
 					}
 				}
 			}
+			if ( isset( $f['sequences'] ) && is_array( $f['sequences'] ) ) {   // 3.18.11+: for the "send your name" sequence picker
+				$x['sequences'] = array();
+				foreach ( array_slice( $f['sequences'], 0, 300 ) as $q ) {
+					if ( '' !== trim( (string) $q ) ) {
+						$x['sequences'][] = sanitize_text_field( mb_substr( (string) $q, 0, 100 ) );
+					}
+				}
+			}
 			if ( isset( $f['tested'] ) && is_array( $f['tested'] ) ) {
 				foreach ( array_slice( $f['tested'], 0, 5 ) as $t ) {
 					if ( is_array( $t ) && ! empty( $t['id'] ) ) {
@@ -107,7 +115,7 @@ add_filter( 'ridgeroad_names_pull_data', function ( $data ) {
 /** What the names script reported beyond the basics (3.10+), with safe defaults. */
 function marquee_fpp_extra() {
 	$x = get_option( 'marquee_fpp_extra' );
-	return array_merge( array( 'script' => '', 'fpp_version' => '', 'models' => null, 'models_t' => 0, 'scheduled' => array(), 'tested' => array(), 'checks' => array(), 'checks_t' => 0, 'check_done' => '' ), is_array( $x ) ? $x : array() );
+	return array_merge( array( 'script' => '', 'fpp_version' => '', 'models' => null, 'models_t' => 0, 'scheduled' => array(), 'sequences' => array(), 'tested' => array(), 'checks' => array(), 'checks_t' => 0, 'check_done' => '' ), is_array( $x ) ? $x : array() );
 }
 
 /** The setup check: the newest one, from this file's copy (has 'what') or the older one. */

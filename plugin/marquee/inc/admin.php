@@ -626,6 +626,24 @@ marquee_geo_row( $s );
 					<label class="mq__feat mq-only-break"><span><b><?php esc_html_e( 'Repeat names to fill the break', 'marquee' ); ?></b><small><?php esc_html_e( 'With fewer names waiting than your names break has room for, they go up again so your screens aren’t empty. Turn off to show each name once.', 'marquee' ); ?></small></span><input type="checkbox" name="names_repeat" value="1" <?php checked( ! isset( $s['names_repeat'] ) || ! empty( $s['names_repeat'] ) ); ?>></label>
 					<label class="mq__feat mq-only-break"><span><b><?php esc_html_e( 'Play names still waiting when the show ends', 'marquee' ); ?></b><small><?php esc_html_e( 'When your show stops for the night (near the closing time in Show Hours) and names are still waiting, the names break plays one last time for them. Needs FPP plugin 3.18.4 or newer.', 'marquee' ); ?></small></span><input type="checkbox" name="names_end" value="1" <?php checked( ! isset( $s['names_end'] ) || ! empty( $s['names_end'] ) ); ?>></label>
 					<label class="mq__feat"><span><b><?php esc_html_e( 'Stop the show when I cancel a night', 'marquee' ); ?></b><small><?php esc_html_e( 'When you cancel tonight’s show (Show Control or the Show Manager on your phone), the FPP stops your show playlist right away and keeps it off for the rest of the night. If you’ve picked which playlists names play during, only those stop, so a static display keeps playing. Needs FPP plugin 3.18.7 or newer.', 'marquee' ); ?></small></span><input type="checkbox" name="cancel_stop" value="1" <?php checked( ! isset( $s['cancel_stop'] ) || ! empty( $s['cancel_stop'] ) ); ?>></label>
+					<?php
+					$mq_seqs = (array) marquee_fpp_extra()['sequences'];
+					$mq_pro  = (string) ( $s['promo_seq'] ?? '' );
+					if ( '' !== $mq_pro && ! in_array( $mq_pro, $mq_seqs, true ) ) {
+						array_unshift( $mq_seqs, $mq_pro );
+					}
+					?>
+					<p class="mq-only-break"><label for="mq-promo"><?php esc_html_e( 'Your “send your name” sequence', 'marquee' ); ?></label>
+					<?php if ( $mq_seqs ) : ?>
+						<select id="mq-promo" name="promo_seq"><option value=""><?php esc_html_e( '— None —', 'marquee' ); ?></option>
+						<?php foreach ( $mq_seqs as $mq_q ) : ?>
+							<option value="<?php echo esc_attr( $mq_q ); ?>" <?php selected( $mq_pro, $mq_q ); ?>><?php echo esc_html( $mq_q ); ?></option>
+						<?php endforeach; ?>
+						</select>
+					<?php else : ?>
+						<input id="mq-promo" name="promo_seq" type="text" value="<?php echo esc_attr( $mq_pro ); ?>">
+					<?php endif; ?>
+					<small><?php esc_html_e( 'If your show playlist has a sequence asking people to send their names, pick it here. When names are waiting or just went up, the FPP skips it that time, so it never plays right before or after a names break. Needs FPP plugin 3.18.11 or newer.', 'marquee' ); ?></small></p>
 					<details class="mq__adv mq-only-break">
 						<summary><?php esc_html_e( 'Timing (you don’t normally need these)', 'marquee' ); ?></summary>
 						<p class="mq__fine"><?php esc_html_e( 'Building the names break audio sets these for you, and with the simple names break each name gets the time it needs by itself. Change them only for your own names sequence, to match where its audio goes quiet.', 'marquee' ); ?></p>

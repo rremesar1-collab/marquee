@@ -42,7 +42,7 @@ import socket
 import threading
 import urllib.request
 
-VERSION = "3.18.10"
+VERSION = "3.18.11"
 HERE = os.path.dirname(os.path.abspath(__file__))
 # Where the settings file may be: next to this script, or wherever FPP's File Manager
 # put it (it files .json uploads under Uploads or Config, not Scripts).
@@ -85,6 +85,7 @@ DEFAULTS = {
     "scroll": "auto",                 # old setting (each screen has its own Text style now): "auto", "always" or "never"
     "check_every": 20,                # seconds between website checks during songs
     "voice": True,                    # play spoken names when the website sends them (false = never)
+    "promo": "",                      # 3.18.11: a "send your name" sequence, skipped when names are waiting or just went up
     "cancel_stop": True,              # 3.18.7: canceling tonight on the website stops the show playlist on this FPP
     "canceled": False,                # 3.18.7: tonight is canceled (from the website)
     "end_break": True,                # 3.18.4: the show stops for the night with names waiting: one last names break
@@ -277,6 +278,11 @@ def site_config(cfg):
     # 3.18.7: tonight canceled on the website (Show Control / Show Manager), and whether that stops the show here
     if "cancel_stop" in cfg:
         S["cancel_stop"] = bool(cfg.get("cancel_stop"))
+    if "promo" in cfg:
+        new = str(cfg.get("promo") or "").strip()[:100]
+        if new != S.get("promo"):
+            log("'send your name' sequence:", new or "none")
+        S["promo"] = new
     if "canceled" in cfg and bool(cfg.get("canceled")) != bool(S.get("canceled")):
         S["canceled"] = bool(cfg.get("canceled"))
         log("tonight's show is canceled on the website" if S["canceled"] else "tonight's show is back on (not canceled on the website)")
@@ -391,6 +397,10 @@ def pull(done_ids, st=None, report=None):
                 if models is not None:
                     info["models"] = models
                 info["scheduled"] = fpp_scheduled()
+                try:                                     # 3.18.11: for the website's "send your name" sequence picker
+                    info["sequences"] = [str(x).rsplit(".", 1)[0] for x in (fpp_get(MASTER, "/api/sequence") or [])][:300]
+                except Exception:
+                    pass
         if TESTS["results"]:
             info["tested"] = TESTS["results"][-5:]
             TESTS["results"] = []
@@ -835,6 +845,18 @@ def elapsed(st):
 
 _playlists = {"t": 0, "names": []}
 PL_SENT = {"t": 0}
+
+
+def seq_key(name):
+    """A sequence name to compare: no folder, no extension, any case."""
+    n = str(name or "").replace("\\", "/").rsplit("/", 1)[-1].strip().lower()
+    return n[:-5] if n.endswith(".fseq") else n
+
+
+def is_promo(st):
+    """3.18.11: the "send your name" sequence picked on the website is playing."""
+    return bool(S.get("promo")) and status_name(st) == "playing" and not in_break(st) \
+        and seq_key(st.get("current_sequence")) == seq_key(S["promo"])
 
 
 def names_allowed(st):
@@ -2932,6 +2954,21 @@ def main():
                 QUEUED["now_t"] = 0
                 queued = QUEUED['on'] = False
                 log("the names break didn't start - lining it up again after this song")
+            # 3.18.11: the "send your name" sequence just started while names are waiting or a names break just
+            # played: skip it this time, so it never plays right before or after the names
+            if is_promo(st):
+                pkey = "%s|%s" % (playlist_name(st), (st.get("current_playlist") or {}).get("index", "") if isinstance(st.get("current_playlist"), dict) else "")
+                if pkey != LAST.get("promo_key"):
+                    LAST["promo_key"] = pkey
+                    recent = BRK["end"] and time.time() - BRK["end"] < 90
+                    if elapsed(st) < 8 and (WAITING["n"] > 0 or queued or recent):
+                        try:
+                            fpp_command(MASTER, "Next Playlist Item", [])
+                            log("skipped '%s' - %s" % (S["promo"], "names just went up" if recent else "names are waiting"))
+                        except Exception as e:
+                            log("could not skip '%s':" % S["promo"], e)
+            else:
+                LAST["promo_key"] = None
             adv = ADVISORY["now"]
             if adv and adv.get("text") and time.time() - ADVISORY["last"] >= float(adv.get("every") or 180):
                 ADVISORY["last"] = time.time()
@@ -2969,7 +3006,14 @@ def main():
                         other_said = time.time()
                         log("%d name(s) waiting - names go up after every %d songs (%d played since the last break)"
                             % (waiting, int(S["every"]), SONGS["played"]))
+                elif waiting and not queued and is_promo(st):
+                    # 3.18.11: names sent while the "send your name" sequence plays go up after the next song,
+                    # not right after it
+                    if not LAST.get("promo_said"):
+                        LAST["promo_said"] = True
+                        log("%d name(s) waiting - they go up after the next song, not right after '%s'" % (waiting, S["promo"]))
                 elif waiting and not queued:
+                    LAST["promo_said"] = False
                     wait_for = mix_later(st, data.get("names") or [])
                     if wait_for:
                         # 3.18.1: names mixed into the break music: line the break up near the end of the song,

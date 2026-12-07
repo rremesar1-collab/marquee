@@ -5772,3 +5772,12 @@ msgstr "Negro"
 
 msgid "Behind the name: Your sequence lets your names sequence show around the letters. Black blanks the rest of the screen while a name is up. Pick Black if the name flickers when a sequence plays during the names break (needs the FPP plugin 3.18.10 or newer)."
 msgstr "Detrás del nombre: Tu secuencia deja que tu secuencia de nombres se vea alrededor de las letras. Negro apaga el resto de la pantalla mientras un nombre está arriba. Elige Negro si el nombre parpadea cuando una secuencia se reproduce durante la pausa de nombres (necesita el plugin de FPP 3.18.10 o más nuevo)."
+
+msgid "Your “send your name” sequence"
+msgstr "Tu secuencia de “manda tu nombre”"
+
+msgid "If your show playlist has a sequence asking people to send their names, pick it here. When names are waiting or just went up, the FPP skips it that time, so it never plays right before or after a names break. Needs FPP plugin 3.18.11 or newer."
+msgstr "Si la lista de tu show tiene una secuencia que pide a la gente mandar sus nombres, elígela aquí. Cuando hay nombres esperando o acaban de salir, el FPP se la salta esa vez, así nunca suena justo antes o después de una pausa de nombres. Necesita el plugin de FPP 3.18.11 o más nuevo."
+
+msgid "— None —"
+msgstr "— Ninguna —"

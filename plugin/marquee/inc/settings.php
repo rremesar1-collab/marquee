@@ -42,6 +42,7 @@ function marquee_defaults() {
 		'fpp_screens'  => array(),           // [ name, fpp address, overlay model ] for the names script
 		'names_end'    => 1,
 		'cancel_stop'  => 1,                 // canceling a night (Show Control, the Show Manager) stops the show on the FPP                 // the show stops with names still waiting: one last names break for them
+		'promo_seq'    => '',                // a "send your name" sequence in the show: skipped when names are going up (script 3.18.11+)
 		'names_repeat' => 1,                 // fewer names than spots in a names break: go round them again (0 = each name once)
 		'names_simple' => 1,                 // no names break playlist on the FPP: the script (3.10+) makes a simple one, no sequence needed
 		'break_own'    => 0,                 // the show uses its own names break audio: Marquee doesn't put its break audio in the playlists
@@ -147,6 +148,7 @@ function marquee_save( $in ) {
 		'names_repeat' => isset( $in['fpp_sent'] ) ? (int) ! empty( $in['names_repeat'] ) : ( $cur['names_repeat'] ?? 1 ),
 		'names_end'    => isset( $in['fpp_sent'] ) ? (int) ! empty( $in['names_end'] ) : ( $cur['names_end'] ?? 1 ),
 		'cancel_stop'  => isset( $in['fpp_sent'] ) ? (int) ! empty( $in['cancel_stop'] ) : ( $cur['cancel_stop'] ?? 1 ),
+		'promo_seq'    => isset( $in['fpp_sent'] ) ? sanitize_text_field( mb_substr( (string) wp_unslash( $in['promo_seq'] ?? '' ), 0, 100 ) ) : ( $cur['promo_seq'] ?? '' ),
 		'break_own'    => isset( $in['break_own_sent'] ) ? (int) ! empty( $in['break_own'] ) : $cur['break_own'],
 		'own_start'    => isset( $in['own_start'] ) ? max( 0, min( 120, round( (float) $in['own_start'], 2 ) ) ) : (float) ( $cur['own_start'] ?? 0 ),
 		'own_end'      => isset( $in['own_end'] ) ? max( 0, min( 180, round( (float) $in['own_end'], 2 ) ) ) : (float) ( $cur['own_end'] ?? 0 ),
@@ -544,6 +546,8 @@ function marquee_fpp_config() {
 		// script 3.18.7+: tonight is canceled (Show Control / the Show Manager): stop the show on the FPP
 		'cancel_stop'    => ! isset( $s['cancel_stop'] ) || ! empty( $s['cancel_stop'] ),
 		'canceled'       => function_exists( 'ridgeroad_is_canceled' ) && ridgeroad_is_canceled(),
+		// script 3.18.11+: skip this sequence (a "send your name" ad) when names are waiting or just went up
+		'promo'          => (string) ( $s['promo_seq'] ?? '' ),
 	) + marquee_own_window();
 }
 
