@@ -5760,3 +5760,15 @@ msgstr "Detener el show cuando cancelo una noche"
 
 msgid "When you cancel tonight’s show (Show Control or the Show Manager on your phone), the FPP stops your show playlist right away and keeps it off for the rest of the night. If you’ve picked which playlists names play during, only those stop, so a static display keeps playing. Needs FPP plugin 3.18.7 or newer."
 msgstr "Cuando cancelas el show de esta noche (Control del show o el Administrador del show en tu teléfono), el FPP detiene tu lista del show enseguida y la mantiene apagada el resto de la noche. Si elegiste en qué listas se muestran los nombres, solo esas se detienen, así que una exhibición fija sigue encendida. Necesita el plugin de FPP 3.18.7 o más nuevo."
+
+msgid "Behind the name"
+msgstr "Detrás del nombre"
+
+msgid "Your sequence"
+msgstr "Tu secuencia"
+
+msgid "Black"
+msgstr "Negro"
+
+msgid "Behind the name: Your sequence lets your names sequence show around the letters. Black blanks the rest of the screen while a name is up. Pick Black if the name flickers when a sequence plays during the names break (needs the FPP plugin 3.18.10 or newer)."
+msgstr "Detrás del nombre: Tu secuencia deja que tu secuencia de nombres se vea alrededor de las letras. Negro apaga el resto de la pantalla mientras un nombre está arriba. Elige Negro si el nombre parpadea cuando una secuencia se reproduce durante la pausa de nombres (necesita el plugin de FPP 3.18.10 o más nuevo)."

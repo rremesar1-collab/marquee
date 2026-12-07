@@ -56,6 +56,7 @@ Marquee → Settings → "Send feedback", or email support@alateka.com.
 
 = 0.20.36 =
 * Tonight's playlist leaves out the songs ticked under "Leave out of song voting" (the Pick the Next Song list already did).
+* New per-screen choice, Behind the name: Black blanks the rest of the screen while a name is up (stops the flicker some screens get when a names sequence plays). FPP plugin 3.18.10.
 * FPP plugin 3.18.9 script copy: the log says when a names break stops early.
 
 = 0.20.35 =

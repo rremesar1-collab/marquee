@@ -575,6 +575,7 @@ marquee_geo_row( $s );
 										'size'  => array( __( 'Size', 'marquee' ), array( 'auto' => __( 'Automatic', 'marquee' ), 's' => __( 'Small', 'marquee' ), 'm' => __( 'Medium', 'marquee' ), 'l' => __( 'Large', 'marquee' ), 'xl' => __( 'Fill the screen', 'marquee' ), 'custom' => __( 'Custom…', 'marquee' ) ) ),
 										'scale' => array( __( 'Bigger or smaller', 'marquee' ), array( '100' => __( 'As picked', 'marquee' ), '60' => __( 'Smaller', 'marquee' ), '80' => __( 'A little smaller', 'marquee' ), '125' => __( 'A little bigger', 'marquee' ), '150' => __( 'Bigger', 'marquee' ), '200' => __( 'Biggest', 'marquee' ) ) ),
 										'speed' => array( __( 'Scroll speed', 'marquee' ), array( 'normal' => __( 'Normal', 'marquee' ), 'slow' => __( 'Slow', 'marquee' ), 'fast' => __( 'Fast', 'marquee' ) ) ),
+										'bg'    => array( __( 'Behind the name', 'marquee' ), array( 'show' => __( 'Your sequence', 'marquee' ), 'black' => __( 'Black', 'marquee' ) ) ),
 									);
 									foreach ( $look as $k => $l ) :
 										$cur_v = isset( $r[ $k ] ) ? (string) $r[ $k ] : (string) key( $l[1] );
@@ -597,6 +598,7 @@ marquee_geo_row( $s );
 					</table>
 					<small><?php echo is_array( $mq_models ) && $mq_models ? esc_html__( 'Pick your screen from the list: those are the Pixel Overlay Models on the FPP running the plugin. For a screen on a different FPP, type that FPP’s address and the model name. Not in the list? Upload your models to the FPP with FPP Connect (Models ticked).', 'marquee' ) : esc_html__( 'FPP address: the FPP that drives that screen (127.0.0.1 means the FPP running the script). Overlay model: its name under FPP → Input/Output Setup → Pixel Overlay Models.', 'marquee' ); ?></small>
 					<small class="mq__fine"><?php esc_html_e( 'Text and Size: Automatic works for most screens. Pixel matrices (up to 256 pixels tall) get one big line that scrolls across when the message won’t fit; TVs and projectors get still text with the name on its own line. Bigger or smaller makes the letters bigger or smaller than that, but still text never goes past the edges of the screen (for even bigger letters, use Scrolling). Scrolling text always crosses the screen in the time each name is up; Slow may not quite finish on long messages. Custom size: the font size FPP uses, about how many pixels tall the letters are (a 10-pixel-tall matrix looks good at 8 or 9). Still text goes on one, two or three centered lines (the name on its own line after the comma), whichever lets the letters be biggest without going over that size; scrolling text keeps it.', 'marquee' ); ?></small>
+					<small class="mq__fine"><?php esc_html_e( 'Behind the name: Your sequence lets your names sequence show around the letters. Black blanks the rest of the screen while a name is up. Pick Black if the name flickers when a sequence plays during the names break (needs the FPP plugin 3.18.10 or newer).', 'marquee' ); ?></small>
 						<?php $mq_next( 'screens' ); ?>
 					</div>
 

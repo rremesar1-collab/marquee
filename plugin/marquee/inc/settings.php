@@ -468,6 +468,7 @@ function marquee_clean_screens( $rows ) {
 			'px'    => max( 0, min( 400, (int) ( $r['px'] ?? 0 ) ) ),
 			'scale' => in_array( (int) ( $r['scale'] ?? 100 ), array( 60, 80, 100, 125, 150, 200 ), true ) ? (int) $r['scale'] : 100,
 			'speed' => $pick( 'speed', array( 'normal', 'slow', 'fast' ) ),
+			'bg'    => $pick( 'bg', array( 'show', 'black' ) ),
 		);
 	}
 	return $out;
@@ -517,6 +518,7 @@ function marquee_fpp_config() {
 				'px'    => (int) ( $r['px'] ?? 0 ),  // custom: the font size (about how many pixels tall the letters are)
 				'scale' => (int) ( $r['scale'] ?? 100 ), // Bigger or smaller: percent of the size picked (script 3.17+)
 				'speed' => $r['speed'] ?? 'normal', // scrolling speed: slow, normal, fast
+				'bg'    => $r['bg'] ?? 'show',      // behind the name: show (the sequence shows around it) or black (script 3.18.10+)
 			);
 		}
 	}

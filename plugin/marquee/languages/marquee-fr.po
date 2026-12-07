@@ -5760,3 +5760,15 @@ msgstr "Arrêter le spectacle quand j’annule une soirée"
 
 msgid "When you cancel tonight’s show (Show Control or the Show Manager on your phone), the FPP stops your show playlist right away and keeps it off for the rest of the night. If you’ve picked which playlists names play during, only those stop, so a static display keeps playing. Needs FPP plugin 3.18.7 or newer."
 msgstr "Quand vous annulez le spectacle de ce soir (Contrôle du spectacle ou le Gestionnaire du spectacle sur votre téléphone), le FPP arrête aussitôt votre liste du spectacle et la garde éteinte le reste de la soirée. Si vous avez choisi les listes pendant lesquelles les noms passent, seules celles-ci s’arrêtent, donc un décor fixe continue de jouer. Nécessite le plugin FPP 3.18.7 ou plus récent."
+
+msgid "Behind the name"
+msgstr "Derrière le nom"
+
+msgid "Your sequence"
+msgstr "Votre séquence"
+
+msgid "Black"
+msgstr "Noir"
+
+msgid "Behind the name: Your sequence lets your names sequence show around the letters. Black blanks the rest of the screen while a name is up. Pick Black if the name flickers when a sequence plays during the names break (needs the FPP plugin 3.18.10 or newer)."
+msgstr "Derrière le nom : Votre séquence laisse votre séquence de noms apparaître autour des lettres. Noir éteint le reste de l’écran pendant qu’un nom est affiché. Choisissez Noir si le nom scintille quand une séquence joue pendant la pause des noms (nécessite le plugin FPP 3.18.10 ou plus récent)."

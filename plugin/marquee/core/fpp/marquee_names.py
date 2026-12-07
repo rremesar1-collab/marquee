@@ -42,7 +42,7 @@ import socket
 import threading
 import urllib.request
 
-VERSION = "3.18.9"
+VERSION = "3.18.10"
 HERE = os.path.dirname(os.path.abspath(__file__))
 # Where the settings file may be: next to this script, or wherever FPP's File Manager
 # put it (it files .json uploads under Uploads or Config, not Scripts).
@@ -203,7 +203,8 @@ def clean_screens(rows):
                             "size": pick("size", ("auto", "s", "m", "l", "xl", "custom"), "auto"),
                             "px": max(0, min(400, int(float(sc.get("px") or 0)))),
                             "scale": max(50, min(200, int(float(sc.get("scale") or 100)))),   # Text size fine-tune, percent (3.17+)
-                            "speed": pick("speed", ("slow", "normal", "fast"), "normal")})
+                            "speed": pick("speed", ("slow", "normal", "fast"), "normal"),
+                            "bg": pick("bg", ("show", "black"), "show")})      # Behind the name (3.18.10)
     return screens
 
 
@@ -1975,7 +1976,10 @@ def show(text, color):
             room = turn_room()
             size, pos, pps, txt, need = text_plan(text, w, h, sc, room)
             dur = need if pps else (min(float(S["show_for"]), room) if room else float(S["show_for"]))
-            args = [sc["model"], "Transparent", "Text", color, font, size, "true", pos, pps, round(dur, 2), txt]
+            # 3.18.10: "Behind the name: Black" covers the whole screen while a name is up, so a names sequence
+            # can't show through around the letters (with a sequence playing, see-through text can flicker)
+            black = sc.get("bg") == "black"
+            args = [sc["model"], "Enabled" if black else "Transparent", "Text", color, font, size, "true", pos, pps, round(dur, 2), txt]
             key = (sc["fpp"], sc["model"])
             fpp_command(sc["fpp"], "Overlay Model Effect", args, timeout=2)
             if key in PIC_ON:
@@ -1983,7 +1987,7 @@ def show(text, color):
                 # with no off-and-on in between (that was the flicker). Then see-through like any name.
                 # FPP won't switch it off by itself this time, so clear_pictures() does after the turn.
                 try:
-                    fpp_put(sc["fpp"], "/api/overlays/model/" + urllib.parse.quote(sc["model"]) + "/state", {"State": 2})
+                    fpp_put(sc["fpp"], "/api/overlays/model/" + urllib.parse.quote(sc["model"]) + "/state", {"State": 1 if black else 2})
                 except Exception as e:
                     log("could not make the name see-through on", sc["name"], "-", e)
                 PIC_ON.discard(key)
