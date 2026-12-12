@@ -272,3 +272,13 @@ msgstr ""
 
 msgid "favorite song to light up"
 msgstr "favourite song to light up"
+
+msgid "Pick your color"
+msgstr "Pick your colour"
+
+msgid "Kids pick their name’s color (red, green, blue, purple, pink or gold)"
+msgstr ""
+"Kids pick their name’s colour (red, green, blue, purple, pink or gold)"
+
+msgid "Otherwise every name uses the color above."
+msgstr "Otherwise every name uses the colour above."

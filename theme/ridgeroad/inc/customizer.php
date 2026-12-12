@@ -99,6 +99,7 @@ function ridgeroad_defaults( $fresh = false ) {
 		'names_geo_miles'   => '0.5',
 		'names_block'       => '',
 		'names_color'       => '#FFD45C',
+		'names_pick_color'  => 1,               // kids pick their name's color on the form
 		'contest_on'        => 1,
 		'contest_deadline'  => '2026-12-20',
 		'contest_prize1'    => __( '$25 gift card', 'ridgeroad' ),
@@ -563,6 +564,7 @@ function ridgeroad_customize_fields( $add, $image ) {
 	$add( 'names_geo', 'rr_kids', __( 'Only at the show: names can only be sent from phones near your show (the phone shares its location; it is never saved)', 'ridgeroad' ), 'checkbox' );
 	$add( 'names_geo_miles', 'rr_kids', __( 'How close they must be (miles from the show)', 'ridgeroad' ), 'miles', array( 'type' => 'number', 'input_attrs' => array( 'min' => 0.1, 'max' => 50, 'step' => 0.1 ), 'description' => __( '0.5 works for most shows. Phones can be off by a few hundred feet, so don’t go much smaller.', 'ridgeroad' ) ) );
 	$add( 'names_color', 'rr_kids', __( 'Name text color on the screens (like #FFD45C)', 'ridgeroad' ) );
+	$add( 'names_pick_color', 'rr_kids', __( 'Kids pick their name’s color (red, green, blue, purple, pink or gold)', 'ridgeroad' ), 'checkbox', array( 'description' => __( 'Otherwise every name uses the color above.', 'ridgeroad' ) ) );
 	$add( 'names_block', 'rr_kids', __( 'Extra names or words to block (comma separated)', 'ridgeroad' ), 'textarea' );
 	$add( 'contest_on', 'rr_kids', __( 'Run the light show contest (entries, Show Wall and hearts)', 'ridgeroad' ), 'checkbox', array( 'description' => __( 'Review entries under Kids’ Light Shows in the WordPress menu. Nothing shows on the Show Wall until you publish it.', 'ridgeroad' ) ) );
 	$add( 'wall_home', 'rr_kids', __( 'Show the newest kids’ shows on the home page (when the contest is on)', 'ridgeroad' ), 'checkbox' );

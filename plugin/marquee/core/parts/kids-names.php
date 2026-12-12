@@ -28,6 +28,17 @@ $status = ridgeroad_status();
 			endforeach;
 			?>
 		</fieldset>
+		<?php if ( ridgeroad_mod( 'names_pick_color' ) ) : ?>
+		<fieldset class="rr-names__colors">
+			<legend><?php esc_html_e( 'Pick your color', 'ridgeroad' ); ?></legend>
+			<div class="rr-dots">
+				<label class="rr-dot"><input type="radio" name="color" value="" data-hex="<?php echo esc_attr( ridgeroad_mod( 'names_color' ) ); ?>" checked><span style="--c:<?php echo esc_attr( ridgeroad_mod( 'names_color' ) ); ?>"><b><?php esc_html_e( 'Our pick', 'ridgeroad' ); ?></b></span></label>
+				<?php foreach ( ridgeroad_name_colors() as $rr_ck => $rr_c ) : ?>
+					<label class="rr-dot"><input type="radio" name="color" value="<?php echo esc_attr( $rr_ck ); ?>" data-hex="<?php echo esc_attr( $rr_c[1] ); ?>"><span style="--c:<?php echo esc_attr( $rr_c[1] ); ?>"><b><?php echo esc_html( $rr_c[0] ); ?></b></span></label>
+				<?php endforeach; ?>
+			</div>
+		</fieldset>
+		<?php endif; ?>
 		<?php
 		$rr_themes = function_exists( 'marquee_themes' ) ? marquee_themes() : array();
 		if ( $rr_themes ) :

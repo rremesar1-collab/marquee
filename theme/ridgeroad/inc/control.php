@@ -15,7 +15,7 @@ if ( ! defined( 'ABSPATH' ) ) {
 /* -------------------------------------------------------------------------
  * Stats
  * ---------------------------------------------------------------------- */
-const RR_STAT_EVENTS = array( 'visit', 'kids', 'lab_play', 'lab_save', 'elf', 'trivia', 'coloring', 'name_sent', 'name_shown', 'entry', 'heart', 'song_vote', 'app_install', 'app_open', 'alerts_on', 'buzz_sent', 'voice_made', 'social_post', 'traffic', 'name_theme', 'sp_view', 'sp_click' );
+const RR_STAT_EVENTS = array( 'visit', 'kids', 'lab_play', 'lab_save', 'elf', 'trivia', 'coloring', 'name_sent', 'name_shown', 'entry', 'heart', 'song_vote', 'app_install', 'app_open', 'alerts_on', 'buzz_sent', 'voice_made', 'social_post', 'traffic', 'name_theme', 'sp_view', 'sp_click', 'name_color' );
 
 /** Show-night date: anything before 6 AM counts toward the night before. */
 function ridgeroad_stat_day( $ts = null ) {

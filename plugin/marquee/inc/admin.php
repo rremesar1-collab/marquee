@@ -762,6 +762,7 @@ marquee_geo_row( $s );
 
 <div class="mq-sub" data-sub="extras" role="tabpanel">
 					<?php marquee_field( 'names_color' ); ?>
+					<?php marquee_field( 'names_pick_color' ); ?>
 					<?php
 					$msg_std = function_exists( 'ridgeroad_name_greetings_std' ) ? array_values( ridgeroad_name_greetings_std() ) : array();
 					$msg_now = $s['name_msgs'] ? array_values( (array) $s['name_msgs'] ) : $msg_std;

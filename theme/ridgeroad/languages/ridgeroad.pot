@@ -5003,3 +5003,15 @@ msgstr ""
 #, php-format
 msgid "You’re #%s in line. Your name goes up once the show is playing."
 msgstr ""
+
+msgid "Pick your color"
+msgstr ""
+
+msgid "Our pick"
+msgstr ""
+
+msgid "Kids pick their name’s color (red, green, blue, purple, pink or gold)"
+msgstr ""
+
+msgid "Otherwise every name uses the color above."
+msgstr ""

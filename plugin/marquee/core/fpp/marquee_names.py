@@ -42,7 +42,7 @@ import socket
 import threading
 import urllib.request
 
-VERSION = "3.18.12"
+VERSION = "3.18.13"
 HERE = os.path.dirname(os.path.abspath(__file__))
 # Where the settings file may be: next to this script, or wherever FPP's File Manager
 # put it (it files .json uploads under Uploads or Config, not Scripts).
@@ -1498,7 +1498,7 @@ def _run_flow(color):
             if HELD:
                 clear_pictures(names_only=True)
             S["show_for"] = max(2.0, name_secs - 0.3)
-            if show(item["text"], color):
+            if show(item["text"], item_color(item, color)):
                 log("showing:", item["text"])
                 _mark(rows, item, shown=True)
                 if not pic:
@@ -1986,6 +1986,12 @@ def need_secs(text):
 DEAD = {}      # FPP address -> until when it's skipped (it didn't answer: switched off, unplugged)
 
 
+def item_color(item, color):
+    """3.18.13: the color the kid picked for their name on the website, else the show's names color."""
+    c = str((item or {}).get("color") or "")
+    return c.upper() if re.match(r"^#[0-9A-Fa-f]{6}$", c) else color
+
+
 def show(text, color):
     """Put one name up on every screen at the same time; returns how many screens took it.
     A screen whose FPP doesn't answer is skipped for a minute, so one switched-off TV never
@@ -2319,14 +2325,14 @@ def _show_turns(names, slots, color, rows):
                     clear_pictures()
                 if show_picture(item):
                     log("showing the picture of:", item["text"])
-                elif show(item["text"], color):
+                elif show(item["text"], item_color(item, color)):
                     log("showing:", item["text"])
                 else:
                     continue
             else:
                 if HELD:
                     clear_pictures(names_only=True)
-                if not show(item["text"], color):
+                if not show(item["text"], item_color(item, color)):
                     log("no screen took", item["text"], "- it will wait for the next break")
                     rows.setdefault(item.get("id"), {}).setdefault("voice", "no screen took it")
                     continue
@@ -2353,7 +2359,7 @@ def _show_turns(names, slots, color, rows):
                 clear_pictures()                         # the last name or picture comes down first
             if show_picture(item):
                 log("showing the picture of:", item["text"])
-            elif show(item["text"], color):              # no screen took the picture (an older FPP): the name now instead
+            elif show(item["text"], item_color(item, color)):              # no screen took the picture (an older FPP): the name now instead
                 log("showing:", item["text"])
             else:
                 continue
@@ -2380,7 +2386,7 @@ def _show_turns(names, slots, color, rows):
             continue
         if HELD:
             clear_pictures(names_only=True)              # a name we kept on over a picture comes down first
-        if show(item["text"], color):
+        if show(item["text"], item_color(item, color)):
             log("showing:", item["text"])
             _mark(rows, item, shown=True)
             try:
@@ -2452,7 +2458,7 @@ def show_live(names, color):
             if picture(item) and show_picture(item):
                 log("showing the picture of (during the song):", item["text"])
                 time.sleep(S["show_for"])
-            if show(item["text"], color):              # straight over the picture, no flicker
+            if show(item["text"], item_color(item, color)):              # straight over the picture, no flicker
                 log("showing (during the song):", item["text"])
                 done.append(item["id"])
                 time.sleep(S["show_for"] + 1.0)

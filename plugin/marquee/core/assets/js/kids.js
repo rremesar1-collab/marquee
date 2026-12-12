@@ -278,6 +278,9 @@
 					nmsg.textContent = '';
 					nf.hidden = true; ndone.hidden = false;
 					nb.querySelector('[data-rr-names-text]').textContent = j.data.text;
+					var pc = nf.querySelector('input[name="color"]:checked'), pv = nb.querySelector('[data-rr-names-text]'),
+						hx = pc && pc.value ? pc.getAttribute('data-hex') : '';
+					pv.style.color = hx; pv.style.borderColor = hx; pv.style.textShadow = hx ? '0 0 10px ' + hx : '';
 					var p = j.data.place;
 					nb.querySelector('[data-rr-names-place]').textContent = j.data.again ? t('Your name is already in line!') :
 						(j.data.live ? (p <= 1 ? t('You’re next! Watch our screens: your name goes up in a minute.') : t('You’re #%s in line. Watch our screens: your name goes up in a few minutes.').replace('%s', p)) :

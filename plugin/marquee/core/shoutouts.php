@@ -249,6 +249,12 @@ function ridgeroad_name_send() {
 	}
 	$text = ridgeroad_name_message( $msgs[ $g ], $name );
 	update_post_meta( $id, '_rr_text', $text );
+	// the color the kid picked for their name ('' = the show's own color)
+	$pick = isset( $_POST['color'] ) ? sanitize_key( wp_unslash( $_POST['color'] ) ) : '';
+	if ( ridgeroad_mod( 'names_pick_color' ) && isset( ridgeroad_name_colors()[ $pick ] ) ) {
+		update_post_meta( $id, '_rr_color', ridgeroad_name_colors()[ $pick ][1] );
+		ridgeroad_stat_add( 'name_color' );
+	}
 	// themed sequences (Marquee): the theme the kid picked, '' = the classic break
 	$theme = apply_filters( 'ridgeroad_name_theme', '', isset( $_POST['theme'] ) ? sanitize_title( wp_unslash( $_POST['theme'] ) ) : '' );
 	if ( $theme ) {
@@ -320,6 +326,18 @@ function ridgeroad_name_queue( $limit = 50 ) {
 		'date_query'  => array( array( 'after' => '45 minutes ago' ) ),
 	) );
 }
+/* The colors kids can pick for their name: slug => array( label, screen color ). */
+function ridgeroad_name_colors() {
+	return array(
+		'red'    => array( __( 'Red', 'ridgeroad' ), '#FF2A2A' ),
+		'green'  => array( __( 'Green', 'ridgeroad' ), '#22DD44' ),
+		'blue'   => array( __( 'Blue', 'ridgeroad' ), '#2E8BFF' ),
+		'purple' => array( __( 'Purple', 'ridgeroad' ), '#B04CFF' ),
+		'pink'   => array( __( 'Pink', 'ridgeroad' ), '#FF4FB8' ),
+		'gold'   => array( __( 'Gold', 'ridgeroad' ), '#FFC21A' ),
+	);
+}
+
 function ridgeroad_name_place( $id ) {
 	$ids = wp_list_pluck( ridgeroad_name_queue( 200 ), 'ID' );
 	$i   = array_search( (int) $id, array_map( 'intval', $ids ), true );
@@ -397,7 +415,12 @@ function ridgeroad_names_pull() {
 		foreach ( ridgeroad_name_queue( 12 ) as $i => $p ) {
 			// Marquee adds the spoken clip here ('audio', 'say_for') when spoken names are on
 			// Marquee also adds the kid's picture ('photo'), or returns false to hold a name whose picture isn't approved yet
-			$item = apply_filters( 'ridgeroad_names_pull_item', array( 'id' => $p->ID, 'text' => get_post_meta( $p->ID, '_rr_text', true ) ), $p, $i );
+			$item = array( 'id' => $p->ID, 'text' => get_post_meta( $p->ID, '_rr_text', true ) );
+			$pc   = (string) get_post_meta( $p->ID, '_rr_color', true );
+			if ( preg_match( '/^#[0-9A-F]{6}$/i', $pc ) ) {
+				$item['color'] = strtoupper( $pc );  // names script 3.18.13+ shows the name in the kid's color
+			}
+			$item = apply_filters( 'ridgeroad_names_pull_item', $item, $p, $i );
 			if ( $item ) {
 				$out[] = $item;
 			}

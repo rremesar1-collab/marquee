@@ -3962,3 +3962,15 @@ msgstr "¡Sigues tú! Busca tu nombre después de esta canción."
 #, php-format
 msgid "You’re #%s in line. Your name goes up once the show is playing."
 msgstr "Eres el #%s en la fila. Tu nombre sale cuando el show esté en marcha."
+
+msgid "Pick your color"
+msgstr "Elige tu color"
+
+msgid "Our pick"
+msgstr "La nuestra"
+
+msgid "Kids pick their name’s color (red, green, blue, purple, pink or gold)"
+msgstr "Los niños eligen el color de su nombre (rojo, verde, azul, morado, rosa o dorado)"
+
+msgid "Otherwise every name uses the color above."
+msgstr "Si no, todos los nombres usan el color de arriba."
