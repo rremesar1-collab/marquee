@@ -580,11 +580,14 @@ function ridgeroad_name_pic_rgb( $ch ) {
 	return $m[ $ch ] ?? null;
 }
 
-/* The picture as a small SVG, for the form's picker (the same pixels as on the screens). */
+/* The picture for the form's picker: the smooth drawing (the pixel one is only for small LED screens). */
 function ridgeroad_name_pic_svg( $slug ) {
 	$p = ridgeroad_name_pics()[ $slug ][1] ?? null;
 	if ( ! $p ) {
 		return '';
+	}
+	if ( function_exists( 'ridgeroad_asset_url' ) && ridgeroad_name_pic_file( $slug ) ) {
+		return '<img src="' . esc_url( ridgeroad_asset_url( 'img/name-pics/sm/' . $slug . '.png' ) ) . '" width="48" height="48" alt="" loading="lazy" decoding="async">';
 	}
 	$out = '<svg viewBox="0 0 9 9" width="36" height="36" aria-hidden="true" shape-rendering="crispEdges">';
 	foreach ( $p as $y => $row ) {
