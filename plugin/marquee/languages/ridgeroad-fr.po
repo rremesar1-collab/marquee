@@ -3989,3 +3989,9 @@ msgstr "Les enfants choisissent une petite image avec leur nom (étoile, sapin, 
 
 msgid "The picture goes up on your screens with the name. Needs the FPP plugin 3.18.14 or newer."
 msgstr "L’image s’affiche sur vos écrans avec le nom. Nécessite le plugin FPP 3.18.14 ou plus récent."
+
+msgid "Santa"
+msgstr "Père Noël"
+
+msgid "Kids pick a little picture to go with their name (Santa, star, tree, present, snowman, bell or heart)"
+msgstr "Les enfants choisissent une petite image avec leur nom (Père Noël, étoile, sapin, cadeau, bonhomme de neige, cloche ou cœur)"

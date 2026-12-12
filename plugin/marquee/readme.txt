@@ -56,7 +56,7 @@ Marquee → Settings → "Send feedback", or email support@alateka.com.
 
 = 0.20.38 =
 * After sending a name, the phone keeps its place in line up to date: about how many songs, up next, look at the screens now, and when it went up.
-* Kids pick a little picture for their name (star, tree, present, snowman, bell, heart); it goes up with the name, laid out for each screen. FPP plugin 3.18.14.
+* Kids pick a little picture for their name (Santa, star, tree, present, snowman, bell, heart); it goes up with the name, laid out for each screen. FPP plugin 3.18.14.
 * Kids pick their name's color on the form (red, green, blue, purple, pink, gold or the show's color); the name goes up in that color. FPP plugin 3.18.13.
 * FPP plugin 3.18.12: on busy nights, once a full break's worth of names is waiting, a names break plays after every song until the line is short again.
 

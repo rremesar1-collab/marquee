@@ -563,8 +563,9 @@ add_action( 'admin_notices', function () {
  * Pictures kids can pick to go with their name (little pixel pictures, drawn in lights)
  * ---------------------------------------------------------------------- */
 function ridgeroad_name_pics() {
-	// 9 x 9 pixels each: Y gold, G green, R red, W white, O orange, B brown, P pink, . = off
+	// 9 x 9 pixels each: Y gold, G green, R red, W white, O orange, B brown, P pink, S skin, . = off
 	return array(
+		'santa'   => array( __( 'Santa', 'ridgeroad' ), array( '...RRR.W.', '..RRRRRR.', '.WWWWWWW.', '.SSSSSSS.', '.S.SSS.S.', '.WSSRSSW.', 'WWWWWWWWW', '.WWWWWWW.', '..WWWWW..' ) ),
 		'star'    => array( __( 'Star', 'ridgeroad' ), array( '....Y....', '...YYY...', 'YYYYYYYYY', '.YYYYYYY.', '..YYYYY..', '..YYYYY..', '.YYY.YYY.', '.YY...YY.', 'Y.......Y' ) ),
 		'tree'    => array( __( 'Tree', 'ridgeroad' ), array( '....Y....', '...GGG...', '..GRGGG..', '...GGG...', '..GGGRG..', '.GRGGGGG.', 'GGGGGRGGG', '....B....', '...BBB...' ) ),
 		'present' => array( __( 'Present', 'ridgeroad' ), array( '..Y...Y..', '...Y.Y...', 'RRRRYRRRR', 'RRRRYRRRR', 'YYYYYYYYY', 'RRRRYRRRR', 'RRRRYRRRR', 'RRRRYRRRR', 'RRRRYRRRR' ) ),
@@ -575,7 +576,7 @@ function ridgeroad_name_pics() {
 }
 
 function ridgeroad_name_pic_rgb( $ch ) {
-	$m = array( 'Y' => array( 255, 200, 40 ), 'G' => array( 30, 210, 70 ), 'R' => array( 255, 40, 40 ), 'W' => array( 255, 255, 255 ), 'O' => array( 255, 140, 20 ), 'B' => array( 150, 90, 40 ), 'P' => array( 255, 80, 180 ) );
+	$m = array( 'Y' => array( 255, 200, 40 ), 'G' => array( 30, 210, 70 ), 'R' => array( 255, 40, 40 ), 'W' => array( 255, 255, 255 ), 'O' => array( 255, 140, 20 ), 'B' => array( 150, 90, 40 ), 'P' => array( 255, 80, 180 ), 'S' => array( 255, 190, 150 ) );
 	return $m[ $ch ] ?? null;
 }
 

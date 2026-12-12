@@ -5030,3 +5030,9 @@ msgstr ""
 
 msgid "The picture goes up on your screens with the name. Needs the FPP plugin 3.18.14 or newer."
 msgstr ""
+
+msgid "Santa"
+msgstr ""
+
+msgid "Kids pick a little picture to go with their name (Santa, star, tree, present, snowman, bell or heart)"
+msgstr ""

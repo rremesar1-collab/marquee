@@ -3989,3 +3989,9 @@ msgstr "Los niños eligen un dibujito para su nombre (estrella, árbol, regalo, 
 
 msgid "The picture goes up on your screens with the name. Needs the FPP plugin 3.18.14 or newer."
 msgstr "El dibujo sale en tus pantallas con el nombre. Necesita el plugin de FPP 3.18.14 o más nuevo."
+
+msgid "Santa"
+msgstr "Santa"
+
+msgid "Kids pick a little picture to go with their name (Santa, star, tree, present, snowman, bell or heart)"
+msgstr "Los niños eligen un dibujito para su nombre (Santa, estrella, árbol, regalo, muñeco de nieve, campana o corazón)"
