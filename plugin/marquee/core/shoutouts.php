@@ -618,8 +618,8 @@ function ridgeroad_name_card() {
 		status_header( 404 );
 		exit;
 	}
-	// big screens (TVs) are drawn at up to 1280 wide and scaled up by the FPP
-	$k = min( 1, 1280 / $w, 720 / $h );
+	// drawn at the screen's own size (TVs up to 1920 x 1080), so nothing gets stretched
+	$k = min( 1, 1920 / $w, 1080 / $h );
 	$w = max( 8, (int) round( $w * $k ) );
 	$h = max( 8, (int) round( $h * $k ) );
 	$png = ridgeroad_name_card_png( (string) get_post_meta( $id, '_rr_text', true ), $pic, (string) get_post_meta( $id, '_rr_color', true ), $w, $h, get_the_title( $id ) );
@@ -650,6 +650,7 @@ function ridgeroad_name_card_png( $text, $pic, $color, $w, $h, $name = '' ) {
 	$pad  = max( 1, (int) round( min( $w, $h ) * 0.04 ) );
 	$wide = $w >= 1.8 * $h;
 	$text = strtoupper( $text );
+	$fine = $h >= 200 ? ridgeroad_name_pic_file( $pic ) : '';   // TVs and projectors: the smooth drawing, not the pixel one
 	// small screens: when the whole message would come out too small to read, just the name, big
 	$small = function ( $fit ) {
 		return $fit[0] < 10;
@@ -659,8 +660,8 @@ function ridgeroad_name_card_png( $text, $pic, $color, $w, $h, $name = '' ) {
 		$ps   = $cell * 9;
 		$gap  = max( 1, (int) round( $ps * 0.25 ) );
 		$ty   = (int) floor( ( $h - $ps ) / 2 );
-		ridgeroad_name_card_pic( $im, $grid, $cell, $pad, $ty );
-		ridgeroad_name_card_pic( $im, $grid, $cell, $w - $pad - $ps, $ty );
+		ridgeroad_name_card_pic( $im, $grid, $cell, $pad, $ty, $fine );
+		ridgeroad_name_card_pic( $im, $grid, $cell, $w - $pad - $ps, $ty, $fine );
 		$box = array( $pad + $ps + $gap, $pad, $w - 2 * ( $pad + $ps + $gap ), $h - 2 * $pad );
 		$fit = ridgeroad_name_card_fit( $font, $text, $box[2], $box[3] );
 		if ( $small( $fit ) && '' !== $name ) {
@@ -677,7 +678,7 @@ function ridgeroad_name_card_png( $text, $pic, $color, $w, $h, $name = '' ) {
 			$fit = ridgeroad_name_card_fit( $font, strtoupper( $name ), $tw, $h - 2 * $pad - $ps - $gap );
 		}
 		$top = (int) max( $pad, floor( ( $h - $ps - $gap - $fit[2] ) / 2 ) );
-		ridgeroad_name_card_pic( $im, $grid, $cell, (int) floor( ( $w - $ps ) / 2 ), $top );
+		ridgeroad_name_card_pic( $im, $grid, $cell, (int) floor( ( $w - $ps ) / 2 ), $top, $fine );
 		ridgeroad_name_card_draw( $im, $font, $tc, $fit, $pad, $tw, $top + $ps + $gap, $w < 200 );
 	}
 	ob_start();
@@ -686,7 +687,25 @@ function ridgeroad_name_card_png( $text, $pic, $color, $w, $h, $name = '' ) {
 	return ob_get_clean();
 }
 
-function ridgeroad_name_card_pic( $im, $grid, $cell, $x0, $y0 ) {
+function ridgeroad_name_pic_file( $pic ) {
+	$f = __DIR__ . '/assets/img/name-pics/' . $pic . '.png';
+	if ( ! file_exists( $f ) ) {
+		$f = dirname( __DIR__ ) . '/assets/img/name-pics/' . $pic . '.png';   // the theme's copy
+	}
+	return file_exists( $f ) ? $f : '';
+}
+
+function ridgeroad_name_card_pic( $im, $grid, $cell, $x0, $y0, $fine = '' ) {
+	if ( $fine ) {
+		$src = @imagecreatefrompng( $fine );
+		if ( $src ) {
+			imagealphablending( $im, true );
+			$ps = $cell * 9;
+			imagecopyresampled( $im, $src, $x0, $y0, 0, 0, $ps, $ps, imagesx( $src ), imagesy( $src ) );
+			imagedestroy( $src );
+			return;
+		}
+	}
 	foreach ( $grid as $y => $row ) {
 		foreach ( str_split( $row ) as $x => $ch ) {
 			$c = ridgeroad_name_pic_rgb( $ch );
