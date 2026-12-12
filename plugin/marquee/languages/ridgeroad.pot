@@ -4989,3 +4989,17 @@ msgstr ""
 
 msgid "l, M j"
 msgstr ""
+
+#, php-format
+msgid "Your name went up at %s! Thanks for coming to the show."
+msgstr ""
+
+msgid "Look at the screens now! Your name is going up in this break."
+msgstr ""
+
+msgid "You’re up next! Watch for your name after this song."
+msgstr ""
+
+#, php-format
+msgid "You’re #%s in line. Your name goes up once the show is playing."
+msgstr ""

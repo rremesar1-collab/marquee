@@ -3948,3 +3948,17 @@ msgstr "Hier soir"
 
 msgid "l, M j"
 msgstr "l j M"
+
+#, php-format
+msgid "Your name went up at %s! Thanks for coming to the show."
+msgstr "Votre nom est passé à %s ! Merci d’être venus au spectacle."
+
+msgid "Look at the screens now! Your name is going up in this break."
+msgstr "Regardez les écrans maintenant ! Votre nom passe pendant cette pause."
+
+msgid "You’re up next! Watch for your name after this song."
+msgstr "C’est bientôt vous ! Guettez votre nom après cette chanson."
+
+#, php-format
+msgid "You’re #%s in line. Your name goes up once the show is playing."
+msgstr "Vous êtes n° %s dans la file. Votre nom passera une fois le spectacle lancé."

@@ -1007,6 +1007,8 @@
 .mq-skin:not(#mq-0) .rr-names__done { text-align: center; }
 .mq-skin:not(#mq-0) .rr-names__preview { display: inline-block; margin: 8px 0; padding: 14px 22px; border-radius: 12px; background: #000; border: 2px solid #ffd45c; color: #ffd45c; font: 800 clamp(20px, 3.4vw, 30px)/1.2 var(--f-body); font-family: inherit; letter-spacing: .06em; }
 .mq-skin:not(#mq-0) .rr-names__place { font-weight: 800; color: #9fe0ff; font-size: 17px; }
+.mq-skin:not(#mq-0) .rr-names__place.is-now { color: #fde866; }
+.mq-skin:not(#mq-0) .rr-names__place.is-up { color: #a8f0b4; }
 .mq-skin:not(#mq-0) .rr-names__done .rr-btn { cursor: pointer; }
 .mq-skin:not(#mq-0) .rr-names__closed { padding: 14px; border-radius: 12px; background: rgba(0, 0, 0, .3); text-align: center; color: #e4f0ff; }
 @font-face { font-family: "Fredoka"; font-style: normal; font-weight: 500; font-display: swap; src: url(../core/assets/fonts/fredoka-latin-500-normal.woff2) format("woff2"); }

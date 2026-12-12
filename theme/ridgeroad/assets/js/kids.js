@@ -289,6 +289,7 @@
 						nb.querySelector('[data-rr-names-place]').textContent += ' ' + t('It goes up in %s (if lots of kids picked other shows, it may be one song later).').replace('%s', function () { return j.data.theme; });
 					}
 					buzzSetup(j.data);
+					watch(j.data);
 				} else {
 					nmsg.textContent = (j && j.data && j.data.message) || t('Something went wrong. Please try again.');
 				}
@@ -299,6 +300,38 @@
 				nmsg.textContent = t('We couldn’t reach the website. Please try again.');
 			});
 		});
+		/* The "you're #3 in line" line keeps itself up to date: up next, on the screen now, it went up */
+		var wT = null, wEnd = 0;
+		var watch = function (d) {
+			clearTimeout(wT);
+			if (!d || !d.id || !d.st) { return; }
+			wEnd = Date.now() + 90 * 60000;                   // stop asking after an hour and a half
+			var pl = nb.querySelector('[data-rr-names-place]');
+			var tick = function () {
+				if (Date.now() > wEnd || ndone.hidden) { return; }
+				if (document.hidden) { wT = setTimeout(tick, 15000); return; }
+				fetch(cfg.ajax + '?action=rr_name_status&id=' + d.id + '&st=' + encodeURIComponent(d.st) + '&_=' + Date.now(), { credentials: 'same-origin' })
+					.then(function (r) { return r.json(); }).then(function (j) {
+						var s = j && j.success && j.data, txt = '';
+						if (!s || s.state === 'gone') { return; }
+						if (s.state === 'shown') {
+							pl.textContent = t('Your name went up at %s! Thanks for coming to the show.').replace('%s', s.at);
+							pl.classList.add('is-up');
+							return;                                  // done: no more asking
+						}
+						if (s.state === 'now') { txt = t('Look at the screens now! Your name is going up in this break.'); }
+						else if (s.state === 'next') { txt = t('You’re up next! Watch for your name after this song.'); }
+						else if (s.state === 'off') { txt = t('You’re #%s in line. Your name goes up once the show is playing.').replace('%s', s.place); }
+						else if (s.live) { txt = s.place <= 1 ? t('You’re next! Watch our screens: your name goes up in a minute.') : t('You’re #%s in line. Watch our screens: your name goes up in a few minutes.').replace('%s', s.place); }
+						else if (s.songs > 1) { txt = s.place <= 1 ? t('You’re next! Watch for your name in about %s songs.').replace('%s', s.songs) : t('You’re #%1$s in line. Watch for your name in about %2$s songs.').replace('%1$s', s.place).replace('%2$s', s.songs); }
+						else { txt = s.place <= 1 ? t('You’re next! Watch for your name after this song.') : t('You’re #%s in line. Watch for your name after this song.').replace('%s', s.place); }
+						pl.textContent = txt;
+						pl.classList.toggle('is-now', s.state === 'now');
+						wT = setTimeout(tick, s.state === 'now' || s.state === 'next' ? 8000 : 20000);
+					}).catch(function () { wT = setTimeout(tick, 30000); });
+			};
+			wT = setTimeout(tick, 15000);
+		};
 		/* "Buzz me when my name is up" (only where this phone can get alerts) */
 		var bz = nb.querySelector('[data-rr-buzz]'), bzBtn = bz && bz.querySelector('[data-rr-buzz-btn]'), bzTxt = bz && bz.querySelector('[data-rr-buzz-text]'), bzFor = null;
 		var buzzSetup = function (d) {
@@ -324,6 +357,7 @@
 			});
 		}
 		nb.querySelector('[data-rr-names-again]').addEventListener('click', function () {
+			clearTimeout(wT);
 			ndone.hidden = true; nf.hidden = false; nf.reset(); preview(); if (pic) { pic.clear(); } nf.kid.focus();
 		});
 	}

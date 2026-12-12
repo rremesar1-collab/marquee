@@ -234,7 +234,7 @@ function ridgeroad_name_send() {
 		'numberposts' => 1,
 	) );
 	if ( $dup && ! $admin ) {
-		wp_send_json_success( array( 'place' => ridgeroad_name_place( $dup[0] ), 'text' => get_post_meta( $dup[0], '_rr_text', true ), 'again' => true, 'live' => (bool) apply_filters( 'ridgeroad_names_live', false ), 'songs' => ridgeroad_names_songs_left() ) );
+		wp_send_json_success( array( 'place' => ridgeroad_name_place( $dup[0] ), 'text' => get_post_meta( $dup[0], '_rr_text', true ), 'again' => true, 'live' => (bool) apply_filters( 'ridgeroad_names_live', false ), 'songs' => ridgeroad_names_songs_left(), 'id' => (int) $dup[0], 'st' => ridgeroad_name_status_token( $dup[0] ) ) );
 	}
 	if ( count( ridgeroad_name_queue( 40 ) ) >= 40 ) {
 		$fail( __( 'Lots of names right now! Please try again in a few minutes.', 'ridgeroad' ), 429 );
@@ -264,7 +264,48 @@ function ridgeroad_name_send() {
 	}
 	do_action( 'ridgeroad_name_added', $id, $text ); // Marquee: make the spoken version
 	$theme_name = ( $theme && function_exists( 'marquee_themes' ) && isset( marquee_themes()[ $theme ] ) ) ? marquee_themes()[ $theme ]['name'] : '';
-	wp_send_json_success( array( 'place' => ridgeroad_name_place( $id ), 'text' => $text, 'id' => $id, 'buzz' => ridgeroad_buzz_token( $id ), 'theme' => $theme_name, 'live' => (bool) apply_filters( 'ridgeroad_names_live', false ), 'songs' => ridgeroad_names_songs_left() ) );
+	wp_send_json_success( array( 'place' => ridgeroad_name_place( $id ), 'text' => $text, 'id' => $id, 'buzz' => ridgeroad_buzz_token( $id ), 'theme' => $theme_name, 'live' => (bool) apply_filters( 'ridgeroad_names_live', false ), 'songs' => ridgeroad_names_songs_left(), 'st' => ridgeroad_name_status_token( $id ) ) );
+}
+
+/* -------------------------------------------------------------------------
+ * Where a sent name is now, for the phone that sent it (the "you're #3 in line" line keeps itself up to date)
+ * ---------------------------------------------------------------------- */
+function ridgeroad_name_status_token( $id ) {
+	return substr( wp_hash( 'rr_name_status|' . (int) $id ), 0, 20 );
+}
+add_action( 'wp_ajax_rr_name_status', 'ridgeroad_name_status_ajax' );
+add_action( 'wp_ajax_nopriv_rr_name_status', 'ridgeroad_name_status_ajax' );
+function ridgeroad_name_status_ajax() {
+	nocache_headers();
+	header( 'X-Cache-Enabled: False' );
+	$id  = isset( $_GET['id'] ) ? (int) $_GET['id'] : 0; // phpcs:ignore
+	$tok = isset( $_GET['st'] ) ? sanitize_text_field( wp_unslash( $_GET['st'] ) ) : ''; // phpcs:ignore
+	if ( ! $id || 'rr_shoutout' !== get_post_type( $id ) || ! hash_equals( ridgeroad_name_status_token( $id ), $tok ) ) {
+		wp_send_json_success( array( 'state' => 'gone' ) ); // blocked or removed: the phone just stops asking
+	}
+	if ( 'publish' !== get_post_status( $id ) ) {
+		wp_send_json_success( array( 'state' => 'gone' ) );
+	}
+	$shown = (int) get_post_meta( $id, '_rr_shown', true );
+	if ( $shown ) {
+		wp_send_json_success( array( 'state' => 'shown', 'at' => wp_date( get_option( 'time_format' ) ?: 'g:i a', $shown ) ) );
+	}
+	$place = ridgeroad_name_place( $id );
+	$live  = (bool) apply_filters( 'ridgeroad_names_live', false );
+	$f     = get_option( 'ridgeroad_fpp' );
+	$f     = is_array( $f ) ? $f : array();
+	$play  = 'playing' === ( $f['status'] ?? '' );
+	$per   = ridgeroad_names_per_break();
+	$state = 'wait';
+	if ( ! ridgeroad_mod( 'names_on' ) || ridgeroad_names_paused() || ! $play ) {
+		$state = 'off';                                    // the show isn't playing (or names are paused) right now
+	} elseif ( ! $live && ! empty( $f['in_break'] ) && $place <= $per && (int) get_post_time( 'U', true, $id ) <= (int) ( $f['break_at'] ?? 0 ) ) {
+		$state = 'now';                                    // in the names break playing right now
+	} elseif ( ! $live && empty( $f['in_break'] ) && $place <= $per && ridgeroad_names_songs_left() <= 1 ) {
+		$state = 'next';                                   // in the next names break, after this song
+	}
+	$songs = $live ? 0 : ridgeroad_name_songs_ahead( $id );
+	wp_send_json_success( array( 'state' => $state, 'place' => $place, 'songs' => $songs, 'live' => $live ) );
 }
 
 /** Waiting names, oldest first (names older than 2 hours are skipped). */

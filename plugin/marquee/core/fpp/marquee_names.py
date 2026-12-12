@@ -42,7 +42,7 @@ import socket
 import threading
 import urllib.request
 
-VERSION = "3.18.11"
+VERSION = "3.18.12"
 HERE = os.path.dirname(os.path.abspath(__file__))
 # Where the settings file may be: next to this script, or wherever FPP's File Manager
 # put it (it files .json uploads under Uploads or Config, not Scripts).
@@ -1083,7 +1083,10 @@ def count_songs(st):
 def break_due(waiting):
     """Time for a names break after the current song? Every N songs, or sooner when a full break's worth is waiting."""
     every = int(S.get("every") or 1)
-    return every <= 1 or SONGS["played"] >= every - 1 or waiting >= int(S["max_names"])
+    # 3.18.12: "a full break's worth" is what one break holds (the website's "most names per break" too),
+    # so on a busy night the names go up after every song
+    full = min(int(S["max_names"]), int(S.get("per_break") or 6))
+    return every <= 1 or SONGS["played"] >= every - 1 or waiting >= max(1, full)
 
 
 def queue_break(names=None, start=False, now=False):
