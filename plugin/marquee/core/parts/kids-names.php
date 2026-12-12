@@ -28,6 +28,17 @@ $status = ridgeroad_status();
 			endforeach;
 			?>
 		</fieldset>
+		<?php if ( ridgeroad_mod( 'names_pick_pic' ) ) : ?>
+		<fieldset class="rr-names__pics">
+			<legend><?php esc_html_e( 'Pick a picture', 'ridgeroad' ); ?></legend>
+			<div class="rr-picks">
+				<label class="rr-pick"><input type="radio" name="pic" value="" checked><span><i class="rr-pick__none" aria-hidden="true"></i><b><?php esc_html_e( 'None', 'ridgeroad' ); ?></b></span></label>
+				<?php foreach ( ridgeroad_name_pics() as $rr_pk => $rr_p ) : ?>
+					<label class="rr-pick"><input type="radio" name="pic" value="<?php echo esc_attr( $rr_pk ); ?>"><span><?php echo ridgeroad_name_pic_svg( $rr_pk ); // phpcs:ignore ?><b><?php echo esc_html( $rr_p[0] ); ?></b></span></label>
+				<?php endforeach; ?>
+			</div>
+		</fieldset>
+		<?php endif; ?>
 		<?php if ( ridgeroad_mod( 'names_pick_color' ) ) : ?>
 		<fieldset class="rr-names__colors">
 			<legend><?php esc_html_e( 'Pick your color', 'ridgeroad' ); ?></legend>

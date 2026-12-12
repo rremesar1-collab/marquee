@@ -92,7 +92,7 @@ function marquee_get( $key = null ) {
 function marquee_theme_keys() {
 	return array(
 		'radio', 'listen_url', 'season_start', 'season_end', 'use_sunset', 'weeknight_start', 'weekend_start', 'weeknight_close', 'weekend_close', 'weekend_days',
-		'radar_station', 'cashapp_url', 'gb_show', 'names_on', 'names_pick_color', 'names_geo', 'names_geo_miles', 'kids_show', 'lab_on', 'coloring_on', 'games_on', 'songs_show', 'contest_on', 'app_auto_on', 'snow_amount',
+		'radar_station', 'cashapp_url', 'gb_show', 'names_on', 'names_pick_color', 'names_pick_pic', 'names_geo', 'names_geo_miles', 'kids_show', 'lab_on', 'coloring_on', 'games_on', 'songs_show', 'contest_on', 'app_auto_on', 'snow_amount',
 		'sp_show', 'sp_title', 'sp_intro', 'sp_ask', 'sp_color', 'sp_size', 'sponsors', 'facts_show', 'facts_style', 'facts_title', 'facts_tagline', 'facts_line', 'facts_photo', 'facts_hero', 'facts_did', 'facts_fav', 'facts', 'fav_past', 'gb_ts_site', 'gb_ts_secret', 'names_geo_unit', 'count_to', 'count_name', 'count_date', 'rf_viewer_url', 'rf_off_mode', 'rf_off_msg', 'facebook_url', 'instagram_url', 'youtube_url', 'tiktok_url', 'facebook_show', 'instagram_show', 'youtube_show', 'tiktok_show',
 	);
 }
@@ -471,6 +471,7 @@ function marquee_clean_screens( $rows ) {
 			'scale' => in_array( (int) ( $r['scale'] ?? 100 ), array( 60, 80, 100, 125, 150, 200 ), true ) ? (int) $r['scale'] : 100,
 			'speed' => $pick( 'speed', array( 'normal', 'slow', 'fast' ) ),
 			'bg'    => $pick( 'bg', array( 'show', 'black' ) ),
+			'pics'  => $pick( 'pics', array( 'on', 'off' ) ),
 		);
 	}
 	return $out;
@@ -521,6 +522,7 @@ function marquee_fpp_config() {
 				'scale' => (int) ( $r['scale'] ?? 100 ), // Bigger or smaller: percent of the size picked (script 3.17+)
 				'speed' => $r['speed'] ?? 'normal', // scrolling speed: slow, normal, fast
 				'bg'    => $r['bg'] ?? 'show',      // behind the name: show (the sequence shows around it) or black (script 3.18.10+)
+				'pics'  => $r['pics'] ?? 'on',      // the kids' little pictures with their names on this screen (script 3.18.14+)
 			);
 		}
 	}

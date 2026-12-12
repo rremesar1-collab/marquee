@@ -42,7 +42,7 @@ import socket
 import threading
 import urllib.request
 
-VERSION = "3.18.13"
+VERSION = "3.18.14"
 HERE = os.path.dirname(os.path.abspath(__file__))
 # Where the settings file may be: next to this script, or wherever FPP's File Manager
 # put it (it files .json uploads under Uploads or Config, not Scripts).
@@ -205,7 +205,8 @@ def clean_screens(rows):
                             "px": max(0, min(400, int(float(sc.get("px") or 0)))),
                             "scale": max(50, min(200, int(float(sc.get("scale") or 100)))),   # Text size fine-tune, percent (3.17+)
                             "speed": pick("speed", ("slow", "normal", "fast"), "normal"),
-                            "bg": pick("bg", ("show", "black"), "show")})      # Behind the name (3.18.10)
+                            "bg": pick("bg", ("show", "black"), "show"),      # Behind the name (3.18.10)
+                            "pics": pick("pics", ("on", "off"), "on")})       # kids' pictures with their names (3.18.14)
     return screens
 
 
@@ -1498,7 +1499,7 @@ def _run_flow(color):
             if HELD:
                 clear_pictures(names_only=True)
             S["show_for"] = max(2.0, name_secs - 0.3)
-            if show(item["text"], item_color(item, color)):
+            if show(item["text"], item_color(item, color), item):
                 log("showing:", item["text"])
                 _mark(rows, item, shown=True)
                 if not pic:
@@ -1648,11 +1649,11 @@ def picture(item):
         return None
 
 
-def fpp_put_image(host, model, data, timeout=4):
+def fpp_put_image(host, model, data, timeout=4, ctype="image/jpeg"):
     """Put a picture on an overlay model (FPP 10+ scales it to fit). Raises on an error."""
     q = urllib.parse.urlencode({"fmt": "image", "scale": "fit", "autoEnable": "Enabled", "stopEffect": "true"})
     req = urllib.request.Request(host.rstrip("/") + "/api/overlays/model/" + urllib.parse.quote(model) + "/data?" + q,
-                                 data=data, method="PUT", headers={"Content-Type": "image/jpeg"})
+                                 data=data, method="PUT", headers={"Content-Type": ctype})
     with urllib.request.urlopen(req, timeout=timeout) as r:
         return r.read().decode("utf-8", "replace")
 
@@ -1992,7 +1993,54 @@ def item_color(item, color):
     return c.upper() if re.match(r"^#[0-9A-Fa-f]{6}$", c) else color
 
 
-def show(text, color):
+CARDS = {}   # (name id, width, height) -> the name card PNG from the website (None = couldn't get one)
+
+
+def card(item, w, h, timeout=6):
+    """3.18.14: the kid's name card for one screen size - their message with the little picture they picked,
+    drawn by the website to fit (picture on top for square and tall screens, on both sides for wide ones)."""
+    if not item or not item.get("pic") or not item.get("id"):
+        return None
+    k = (item["id"], int(w), int(h))
+    if k in CARDS:
+        return CARDS[k]
+    url = str(S["site"]).rstrip("/") + "/wp-admin/admin-ajax.php?" + urllib.parse.urlencode(
+        {"action": "rr_name_card", "key": str(S["key"]), "id": item["id"], "w": int(w), "h": int(h)})
+    data = None
+    try:
+        req = urllib.request.Request(url, headers={"User-Agent": UA, "Accept": "image/png"})
+        with urllib.request.urlopen(req, timeout=timeout) as r:
+            data = r.read(2_000_000)
+        if data[:8] != b"\x89PNG\r\n\x1a\n":
+            data = None
+    except Exception as e:
+        log("could not get the picture card for", item.get("text"), "-", e)
+    CARDS[k] = data
+    if len(CARDS) > 120:
+        CARDS.pop(next(iter(CARDS)))
+    return data
+
+
+def card_ok(sc, h):
+    """Kids' pictures go on this screen: turned on for it, tall enough to read, and FPP 10+ for pictures."""
+    return sc.get("pics", "on") != "off" and h >= 16 and not NOPIC.get(sc["fpp"])
+
+
+def prefetch_cards(names):
+    """Fetch the name cards for the waiting names ahead of time, so a picture never makes a name late."""
+    for item in (names or [])[:12]:
+        if not item.get("pic"):
+            continue
+        for sc in S["screens"]:
+            try:
+                w, h, _ = screen_info(sc)
+            except Exception:
+                continue
+            if card_ok(sc, h):
+                card(item, w, h)
+
+
+def show(text, color, item=None):
     """Put one name up on every screen at the same time; returns how many screens took it.
     A screen whose FPP doesn't answer is skipped for a minute, so one switched-off TV never
     holds up the names (or the voice) on the others."""
@@ -2004,6 +2052,22 @@ def show(text, color):
             return
         try:
             w, h, font = screen_info(sc)
+            key = (sc["fpp"], sc["model"])
+            # 3.18.14: a name with a picture goes up as its card (made ahead of time; a short wait at most)
+            if item and item.get("pic") and card_ok(sc, h):
+                data = card(item, w, h, timeout=1.5)
+                if data:
+                    try:
+                        fpp_put_image(sc["fpp"], sc["model"], data, ctype="image/png")
+                        HELD.discard(key)
+                        PIC_ON.add(key)
+                        results.append(sc["name"])
+                        DEAD.pop(sc["fpp"], None)
+                        return
+                    except urllib.error.HTTPError as e:
+                        if e.code in (400, 404, 405, 501):
+                            NOPIC[sc["fpp"]] = True
+                            log("pictures can't go on", sc["name"], "(", sc["fpp"], "): it needs FPP 10 or newer - showing names only there")
             room = turn_room()
             size, pos, pps, txt, need = text_plan(text, w, h, sc, room)
             dur = need if pps else (min(float(S["show_for"]), room) if room else float(S["show_for"]))
@@ -2011,7 +2075,6 @@ def show(text, color):
             # can't show through around the letters (with a sequence playing, see-through text can flicker)
             black = sc.get("bg") == "black"
             args = [sc["model"], "Enabled" if black else "Transparent", "Text", color, font, size, "true", pos, pps, round(dur, 2), txt]
-            key = (sc["fpp"], sc["model"])
             fpp_command(sc["fpp"], "Overlay Model Effect", args, timeout=2)
             if key in PIC_ON:
                 # The picture is still up and the overlay stays on: the name replaces it straight away,
@@ -2062,6 +2125,8 @@ def bg_pull(done, st):
             d = pull(done, st) or {}
             if d.get("names") and not live():
                 prefetch(d["names"])
+            if d.get("names"):
+                prefetch_cards(d["names"])          # 3.18.14: the kids' picture cards
             BG["result"] = d
         except Exception as e:
             BG["error"] = e
@@ -2325,14 +2390,14 @@ def _show_turns(names, slots, color, rows):
                     clear_pictures()
                 if show_picture(item):
                     log("showing the picture of:", item["text"])
-                elif show(item["text"], item_color(item, color)):
+                elif show(item["text"], item_color(item, color), item):
                     log("showing:", item["text"])
                 else:
                     continue
             else:
                 if HELD:
                     clear_pictures(names_only=True)
-                if not show(item["text"], item_color(item, color)):
+                if not show(item["text"], item_color(item, color), item):
                     log("no screen took", item["text"], "- it will wait for the next break")
                     rows.setdefault(item.get("id"), {}).setdefault("voice", "no screen took it")
                     continue
@@ -2359,7 +2424,7 @@ def _show_turns(names, slots, color, rows):
                 clear_pictures()                         # the last name or picture comes down first
             if show_picture(item):
                 log("showing the picture of:", item["text"])
-            elif show(item["text"], item_color(item, color)):              # no screen took the picture (an older FPP): the name now instead
+            elif show(item["text"], item_color(item, color), item):              # no screen took the picture (an older FPP): the name now instead
                 log("showing:", item["text"])
             else:
                 continue
@@ -2386,7 +2451,7 @@ def _show_turns(names, slots, color, rows):
             continue
         if HELD:
             clear_pictures(names_only=True)              # a name we kept on over a picture comes down first
-        if show(item["text"], item_color(item, color)):
+        if show(item["text"], item_color(item, color), item):
             log("showing:", item["text"])
             _mark(rows, item, shown=True)
             try:
@@ -2458,7 +2523,7 @@ def show_live(names, color):
             if picture(item) and show_picture(item):
                 log("showing the picture of (during the song):", item["text"])
                 time.sleep(S["show_for"])
-            if show(item["text"], item_color(item, color)):              # straight over the picture, no flicker
+            if show(item["text"], item_color(item, color), item):              # straight over the picture, no flicker
                 log("showing (during the song):", item["text"])
                 done.append(item["id"])
                 time.sleep(S["show_for"] + 1.0)

@@ -576,6 +576,7 @@ marquee_geo_row( $s );
 										'scale' => array( __( 'Bigger or smaller', 'marquee' ), array( '100' => __( 'As picked', 'marquee' ), '60' => __( 'Smaller', 'marquee' ), '80' => __( 'A little smaller', 'marquee' ), '125' => __( 'A little bigger', 'marquee' ), '150' => __( 'Bigger', 'marquee' ), '200' => __( 'Biggest', 'marquee' ) ) ),
 										'speed' => array( __( 'Scroll speed', 'marquee' ), array( 'normal' => __( 'Normal', 'marquee' ), 'slow' => __( 'Slow', 'marquee' ), 'fast' => __( 'Fast', 'marquee' ) ) ),
 										'bg'    => array( __( 'Behind the name', 'marquee' ), array( 'show' => __( 'Your sequence', 'marquee' ), 'black' => __( 'Black', 'marquee' ) ) ),
+										'pics'  => array( __( 'Kids’ pictures', 'marquee' ), array( 'on' => __( 'Show them', 'marquee' ), 'off' => __( 'Name only', 'marquee' ) ) ),
 									);
 									foreach ( $look as $k => $l ) :
 										$cur_v = isset( $r[ $k ] ) ? (string) $r[ $k ] : (string) key( $l[1] );
@@ -762,6 +763,7 @@ marquee_geo_row( $s );
 
 <div class="mq-sub" data-sub="extras" role="tabpanel">
 					<?php marquee_field( 'names_color' ); ?>
+					<?php marquee_field( 'names_pick_pic' ); ?>
 					<?php marquee_field( 'names_pick_color' ); ?>
 					<?php
 					$msg_std = function_exists( 'ridgeroad_name_greetings_std' ) ? array_values( ridgeroad_name_greetings_std() ) : array();

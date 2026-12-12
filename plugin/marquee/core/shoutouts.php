@@ -255,6 +255,11 @@ function ridgeroad_name_send() {
 		update_post_meta( $id, '_rr_color', ridgeroad_name_colors()[ $pick ][1] );
 		ridgeroad_stat_add( 'name_color' );
 	}
+	// the little picture the kid picked to go with their name
+	$pk = isset( $_POST['pic'] ) ? sanitize_key( wp_unslash( $_POST['pic'] ) ) : '';
+	if ( ridgeroad_mod( 'names_pick_pic' ) && isset( ridgeroad_name_pics()[ $pk ] ) ) {
+		update_post_meta( $id, '_rr_pic', $pk );
+	}
 	// themed sequences (Marquee): the theme the kid picked, '' = the classic break
 	$theme = apply_filters( 'ridgeroad_name_theme', '', isset( $_POST['theme'] ) ? sanitize_title( wp_unslash( $_POST['theme'] ) ) : '' );
 	if ( $theme ) {
@@ -420,6 +425,10 @@ function ridgeroad_names_pull() {
 			if ( preg_match( '/^#[0-9A-F]{6}$/i', $pc ) ) {
 				$item['color'] = strtoupper( $pc );  // names script 3.18.13+ shows the name in the kid's color
 			}
+			$pp = (string) get_post_meta( $p->ID, '_rr_pic', true );
+			if ( $pp && isset( ridgeroad_name_pics()[ $pp ] ) && function_exists( 'imagettftext' ) ) {
+				$item['pic'] = $pp;                    // names script 3.18.14+ shows the name card (picture + name)
+			}
 			$item = apply_filters( 'ridgeroad_names_pull_item', $item, $p, $i );
 			if ( $item ) {
 				$out[] = $item;
@@ -549,3 +558,200 @@ add_action( 'admin_notices', function () {
 		function_exists( 'marquee_get' ) ? esc_html__( 'Add words to block in Marquee → Settings → Names in Lights → Messages & pictures.', 'ridgeroad' ) : esc_html__( 'Add words to block in Appearance → Customize → Show Website → Kids’ Corner.', 'ridgeroad' )
 	);
 } );
+
+/* -------------------------------------------------------------------------
+ * Pictures kids can pick to go with their name (little pixel pictures, drawn in lights)
+ * ---------------------------------------------------------------------- */
+function ridgeroad_name_pics() {
+	// 9 x 9 pixels each: Y gold, G green, R red, W white, O orange, B brown, P pink, . = off
+	return array(
+		'star'    => array( __( 'Star', 'ridgeroad' ), array( '....Y....', '...YYY...', 'YYYYYYYYY', '.YYYYYYY.', '..YYYYY..', '..YYYYY..', '.YYY.YYY.', '.YY...YY.', 'Y.......Y' ) ),
+		'tree'    => array( __( 'Tree', 'ridgeroad' ), array( '....Y....', '...GGG...', '..GRGGG..', '...GGG...', '..GGGRG..', '.GRGGGGG.', 'GGGGGRGGG', '....B....', '...BBB...' ) ),
+		'present' => array( __( 'Present', 'ridgeroad' ), array( '..Y...Y..', '...Y.Y...', 'RRRRYRRRR', 'RRRRYRRRR', 'YYYYYYYYY', 'RRRRYRRRR', 'RRRRYRRRR', 'RRRRYRRRR', 'RRRRYRRRR' ) ),
+		'snowman' => array( __( 'Snowman', 'ridgeroad' ), array( '...WWW...', '..W.W.W..', '..WWOWW..', '...WWW...', '..RRRRR..', '.WWWWWWW.', 'WWWW.WWWW', 'WWWWWWWWW', '.WWWWWWW.' ) ),
+		'bell'    => array( __( 'Bell', 'ridgeroad' ), array( '..RR.RR..', '...RRR...', '...YYY...', '..YYYYY..', '..YYYYY..', '.YYYYYYY.', 'YYYYYYYYY', 'YYYYYYYYY', '....Y....' ) ),
+		'heart'   => array( __( 'Heart', 'ridgeroad' ), array( '.PP...PP.', 'PPPP.PPPP', 'PPPPPPPPP', 'PPPPPPPPP', '.PPPPPPP.', '..PPPPP..', '...PPP...', '....P....', '.........' ) ),
+	);
+}
+
+function ridgeroad_name_pic_rgb( $ch ) {
+	$m = array( 'Y' => array( 255, 200, 40 ), 'G' => array( 30, 210, 70 ), 'R' => array( 255, 40, 40 ), 'W' => array( 255, 255, 255 ), 'O' => array( 255, 140, 20 ), 'B' => array( 150, 90, 40 ), 'P' => array( 255, 80, 180 ) );
+	return $m[ $ch ] ?? null;
+}
+
+/* The picture as a small SVG, for the form's picker (the same pixels as on the screens). */
+function ridgeroad_name_pic_svg( $slug ) {
+	$p = ridgeroad_name_pics()[ $slug ][1] ?? null;
+	if ( ! $p ) {
+		return '';
+	}
+	$out = '<svg viewBox="0 0 9 9" width="36" height="36" aria-hidden="true" shape-rendering="crispEdges">';
+	foreach ( $p as $y => $row ) {
+		foreach ( str_split( $row ) as $x => $ch ) {
+			$c = ridgeroad_name_pic_rgb( $ch );
+			if ( $c ) {
+				$out .= sprintf( '<rect x="%d" y="%d" width="1" height="1" fill="rgb(%d,%d,%d)"/>', $x, $y, $c[0], $c[1], $c[2] );
+			}
+		}
+	}
+	return $out . '</svg>';
+}
+
+/* The name card: the kid's message and picture, laid out for one screen's size, as a PNG.
+   The FPP puts it up on that screen (names script 3.18.14+). Square and tall screens get the picture
+   on top; wide ones get it on both sides of the name. */
+add_action( 'wp_ajax_rr_name_card', 'ridgeroad_name_card' );
+add_action( 'wp_ajax_nopriv_rr_name_card', 'ridgeroad_name_card' );
+function ridgeroad_name_card() {
+	nocache_headers();
+	$key = isset( $_GET['key'] ) ? sanitize_text_field( wp_unslash( $_GET['key'] ) ) : ''; // phpcs:ignore
+	$id  = isset( $_GET['id'] ) ? (int) $_GET['id'] : 0; // phpcs:ignore
+	$w   = isset( $_GET['w'] ) ? (int) $_GET['w'] : 0; // phpcs:ignore
+	$h   = isset( $_GET['h'] ) ? (int) $_GET['h'] : 0; // phpcs:ignore
+	if ( ! hash_equals( ridgeroad_names_key(), $key ) || ! $id || 'rr_shoutout' !== get_post_type( $id ) ) {
+		status_header( 403 );
+		exit;
+	}
+	$pic = (string) get_post_meta( $id, '_rr_pic', true );
+	if ( ! function_exists( 'imagettftext' ) || ! isset( ridgeroad_name_pics()[ $pic ] ) || $w < 8 || $h < 8 ) {
+		status_header( 404 );
+		exit;
+	}
+	// big screens (TVs) are drawn at up to 1280 wide and scaled up by the FPP
+	$k = min( 1, 1280 / $w, 720 / $h );
+	$w = max( 8, (int) round( $w * $k ) );
+	$h = max( 8, (int) round( $h * $k ) );
+	$png = ridgeroad_name_card_png( (string) get_post_meta( $id, '_rr_text', true ), $pic, (string) get_post_meta( $id, '_rr_color', true ), $w, $h, get_the_title( $id ) );
+	if ( ! $png ) {
+		status_header( 404 );
+		exit;
+	}
+	header( 'Content-Type: image/png' );
+	header( 'Content-Length: ' . strlen( $png ) );
+	echo $png; // phpcs:ignore
+	exit;
+}
+
+function ridgeroad_name_card_png( $text, $pic, $color, $w, $h, $name = '' ) {
+	$font = __DIR__ . '/assets/fonts/fredoka-700.ttf';
+	if ( ! file_exists( $font ) ) {
+		$font = dirname( __DIR__ ) . '/assets/fonts/fredoka-700.ttf';   // the theme's copy
+	}
+	$grid = ridgeroad_name_pics()[ $pic ][1] ?? null;
+	if ( ! $grid || ! file_exists( $font ) ) {
+		return '';
+	}
+	$color = preg_match( '/^#[0-9A-F]{6}$/i', $color ) ? $color : (string) ridgeroad_mod( 'names_color' );
+	$color = preg_match( '/^#[0-9A-F]{6}$/i', $color ) ? $color : '#FFD45C';
+	$im = imagecreatetruecolor( $w, $h );
+	imagefill( $im, 0, 0, imagecolorallocate( $im, 0, 0, 0 ) );
+	$tc   = imagecolorallocate( $im, hexdec( substr( $color, 1, 2 ) ), hexdec( substr( $color, 3, 2 ) ), hexdec( substr( $color, 5, 2 ) ) );
+	$pad  = max( 1, (int) round( min( $w, $h ) * 0.04 ) );
+	$wide = $w >= 1.8 * $h;
+	$text = strtoupper( $text );
+	// small screens: when the whole message would come out too small to read, just the name, big
+	$small = function ( $fit ) {
+		return $fit[0] < 10;
+	};
+	if ( $wide ) {                                     // picture, name, picture
+		$cell = max( 1, (int) floor( ( $h - 2 * $pad ) * 0.8 / 9 ) );
+		$ps   = $cell * 9;
+		$gap  = max( 1, (int) round( $ps * 0.25 ) );
+		$ty   = (int) floor( ( $h - $ps ) / 2 );
+		ridgeroad_name_card_pic( $im, $grid, $cell, $pad, $ty );
+		ridgeroad_name_card_pic( $im, $grid, $cell, $w - $pad - $ps, $ty );
+		$box = array( $pad + $ps + $gap, $pad, $w - 2 * ( $pad + $ps + $gap ), $h - 2 * $pad );
+		$fit = ridgeroad_name_card_fit( $font, $text, $box[2], $box[3] );
+		if ( $small( $fit ) && '' !== $name ) {
+			$fit = ridgeroad_name_card_fit( $font, strtoupper( $name ), $box[2], $box[3] );
+		}
+		ridgeroad_name_card_draw( $im, $font, $tc, $fit, $box[0], $box[2], $box[1] + ( $box[3] - $fit[2] ) / 2, $w < 200 );
+	} else {                                           // picture on top, name under it, the two centered together
+		$cell = max( 1, (int) floor( min( ( $h - 2 * $pad ) * 0.4, ( $w - 2 * $pad ) * 0.6 ) / 9 ) );
+		$ps   = $cell * 9;
+		$gap  = max( 1, (int) round( $ps * 0.15 ) );
+		$tw   = $w - 2 * $pad;
+		$fit  = ridgeroad_name_card_fit( $font, $text, $tw, $h - 2 * $pad - $ps - $gap );
+		if ( $small( $fit ) && '' !== $name ) {
+			$fit = ridgeroad_name_card_fit( $font, strtoupper( $name ), $tw, $h - 2 * $pad - $ps - $gap );
+		}
+		$top = (int) max( $pad, floor( ( $h - $ps - $gap - $fit[2] ) / 2 ) );
+		ridgeroad_name_card_pic( $im, $grid, $cell, (int) floor( ( $w - $ps ) / 2 ), $top );
+		ridgeroad_name_card_draw( $im, $font, $tc, $fit, $pad, $tw, $top + $ps + $gap, $w < 200 );
+	}
+	ob_start();
+	imagepng( $im );
+	imagedestroy( $im );
+	return ob_get_clean();
+}
+
+function ridgeroad_name_card_pic( $im, $grid, $cell, $x0, $y0 ) {
+	foreach ( $grid as $y => $row ) {
+		foreach ( str_split( $row ) as $x => $ch ) {
+			$c = ridgeroad_name_pic_rgb( $ch );
+			if ( $c ) {
+				imagefilledrectangle( $im, $x0 + $x * $cell, $y0 + $y * $cell, $x0 + ( $x + 1 ) * $cell - 1, $y0 + ( $y + 1 ) * $cell - 1, imagecolorallocate( $im, $c[0], $c[1], $c[2] ) );
+			}
+		}
+	}
+}
+
+/* The message, as big as it fits in the box, on 1 to 3 lines: array( size, lines, block height ). */
+function ridgeroad_name_card_fit( $font, $text, $bw, $bh ) {
+	if ( $bw < 4 || $bh < 4 ) {
+		return array( 0, array(), 0 );
+	}
+	$words = preg_split( '/\s+/', trim( $text ) );
+	$best  = array( 0, array( $text ) );
+	for ( $n = 1; $n <= min( 3, count( $words ) ); $n++ ) {
+		$lines = ridgeroad_name_card_wrap( $words, $n );
+		$size  = $bh / ( $n * 1.15 );                 // as tall as the lines allow...
+		foreach ( $lines as $ln ) {                    // ...and as wide as the longest line allows
+			$b    = imagettfbbox( 100, 0, $font, $ln );
+			$size = min( $size, 100 * $bw / max( 1, abs( $b[2] - $b[0] ) ) );
+		}
+		if ( $size > $best[0] * 1.08 ) {               // more lines only if the letters get clearly bigger
+			$best = array( $size, $lines );
+		}
+	}
+	$size = max( 4, floor( $best[0] * 0.96 ) );
+	return array( $size, $best[1], $size * 1.15 * count( $best[1] ) );
+}
+
+function ridgeroad_name_card_draw( $im, $font, $color, $fit, $bx, $bw, $y, $crisp ) {
+	list( $size, $lines ) = $fit;
+	if ( ! $size ) {
+		return;
+	}
+	$lh = $size * 1.15;
+	$c  = $crisp ? -$color : $color;                   // small matrices: no soft edges (dim pixels look muddy on LEDs)
+	foreach ( $lines as $ln ) {
+		$b  = imagettfbbox( $size, 0, $font, $ln );
+		$tw = abs( $b[2] - $b[0] );
+		imagettftext( $im, $size, 0, (int) round( $bx + ( $bw - $tw ) / 2 - $b[0] ), (int) round( $y + ( $lh + $size * 0.72 ) / 2 ), $c, $font, $ln );
+		$y += $lh;
+	}
+}
+
+/* Split the words into n lines of about the same length. */
+function ridgeroad_name_card_wrap( $words, $n ) {
+	if ( $n <= 1 ) {
+		return array( implode( ' ', $words ) );
+	}
+	$total = strlen( implode( ' ', $words ) );
+	$goal  = $total / $n;
+	$out   = array();
+	$cur   = '';
+	foreach ( $words as $i => $wd ) {
+		$try = '' === $cur ? $wd : $cur . ' ' . $wd;
+		$left = count( $words ) - $i;
+		if ( '' !== $cur && strlen( $try ) > $goal * 1.15 && count( $out ) < $n - 1 ) {
+			$out[] = $cur;
+			$cur   = $wd;
+		} else {
+			$cur = $try;
+		}
+	}
+	$out[] = $cur;
+	return $out;
+}

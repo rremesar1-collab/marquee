@@ -980,6 +980,17 @@
 .mq-skin:not(#mq-0) .rr-names { max-width: 680px; }
 .mq-skin:not(#mq-0) .rr-names .rr-field input { padding: 12px 14px; border-radius: 10px; border: 1px solid rgba(247, 201, 90, .6); background: rgba(0, 12, 30, .7); color: #fff; font: 800 20px var(--f-body); font-family: inherit; letter-spacing: .04em; }
 .mq-skin:not(#mq-0) .rr-names__greet { margin: 4px 0 14px; padding: 0; border: 0; display: grid; gap: 8px; }
+.mq-skin:not(#mq-0) .rr-names__pics { margin: 0 0 14px; padding: 0; border: 0; }
+.mq-skin:not(#mq-0) .rr-names__pics legend { margin-bottom: 8px; font-weight: 800; font-size: 14px; color: #e4f0ff; }
+.mq-skin:not(#mq-0) .rr-picks { display: grid; grid-template-columns: repeat(7, minmax(0, 1fr)); gap: 6px; max-width: 460px; }
+.mq-skin:not(#mq-0) .rr-pick { position: relative; cursor: pointer; }
+.mq-skin:not(#mq-0) .rr-pick input { position: absolute; opacity: 0; inset: 0; margin: 0; cursor: pointer; }
+.mq-skin:not(#mq-0) .rr-pick span { display: flex; flex-direction: column; align-items: center; gap: 4px; padding: 6px 2px; border-radius: 10px; background: #000; border: 2px solid rgba(150, 190, 255, .3); font-size: 11px; font-weight: 800; color: #cfe0ff; }
+.mq-skin:not(#mq-0) .rr-pick svg, .rr-pick__none { width: min(36px, 8vw); height: min(36px, 8vw); }
+.mq-skin:not(#mq-0) .rr-pick__none { display: block; border: 2px dashed rgba(207, 224, 255, .5); border-radius: 6px; box-sizing: border-box; }
+@media (max-width: 480px) { .mq-skin:not(#mq-0) .rr-picks { grid-template-columns: repeat(4, minmax(0, 1fr)); } .mq-skin:not(#mq-0) .rr-pick svg, .mq-skin:not(#mq-0) .rr-pick__none { width: 40px; height: 40px; } }
+.mq-skin:not(#mq-0) .rr-pick input:checked + span { border-color: #fde866; color: #fff; background: #0b1a33; }
+.mq-skin:not(#mq-0) .rr-pick input:focus-visible + span { outline: 3px solid #fde866; outline-offset: 2px; }
 .mq-skin:not(#mq-0) .rr-names__colors { margin: 0 0 14px; padding: 0; border: 0; }
 .mq-skin:not(#mq-0) .rr-names__colors legend { margin-bottom: 8px; font-weight: 800; font-size: 14px; color: #e4f0ff; }
 .mq-skin:not(#mq-0) .rr-dots { display: grid; grid-template-columns: repeat(7, minmax(0, 1fr)); gap: 6px; max-width: 420px; }

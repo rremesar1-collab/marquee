@@ -3974,3 +3974,18 @@ msgstr "Les enfants choisissent la couleur de leur nom (rouge, vert, bleu, viole
 
 msgid "Otherwise every name uses the color above."
 msgstr "Sinon, tous les noms utilisent la couleur ci-dessus."
+
+msgid "Pick a picture"
+msgstr "Choisissez une image"
+
+msgid "None"
+msgstr "Aucune"
+
+msgid "Bell"
+msgstr "Cloche"
+
+msgid "Kids pick a little picture to go with their name (star, tree, present, snowman, bell or heart)"
+msgstr "Les enfants choisissent une petite image avec leur nom (étoile, sapin, cadeau, bonhomme de neige, cloche ou cœur)"
+
+msgid "The picture goes up on your screens with the name. Needs the FPP plugin 3.18.14 or newer."
+msgstr "L’image s’affiche sur vos écrans avec le nom. Nécessite le plugin FPP 3.18.14 ou plus récent."

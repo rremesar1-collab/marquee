@@ -5781,3 +5781,9 @@ msgstr "Si la lista de tu show tiene una secuencia que pide a la gente mandar su
 
 msgid "— None —"
 msgstr "— Ninguna —"
+
+msgid "Show them"
+msgstr "Mostrarlos"
+
+msgid "Name only"
+msgstr "Solo el nombre"

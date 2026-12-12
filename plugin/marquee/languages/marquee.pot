@@ -7249,3 +7249,9 @@ msgstr ""
 
 msgid "— None —"
 msgstr ""
+
+msgid "Show them"
+msgstr ""
+
+msgid "Name only"
+msgstr ""

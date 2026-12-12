@@ -5015,3 +5015,18 @@ msgstr ""
 
 msgid "Otherwise every name uses the color above."
 msgstr ""
+
+msgid "Pick a picture"
+msgstr ""
+
+msgid "None"
+msgstr ""
+
+msgid "Bell"
+msgstr ""
+
+msgid "Kids pick a little picture to go with their name (star, tree, present, snowman, bell or heart)"
+msgstr ""
+
+msgid "The picture goes up on your screens with the name. Needs the FPP plugin 3.18.14 or newer."
+msgstr ""

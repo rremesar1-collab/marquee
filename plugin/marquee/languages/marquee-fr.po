@@ -5781,3 +5781,9 @@ msgstr "Si la playlist de votre spectacle contient une séquence qui invite les 
 
 msgid "— None —"
 msgstr "— Aucune —"
+
+msgid "Show them"
+msgstr "Les afficher"
+
+msgid "Name only"
+msgstr "Le nom seulement"
