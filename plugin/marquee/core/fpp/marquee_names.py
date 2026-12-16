@@ -42,7 +42,7 @@ import socket
 import threading
 import urllib.request
 
-VERSION = "3.18.15"
+VERSION = "3.18.16"
 HERE = os.path.dirname(os.path.abspath(__file__))
 # Where the settings file may be: next to this script, or wherever FPP's File Manager
 # put it (it files .json uploads under Uploads or Config, not Scripts).
@@ -1137,14 +1137,17 @@ def end_break(st):
     """3.18.4: the show just stopped. At the end of the night, with names still waiting, play the names break
     one last time for them (they won't be around for the next show). Stopping the show early to fix
     something doesn't count. 3.18.15: the end of the night is near the closing time in Show Hours, or FPP's
-    scheduler ending the show by itself (a graceful stop), even when a static playlist starts right after."""
+    scheduler ending the show by itself (a graceful stop), even when a static playlist starts right after.
+    3.18.16: shows that run several times a night get it each time the schedule ends one (at most once an hour)."""
     if not S.get("end_break") or live():
         return
     end = int(S.get("show_end") or 0)
     near = bool(end) and abs(time.time() - end) <= END_BREAK_NEAR
     graceful = time.time() - LAST.get("graceful_t", 0) < 900
-    key = end if near else time.strftime("%Y-%m-%d")
-    if LAST.get("end_break_for") == key:          # once a night
+    # once a night at closing time; 3.18.16: once each time FPP's schedule ends the show, for shows that
+    # run several times a night (a 40-minute show every hour, with a static playlist in between)
+    key = end if near else "g" + time.strftime("%Y-%m-%d %H")
+    if LAST.get("end_break_for") == key:
         return
     try:
         data = pull([], st) or {}
