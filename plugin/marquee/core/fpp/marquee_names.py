@@ -42,7 +42,7 @@ import socket
 import threading
 import urllib.request
 
-VERSION = "3.18.14"
+VERSION = "3.18.15"
 HERE = os.path.dirname(os.path.abspath(__file__))
 # Where the settings file may be: next to this script, or wherever FPP's File Manager
 # put it (it files .json uploads under Uploads or Config, not Scripts).
@@ -1134,15 +1134,17 @@ END_BREAK_NEAR = 20 * 60     # the show stopping this close to its closing time 
 
 
 def end_break(st):
-    """3.18.4: the show just stopped. Near tonight's closing time, with names still waiting, play the names
-    break one last time for them (they won't be around for the next show). Stopping the show early to fix
-    something doesn't count."""
+    """3.18.4: the show just stopped. At the end of the night, with names still waiting, play the names break
+    one last time for them (they won't be around for the next show). Stopping the show early to fix
+    something doesn't count. 3.18.15: the end of the night is near the closing time in Show Hours, or FPP's
+    scheduler ending the show by itself (a graceful stop), even when a static playlist starts right after."""
     if not S.get("end_break") or live():
         return
     end = int(S.get("show_end") or 0)
-    if not end or abs(time.time() - end) > END_BREAK_NEAR:
-        return
-    if LAST.get("end_break_for") == end:          # once a night
+    near = bool(end) and abs(time.time() - end) <= END_BREAK_NEAR
+    graceful = time.time() - LAST.get("graceful_t", 0) < 900
+    key = end if near else time.strftime("%Y-%m-%d")
+    if LAST.get("end_break_for") == key:          # once a night
         return
     try:
         data = pull([], st) or {}
@@ -1152,10 +1154,17 @@ def end_break(st):
     names = data.get("names") or []
     if not names:
         return
-    LAST["end_break_for"] = end
+    if not (near or graceful):
+        log("the show stopped with %d name(s) waiting, but it's not near closing time in your Show Hours (%s) "
+            "and FPP's schedule didn't end it, so no last names break" %
+            (len(names), time.strftime("%I:%M %p", time.localtime(end)).lstrip("0") if end else "not set"))
+        return
+    LAST["end_break_for"] = key
     try:
-        pl = queue_break(names, start=True)
-        log("the show ended with %d name(s) still waiting - one last names break: '%s'" % (len(names), pl))
+        other = status_name(st) == "playing"        # a static playlist started: pause it for the names, then it goes on
+        pl = queue_break(names, now=True) if other else queue_break(names, start=True)
+        log("the show ended with %d name(s) still waiting - one last names break: '%s'%s"
+            % (len(names), pl, (" ('%s' picks up after)" % playlist_name(st)) if other else ""))
     except Exception as e:
         log("show ended with names waiting, but the last names break could not start:", e)
 
@@ -2959,9 +2968,21 @@ def main():
                 res = None
             if status_name(st) == "playing" and names_allowed(st):
                 LAST["show_t"] = time.time()             # 3.18.4: the show is on (for the last names break when it stops)
+            stopping = status_name(st).startswith("stopping")
+            if stopping and LAST.get("show_t"):
+                # 3.18.15: FPP's scheduler is ending the show after this song: wait for the real end
+                LAST["show_t"] = time.time()
+                LAST["graceful_t"] = time.time()
+            elif status_name(st) == "playing" and not names_allowed(st) and LAST.get("show_t") \
+                    and time.time() - LAST["show_t"] < 30 and time.time() - LAST.get("graceful_t", 0) < 900 \
+                    and not in_break(st):
+                LAST["show_t"] = 0                       # 3.18.15: the show ended and another playlist (static) started
+                if BG["thread"] is not None:
+                    BG["thread"].join(5)
+                end_break(st)
             if status_name(st) != "playing":
                 queued = QUEUED['on'] = False
-                if LAST.get("show_t") and time.time() - LAST["show_t"] < 30:
+                if LAST.get("show_t") and time.time() - LAST["show_t"] < 30 and not stopping:
                     LAST["show_t"] = 0
                     if BG["thread"] is not None:
                         BG["thread"].join(5)
