@@ -42,7 +42,7 @@ import socket
 import threading
 import urllib.request
 
-VERSION = "3.18.16"
+VERSION = "3.18.17"
 HERE = os.path.dirname(os.path.abspath(__file__))
 # Where the settings file may be: next to this script, or wherever FPP's File Manager
 # put it (it files .json uploads under Uploads or Config, not Scripts).
@@ -1163,6 +1163,8 @@ def end_break(st):
             (len(names), time.strftime("%I:%M %p", time.localtime(end)).lstrip("0") if end else "not set"))
         return
     LAST["end_break_for"] = key
+    LAST["end_more_t"] = time.time()                # 3.18.17: more names than one break holds get more breaks
+    LAST["end_rounds"] = 1
     try:
         other = status_name(st) == "playing"        # a static playlist started: pause it for the names, then it goes on
         pl = queue_break(names, now=True) if other else queue_break(names, start=True)
@@ -1170,6 +1172,36 @@ def end_break(st):
             % (len(names), pl, (" ('%s' picks up after)" % playlist_name(st)) if other else ""))
     except Exception as e:
         log("show ended with names waiting, but the last names break could not start:", e)
+
+
+def end_break_more(st):
+    """3.18.17: the last names break of the night held only some of the names waiting (each break has so many
+    spots): once it's over, play it again for the rest, up to 5 more times."""
+    if time.time() - LAST.get("end_more_t", 0) > 900 or LAST.get("end_rounds", 0) >= 6:
+        LAST["end_more_t"] = 0
+        return
+    if time.time() - LAST.get("end_more_t", 0) < 25 or time.time() - LAST.get("end_more_check", 0) < 10 or in_break(st):
+        return                                      # give the break just lined up time to start (and the shown names to be reported)
+    sn = status_name(st)
+    if sn.startswith("stopping") or (sn == "playing" and names_allowed(st)):
+        LAST["end_more_t"] = 0                      # the show is back on: names go up the usual way
+        return
+    LAST["end_more_check"] = time.time()
+    try:
+        names = (pull([], st) or {}).get("names") or []
+    except Exception:
+        return
+    if not names:
+        LAST["end_more_t"] = 0
+        return
+    LAST["end_rounds"] = LAST.get("end_rounds", 0) + 1
+    LAST["end_more_t"] = time.time()
+    try:
+        other = sn == "playing"
+        pl = queue_break(names, now=True) if other else queue_break(names, start=True)
+        log("%d more name(s) still waiting after the last names break - one more: '%s'" % (len(names), pl))
+    except Exception as e:
+        log("could not play one more names break for the names still waiting:", e)
 
 
 # ------------------------------------ names mixed into the break's music ----
@@ -2972,6 +3004,8 @@ def main():
             if status_name(st) == "playing" and names_allowed(st):
                 LAST["show_t"] = time.time()             # 3.18.4: the show is on (for the last names break when it stops)
             stopping = status_name(st).startswith("stopping")
+            if LAST.get("end_more_t") and not done and not stopping:
+                end_break_more(st)                      # 3.18.17: the rest of the names, after the last break
             if stopping and LAST.get("show_t"):
                 # 3.18.15: FPP's scheduler is ending the show after this song: wait for the real end
                 LAST["show_t"] = time.time()

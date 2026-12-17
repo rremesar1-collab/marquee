@@ -56,7 +56,8 @@ Marquee → Settings → "Send feedback", or email support@alateka.com.
 
 = 0.20.39 =
 * Guestbook messages in Show Control and the Show Manager show "&", quotes and apostrophes as typed (they showed "&amp;").
-* FPP plugin 3.18.16 script copy (last names break after every scheduled show).
+* FPP plugin 3.18.17 script copy: the last names break plays again for names that didn't fit.
+* The picture picker only shows when the server can draw the pictures (support report says if not).
 
 = 0.20.38 =
 * After sending a name, the phone keeps its place in line up to date: about how many songs, up next, look at the screens now, and when it went up.

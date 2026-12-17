@@ -62,6 +62,9 @@ function marquee_support_report_data() {
 	$out['php']        = PHP_VERSION;
 	$out['site_name']  = get_bloginfo( 'name' );
 	$out['names_mode'] = 'live' === $s['names_mode'] ? 'during songs on a spare screen' : 'names break between songs';
+	// the kids' little pictures with their names are drawn here, and need the image library with fonts
+	$out['name_pictures'] = ! ( function_exists( 'ridgeroad_mod' ) && ridgeroad_mod( 'names_pick_pic' ) ) ? 'off'
+		: ( function_exists( 'imagettftext' ) ? 'on' : 'on, but this server can’t draw them (PHP GD without FreeType)' );
 	$fpp               = get_option( 'ridgeroad_fpp' );
 	if ( is_array( $fpp ) ) {
 		$out['fpp_now'] = trim( $fpp['status'] . ( $fpp['playlist'] ? ' · playlist ' . $fpp['playlist'] : '' ) . ( $fpp['sequence'] ? ' · ' . $fpp['sequence'] : '' ) );
