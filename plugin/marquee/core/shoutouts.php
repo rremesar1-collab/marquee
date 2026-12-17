@@ -575,6 +575,19 @@ function ridgeroad_name_pics() {
 	);
 }
 
+/* Whether kids' pictures can show at all: this server draws them, and the FPP is 10 or newer
+   (older FPPs can't take a picture on a screen). '' when they can, else the reason. */
+function ridgeroad_name_pics_why_not() {
+	if ( ! function_exists( 'imagettftext' ) ) {
+		return 'this server can’t draw them (PHP GD without FreeType)';
+	}
+	$v = function_exists( 'marquee_fpp_extra' ) ? (string) ( marquee_fpp_extra()['fpp_version'] ?? '' ) : '';
+	if ( preg_match( '/^(\d+)\./', $v, $m ) && (int) $m[1] < 10 ) {
+		return 'the FPP is ' . $v . ' (pictures need FPP 10 or newer)';
+	}
+	return '';
+}
+
 function ridgeroad_name_pic_rgb( $ch ) {
 	$m = array( 'Y' => array( 255, 200, 40 ), 'G' => array( 30, 210, 70 ), 'R' => array( 255, 40, 40 ), 'W' => array( 255, 255, 255 ), 'O' => array( 255, 140, 20 ), 'B' => array( 150, 90, 40 ), 'P' => array( 255, 80, 180 ), 'S' => array( 255, 190, 150 ) );
 	return $m[ $ch ] ?? null;

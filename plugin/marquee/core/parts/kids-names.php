@@ -28,7 +28,7 @@ $status = ridgeroad_status();
 			endforeach;
 			?>
 		</fieldset>
-		<?php if ( ridgeroad_mod( 'names_pick_pic' ) && function_exists( 'imagettftext' ) ) : // the server has to be able to draw them ?>
+		<?php if ( ridgeroad_mod( 'names_pick_pic' ) && '' === ridgeroad_name_pics_why_not() ) : // only where they can really show ?>
 		<fieldset class="rr-names__pics">
 			<legend><?php esc_html_e( 'Pick a picture', 'ridgeroad' ); ?></legend>
 			<div class="rr-picks">
