@@ -438,12 +438,12 @@ function ridgeroad_control_state() {
 	$gb_ok = array();
 	if ( function_exists( 'ridgeroad_gb_wp' ) && ridgeroad_gb_wp() ) {
 		foreach ( get_comments( array( 'post_id' => (int) get_option( 'ridgeroad_gb_page' ), 'status' => 'hold', 'type' => 'comment', 'parent' => 0, 'number' => 30, 'orderby' => 'comment_date_gmt', 'order' => 'ASC' ) ) as $c ) {
-			$gb[] = array( 'id' => (int) $c->comment_ID, 'name' => $c->comment_author, 'text' => wp_strip_all_tags( $c->comment_content ), 'when' => wp_date( __( 'M j, g:i A', 'ridgeroad' ), strtotime( $c->comment_date_gmt . ' UTC' ), ridgeroad_tz() ), 'buzz' => (bool) get_comment_meta( $c->comment_ID, '_rr_gb_push', true ), 'approved' => false );
+			$gb[] = array( 'id' => (int) $c->comment_ID, 'name' => ridgeroad_gb_plain( $c->comment_author ), 'text' => ridgeroad_gb_plain( $c->comment_content ), 'when' => wp_date( __( 'M j, g:i A', 'ridgeroad' ), strtotime( $c->comment_date_gmt . ' UTC' ), ridgeroad_tz() ), 'buzz' => (bool) get_comment_meta( $c->comment_ID, '_rr_gb_push', true ), 'approved' => false );
 		}
 		// approved in the last 3 days: they can still get a reply (or have their reply changed)
 		foreach ( get_comments( array( 'post_id' => (int) get_option( 'ridgeroad_gb_page' ), 'status' => 'approve', 'type' => 'comment', 'parent' => 0, 'number' => 10, 'orderby' => 'comment_date_gmt', 'order' => 'DESC', 'date_query' => array( array( 'after' => '3 days ago' ) ) ) ) as $c ) {
 			$r      = function_exists( 'ridgeroad_gb_reply_of' ) ? ridgeroad_gb_reply_of( $c->comment_ID ) : null;
-			$gb_ok[] = array( 'id' => (int) $c->comment_ID, 'name' => $c->comment_author, 'text' => wp_strip_all_tags( $c->comment_content ), 'when' => wp_date( __( 'M j, g:i A', 'ridgeroad' ), strtotime( $c->comment_date_gmt . ' UTC' ), ridgeroad_tz() ), 'reply' => $r ? wp_strip_all_tags( $r->comment_content ) : '', 'buzz' => (bool) get_comment_meta( $c->comment_ID, '_rr_gb_push', true ) );
+			$gb_ok[] = array( 'id' => (int) $c->comment_ID, 'name' => ridgeroad_gb_plain( $c->comment_author ), 'text' => ridgeroad_gb_plain( $c->comment_content ), 'when' => wp_date( __( 'M j, g:i A', 'ridgeroad' ), strtotime( $c->comment_date_gmt . ' UTC' ), ridgeroad_tz() ), 'reply' => $r ? ridgeroad_gb_plain( $r->comment_content ) : '', 'buzz' => (bool) get_comment_meta( $c->comment_ID, '_rr_gb_push', true ) );
 		}
 	}
 

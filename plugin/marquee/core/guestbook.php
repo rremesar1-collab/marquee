@@ -231,6 +231,12 @@ add_action( 'admin_bar_menu', function ( $bar ) {
 }, 90 );
 
 /** Name to show for a guestbook message: never an email address. */
+/* A guestbook message as plain text, for Show Control and the Show Manager (they show it as text, so
+   WordPress's "&amp;" has to turn back into "&" or people see "me &amp; my husband"). */
+function ridgeroad_gb_plain( $s ) {
+	return html_entity_decode( wp_strip_all_tags( (string) $s ), ENT_QUOTES | ENT_HTML5, 'UTF-8' );
+}
+
 function ridgeroad_gb_name( $name ) {
 	$name = trim( wp_strip_all_tags( (string) $name ) );
 	if ( '' === $name || is_email( $name ) || false !== strpos( $name, '@' ) ) {

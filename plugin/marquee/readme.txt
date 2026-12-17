@@ -5,7 +5,7 @@ Tags: christmas lights, xlights, fpp, remote falcon, light show
 Requires at least: 6.0
 Tested up to: 6.8
 Requires PHP: 7.4
-Stable tag: 0.20.38
+Stable tag: 0.20.39
 License: GPLv2 or later
 License URI: https://www.gnu.org/licenses/gpl-2.0.html
 
@@ -53,6 +53,10 @@ Yes. With the Marquee Festive theme the show sections use its look. With any oth
 Marquee → Settings → "Send feedback", or email support@alateka.com.
 
 == Changelog ==
+
+= 0.20.39 =
+* Guestbook messages in Show Control and the Show Manager show "&", quotes and apostrophes as typed (they showed "&amp;").
+* FPP plugin 3.18.16 script copy (last names break after every scheduled show).
 
 = 0.20.38 =
 * After sending a name, the phone keeps its place in line up to date: about how many songs, up next, look at the screens now, and when it went up.
