@@ -42,7 +42,7 @@ import socket
 import threading
 import urllib.request
 
-VERSION = "3.18.17"
+VERSION = "3.18.18"
 HERE = os.path.dirname(os.path.abspath(__file__))
 # Where the settings file may be: next to this script, or wherever FPP's File Manager
 # put it (it files .json uploads under Uploads or Config, not Scripts).
@@ -1379,11 +1379,16 @@ def make_mix(everyone):
         names, slots, outro_at = mix_plan(everyone)
         if not names:
             return ""
+        # 3.18.18: keep this break's timing with the mix. A check-in with the website in the background
+        # (while ffmpeg makes the file) puts the website's timing back, and the names went up on that one
+        # instead - short turns scrolling past while the voice was still on the first name.
+        m_start, m_slot = float(S["names_start"]), float(S["slot"])
         alen = audio_length(os.path.join(MUSIC, media))
         if alen and outro_at > alen - 0.5 and time.time() - LAST.get("len_said", 0) > 1800:
             LAST["len_said"] = time.time()
             log("the names run to %.1fs, but the break audio (%s) is only %.1fs long - the last name gets cut off. "
                 "Check 'Closing starts at' on the website" % (outro_at, media, alen))
+        S["names_start"], S["slot"] = m_start, m_slot
         turns, first, says = mix_schedule(names, slots, outro_at)
         if not says:
             log("names not mixed into the break music - no spoken names to mix")
@@ -1405,7 +1410,7 @@ def make_mix(everyone):
         mine["mainPlaylist"] = [e]
         save_playlist(mix_playlist(), mine)
         _playlists["t"] = 0
-        MIX.update(pl=mix_playlist(), names=names, slots=slots, slot=float(S["slot"]), start=float(S["names_start"]),
+        MIX.update(pl=mix_playlist(), names=names, slots=slots, slot=m_slot, start=m_start,
                    until=outro_at, turns=turns, first=first, says=says, file=out, t=time.time())
         # older breaks' files go (FPP and PulseMesh only need the next one)
         try:
