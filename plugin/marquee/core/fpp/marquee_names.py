@@ -42,7 +42,7 @@ import socket
 import threading
 import urllib.request
 
-VERSION = "3.18.18"
+VERSION = "3.18.19"
 HERE = os.path.dirname(os.path.abspath(__file__))
 # Where the settings file may be: next to this script, or wherever FPP's File Manager
 # put it (it files .json uploads under Uploads or Config, not Scripts).
@@ -1305,6 +1305,7 @@ def mix_schedule(names, slots, outro_at):
     """When each name is said in the break, by the same rules as a live break (never over Santa).
     Returns (turns, first turns, {turn: (kid, clip file, seconds long, seconds into the break)})."""
     turns, first = plan_turns(names, slots, outro_at)
+    even_turns(turns, slots)
     says, done, owed, with_pic = {}, set(), set(), set()
     voice_end = 0.0
     for k, (kind, item) in enumerate(turns):
@@ -1333,7 +1334,7 @@ def mix_schedule(names, slots, outro_at):
         if kind == "pic":
             with_pic.add((k, iid))
         done.add(iid)
-    return turns, first, says
+    return turns, first, even_says(says, {it.get("id") for _, it in turns})
 
 
 def mix_audio(media, says, out_path):
@@ -1390,6 +1391,7 @@ def make_mix(everyone):
                 "Check 'Closing starts at' on the website" % (outro_at, media, alen))
         S["names_start"], S["slot"] = m_start, m_slot
         turns, first, says = mix_schedule(names, slots, outro_at)
+        m_slot = float(S["slot"])          # 3.18.19: the turns may be longer (whole rounds): the mix uses these
         if not says:
             log("names not mixed into the break music - no spoken names to mix")
             return ""
@@ -2361,18 +2363,36 @@ def plan_turns(names, slots, outro_at):
             turns.append(("pic", item))
         turns.append(("name", item))
     first = len(turns)
-    base = list(turns)
-    i = 0
-    while S.get("repeat_names", True) and turns and len(turns) < slots:   # go round again, pictures too (unless switched off)
-        kind, item = base[i % len(base)]
-        if kind == "pic" and (len(turns) + 2 > slots or
-                              float(S["names_start"]) + len(turns) * float(S["slot"]) + 1.0 > outro_at):
-            turns.append(("name", item))   # no room for its name after it, or Santa is talking: just the name
-            i += 2                         # (and not the same name again right after)
-            continue
-        turns.append((kind, item))
-        i += 1
+    # 3.18.19: go round again only in whole rounds, so every kid goes up the same number of times
+    # (3 kids in 8 spots was A B C A B C A B: A and B twice as often as C at the end). The spare spots
+    # are shared out by even_turns: each turn gets a little longer instead.
+    if S.get("repeat_names", True) and turns:
+        turns = turns * max(1, slots // first)
     return turns, first
+
+
+def even_turns(turns, slots):
+    """3.18.19: whole rounds that don't use every spot: the turns share the spare time, so the names fill the
+    same stretch of the break (Santa's closing still starts where it did)."""
+    if S.get("repeat_names", True) and turns and len(turns) < slots:
+        S["slot"] = float(S["slot"]) * slots / len(turns)
+        S["show_for"] = max(2.0, S["slot"] - 0.6)
+
+
+def even_says(says, kids):
+    """3.18.19: nobody is said more times than anyone else in a break: going round again, a name that Santa
+    couldn't fit for one kid isn't said for the others either. says = {turn: (kid, ...)}."""
+    n = {}
+    for k in sorted(says):
+        n.setdefault(says[k][0].get("id"), []).append(k)
+    if not n:
+        return says
+    most = max(1, min(len(n.get(i, [])) for i in kids))
+    out = dict(says)
+    for i, ks in n.items():
+        for k in ks[most:]:
+            out.pop(k, None)
+    return out
 
 
 def _show_turns(names, slots, color, rows):
@@ -2390,6 +2410,12 @@ def _show_turns(names, slots, color, rows):
         turns, first = MIX["turns"], MIX["first"]
     else:
         turns, first = plan_turns(names, slots, outro_at)
+        even_turns(turns, slots)
+    kids = {it["id"] for _, it in turns}
+    says_n = {}                                      # 3.18.19: times each kid was said: going round again, nobody gets ahead
+
+    def ahead(iid):
+        return says_n.get(iid, 0) > min(says_n.get(i, 0) for i in kids)
     said = set()                                     # (turn, kid) where the name was said with the picture
     owed = set()                                     # 3.17.7: kids not said yet because Santa was still talking
 
@@ -2484,7 +2510,7 @@ def _show_turns(names, slots, color, rows):
                 say_for = 2.0
             # the name is said while the picture is up; going round again, only when Santa has finished
             # the last one and it ends before the outro (same as a name on its own)
-            if not repeat or item["id"] in owed or (S["say_every_time"] and time.time() >= voice_until and el + say_for <= outro_at - 0.3):
+            if not repeat or item["id"] in owed or (S["say_every_time"] and not ahead(item["id"]) and time.time() >= voice_until and el + say_for <= outro_at - 0.3):
                 if not wait_for_santa(say_for, el):
                     owed.add(item["id"])
                 else:
@@ -2493,6 +2519,7 @@ def _show_turns(names, slots, color, rows):
                         stop_talking()
                     talk_until = say(item)
                     voice_until = time.time() + say_for
+                    says_n[item["id"]] = says_n.get(item["id"], 0) + 1
                     _mark(rows, item, said=True)
             said.add((k, item["id"]))
             if item["id"] not in done:
@@ -2510,7 +2537,7 @@ def _show_turns(names, slots, color, rows):
             # a name going round again is only said when Santa has finished the last one and it ends before the outro
             if (k - 1, item["id"]) in said:
                 pass                                     # just said with its picture
-            elif repeat and item["id"] not in owed and (time.time() < voice_until or el + say_for > outro_at - 0.3):
+            elif repeat and item["id"] not in owed and (time.time() < voice_until or el + say_for > outro_at - 0.3 or ahead(item["id"])):
                 pass
             elif S["say_every_time"] or not repeat or item["id"] in owed:
                 # never over Santa: a long name (or Santa answering a "Hi Santa!") can still be playing
@@ -2523,6 +2550,7 @@ def _show_turns(names, slots, color, rows):
                         stop_talking()
                     talk_until = say(item)
                     voice_until = time.time() + say_for
+                    says_n[item["id"]] = says_n.get(item["id"], 0) + 1
                     _mark(rows, item, said=True)
             if item["id"] not in done:
                 done.append(item["id"])
