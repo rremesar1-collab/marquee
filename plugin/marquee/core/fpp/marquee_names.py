@@ -13,14 +13,14 @@ Runs on your FPP master. Kids send their first name on your Marquee website.
     spoken name (made by your website with ElevenLabs) and plays it as the
     name goes up, optionally with a "talking faces" effect on your props.
   * It tells your website what FPP is playing (Show Control in WP Admin) and
-    how its setup check went (Marquee -> Settings -> Names & FPP).
+    how its setup check went (Marquee -> Settings -> Names in Lights).
 
 Your website never connects into your house: this script reaches out to it,
 so no router ports need to be opened.
 
 Easiest: install the Marquee plugin in FPP's Plugin Manager - it runs this script for you.
 By hand: settings live in marquee_names.json next to this script. Download that file
-from your website (Marquee -> Settings -> Names & FPP), or make it here with:
+from your website (Marquee -> Settings -> Names in Lights), or make it here with:
     python3 /home/fpp/media/scripts/marquee_names.py --setup
 
 Install (once) - the full guide is "Marquee names - setup guide.txt":
@@ -42,7 +42,7 @@ import socket
 import threading
 import urllib.request
 
-VERSION = "3.18.19"
+VERSION = "3.19.0"
 HERE = os.path.dirname(os.path.abspath(__file__))
 # Where the settings file may be: next to this script, or wherever FPP's File Manager
 # put it (it files .json uploads under Uploads or Config, not Scripts).
@@ -66,13 +66,14 @@ PLUGIN = os.environ.get("MARQUEE_PLUGIN", "") == "1"          # started by the M
 LOGFILE = os.environ.get("MARQUEE_LOG", "/home/fpp/media/logs/marquee_names.log")
 DATA = os.environ.get("MARQUEE_DATA", HERE)                   # break state (and the plugin's restart request)
 MUSIC = os.environ.get("MARQUEE_MUSIC", "/home/fpp/media/music")   # spoken names are saved here (FPP plays media from this folder)
-VOICE_PREFIX = "marquee-voice-"
+VOICE_PREFIX = "fpp-marquee-voice-"                                 # 3.19.0: every file this plugin makes in music starts with fpp-marquee-
+NAME_FILES_DAYS = 30                                                # 3.19.0: files with kids' names in them are deleted after this many days
 VOICE_KEEP = 300                                                    # newest clips kept on the FPP
 UA = "Mozilla/5.0 (X11; Linux aarch64) AppleWebKit/537.36 (KHTML, like Gecko) Chrome/124.0 Safari/537.36 FPP-Marquee/" + VERSION
 
 DEFAULTS = {
     "site": "",                       # your website, e.g. https://yourshow.com/
-    "key": "",                        # private key from Marquee -> Settings -> Names & FPP
+    "key": "",                        # private key from Marquee -> Settings -> Names in Lights
     "break_playlist": "Names in Lights",
     "screens": [],                    # [{"name": "matrix", "fpp": "http://192.168.1.50", "model": "MatrixText"}]
     "names_start": 4.0,               # seconds into the break when the first name appears
@@ -88,6 +89,8 @@ DEFAULTS = {
     "promo": "",                      # 3.18.11: a "send your name" sequence, skipped when names are waiting or just went up
     "cancel_stop": True,              # 3.18.7: canceling tonight on the website stops the show playlist on this FPP
     "canceled": False,                # 3.18.7: tonight is canceled (from the website)
+    "canceled_night": "",             # 3.19.0: the show night that cancel is for (it ends by itself after)
+    "canceled_t": 0.0,                # 3.19.0: when the website last said tonight is canceled
     "end_break": True,                # 3.18.4: the show stops for the night with names waiting: one last names break
     "show_end": 0,                    # 3.18.4: tonight's closing time from the website (a timestamp)
     "voice_volume": 0,                # -100..100, added to FPP's volume for the spoken names
@@ -163,7 +166,7 @@ def load_settings():
     cfg = config_path()
     if not os.path.exists(cfg):
         return ["no settings file. Download marquee_names.json from your website "
-                "(Marquee -> Settings -> Names & FPP) and upload it in FPP -> File Manager "
+                "(Marquee -> Settings -> Names in Lights) and upload it in FPP -> File Manager "
                 "(looked in: %s)" % ", ".join(sorted(set(os.path.dirname(p) for p in CONFIG_PLACES)))]
     try:
         with open(cfg) as f:
@@ -173,8 +176,9 @@ def load_settings():
     if isinstance(data, dict):
         S.update({k: v for k, v in data.items() if k in DEFAULTS})
     problems = []
-    if not str(S["site"]).startswith(("http://", "https://")):
-        problems.append("the website address in the settings file must start with https://")
+    if not site_ok_scheme(str(S["site"])):
+        # 3.19.0: http:// would send the private key and the kids' names unencrypted
+        problems.append("the website address must start with https:// (http:// would send your private key and the names unencrypted)")
     if len(str(S["key"])) < 20:
         problems.append("the private key in the settings file is missing or too short")
     S["screens"] = clean_screens(S["screens"])
@@ -284,9 +288,16 @@ def site_config(cfg):
         if new != S.get("promo"):
             log("'send your name' sequence:", new or "none")
         S["promo"] = new
-    if "canceled" in cfg and bool(cfg.get("canceled")) != bool(S.get("canceled")):
-        S["canceled"] = bool(cfg.get("canceled"))
-        log("tonight's show is canceled on the website" if S["canceled"] else "tonight's show is back on (not canceled on the website)")
+    if "canceled" in cfg:
+        # 3.19.0: a cancel is for one night only. It's remembered with the night it was made for and the time the
+        # website last said so, and ends by itself the next night (or if the website stops saying so for an hour),
+        # even when the website can't be reached
+        on = bool(cfg.get("canceled"))
+        if on:
+            S["canceled_night"], S["canceled_t"] = show_night(), time.time()
+        if on != bool(S.get("canceled")):
+            log("tonight's show is canceled on the website" if on else "tonight's show is back on (not canceled on the website)")
+        S["canceled"] = on
     # 3.18.2: the spoken names' volume from the website (-60..+30, added to FPP's volume; also used in the mixed music)
     if "voice_volume" in cfg:
         try:
@@ -340,10 +351,31 @@ MOVED = {"to": "", "said": False}
 _OPENER = urllib.request.build_opener(_KeepPost)
 
 
-def http_json(url, data=None, timeout=15):
+def site_ok_scheme(site):
+    """https only (a test website on this computer is allowed on http)."""
+    site = site.lower()
+    return site.startswith("https://") or site.startswith(("http://127.0.0.1", "http://localhost"))
+
+
+def site_url(action):
+    """3.19.0: a request to your website. The private key never goes in the web address (it would end up in the
+    web server's logs): it's sent in the request body and a header, by site_post."""
+    return str(S["site"]).rstrip("/") + "/wp-admin/admin-ajax.php?action=" + action
+
+
+def site_post(action, data=None, timeout=15):
+    d = dict(data or {})
+    d["key"] = str(S["key"])
+    return http_json(site_url(action), d, timeout=timeout, key=True)
+
+
+def http_json(url, data=None, timeout=15, key=False):
     if data is not None:
         data = urllib.parse.urlencode(data).encode()
-    req = urllib.request.Request(url, data=data, headers={"User-Agent": UA, "Accept": "application/json, text/plain, */*"})
+    hdr = {"User-Agent": UA, "Accept": "application/json, text/plain, */*"}
+    if key:
+        hdr["X-Marquee-Key"] = str(S["key"])
+    req = urllib.request.Request(url, data=data, headers=hdr)
     with _OPENER.open(req, timeout=timeout) as r:
         body = r.read().decode("utf-8", "replace")
     if MOVED["to"] and str(S.get("site", "")) and not str(S["site"]).startswith(MOVED["to"]):
@@ -376,7 +408,6 @@ def fpp_command(host, name, args, timeout=5):
 def pull(done_ids, st=None, report=None):
     """Ask the website for waiting names; report the ones already shown, what FPP is doing, and the setup check."""
     t_start = time.time()
-    url = str(S["site"]).rstrip("/") + "/wp-admin/admin-ajax.php?action=rr_names_pull&key=" + urllib.parse.quote(str(S["key"]))
     data = {"done": ",".join(str(i) for i in done_ids)} if done_ids else {"ping": "1"}
     if st is not None:
         info = {"status": status_name(st), "playlist": playlist_name(st), "sequence": st.get("current_sequence", ""),
@@ -411,7 +442,7 @@ def pull(done_ids, st=None, report=None):
     sent = list(BREAKS["pending"])
     if sent:
         data["breaks"] = json.dumps(sent)              # 3.16+: what each names break did, for the website
-    res = http_json(url, data)
+    res = site_post("rr_names_pull", data)
     if sent and isinstance(res, dict) and res.get("success"):
         BREAKS["pending"] = [b for b in BREAKS["pending"] if b not in sent]
     if isinstance(res, dict) and isinstance(res.get("data"), dict):
@@ -469,10 +500,10 @@ def break_report(kind, rows, note=""):
 
 # --------------------------------------------------- break from website ----
 STATE = os.path.join(DATA, "marquee_break_state.json")
-BREAK_FILES = {"full": "marquee-break-full.wav", "short2": "marquee-break-2.wav", "short1": "marquee-break-1.wav"}
+BREAK_FILES = {"full": "fpp-marquee-break-full.wav", "short2": "fpp-marquee-break-2.wav", "short1": "fpp-marquee-break-1.wav"}
 # 3.16+: the break's parts, for Marquee's simple break with no fixed timing: the intro (music comes in and the
 # announcer's first line), soft music for under the names, and the closing (the announcer's last line, music out)
-PART_FILES = {"intro": "marquee-break-intro.wav", "bed": "marquee-break-bed.wav", "outro": "marquee-break-outro.wav"}
+PART_FILES = {"intro": "fpp-marquee-break-intro.wav", "bed": "fpp-marquee-break-bed.wav", "outro": "fpp-marquee-break-outro.wav"}
 
 
 def break_state():
@@ -538,6 +569,13 @@ def sync_break(b):
         raise RuntimeError("playlist '%s' has no sequence in it - add your names sequence to it first" % bp)
     if "backup" not in st:
         st["backup"] = base                    # the playlist as it was before Marquee changed it
+        st["bp"] = bp
+    for sfx in (" 1", " 2"):
+        # 3.19.0: your own "Names in Lights 1" / "2" (ones Marquee didn't make) are kept too, so they can be put back
+        key = "backup" + sfx.strip()
+        if key not in st:
+            old = fpp_playlist(bp + sfx)
+            st[key] = old if isinstance(old, dict) and not str(old.get("desc") or "").startswith("Made by Marquee") else None
     entry = dict(entries[0])
     for n, (key, pl) in enumerate((("full", bp), ("short2", bp + " 2"), ("short1", bp + " 1"))):
         e = dict(entry)
@@ -545,6 +583,7 @@ def sync_break(b):
         e["mediaName"] = BREAK_FILES[key]
         new = dict(base)
         new["name"] = pl
+        new["desc"] = "Made by Marquee from your '%s' playlist (Content Setup -> Marquee -> Put my playlist back undoes it)" % bp
         new["mainPlaylist"] = [e]
         new["leadIn"] = []
         new["leadOut"] = []
@@ -575,6 +614,52 @@ def fpp_playlist(name):
     if not isinstance(pl, dict) or (str(pl.get("Status", "")).lower() == "error" and not pl.get("mainPlaylist")):
         return None
     return pl
+
+
+def delete_playlist(name):
+    req = urllib.request.Request(MASTER.rstrip("/") + "/api/playlist/" + urllib.parse.quote(name), method="DELETE")
+    urllib.request.urlopen(req, timeout=10).read()
+
+
+def restore_playlists():
+    """3.19.0: put the names break playlists back the way they were before Marquee changed them (the plugin page's
+    button). Marquee leaves them alone after that, until you build new break audio on your website."""
+    st = break_state()
+    if not isinstance(st.get("backup"), dict):
+        print("There's nothing to put back: Marquee hasn't changed your names break playlist.")
+        return
+    bp = st.get("bp") or S["break_playlist"]
+    save_playlist(bp, st["backup"])
+    for sfx in (" 1", " 2"):
+        old = st.get("backup" + sfx.strip())
+        try:
+            if isinstance(old, dict):
+                save_playlist(bp + sfx, old)
+            elif fpp_playlist(bp + sfx) is not None:
+                delete_playlist(bp + sfx)
+        except Exception:
+            pass
+    for k in ("backup", "backup1", "backup2"):
+        st.pop(k, None)
+    st["restored"] = time.strftime("%Y-%m-%d %H:%M")
+    save_state(st)
+    log("your names break playlist '%s' was put back the way it was (from the plugin page)" % bp)
+    print("restored")
+
+
+def uninstall_playlists():
+    """3.19.0, uninstall: your own names break playlists go back the way they were, and the playlists Marquee made
+    (the simple break, the 1 and 2 name breaks, the mixed one) are deleted. Run before the files are removed."""
+    try:
+        if isinstance(break_state().get("backup"), dict):
+            restore_playlists()
+        for pl in fpp_playlists():
+            d = fpp_playlist(pl)
+            if isinstance(d, dict) and str(d.get("desc") or "").startswith("Made by Marquee"):
+                delete_playlist(pl)
+                print("deleted playlist", pl)
+    except Exception as e:
+        print("could not tidy the playlists:", e)
 
 
 def save_playlist(name, data):
@@ -751,8 +836,7 @@ def support_answer(sup):
     view["want"] = want
     view["tests"] = shown
     view["actions"] = acted
-    url = str(S["site"]).rstrip("/") + "/wp-admin/admin-ajax.php?action=marquee_support_fpp&key=" + urllib.parse.quote(str(S["key"]))
-    http_json(url, {"view": json.dumps(view)})
+    site_post("marquee_support_fpp", {"view": json.dumps(view)})
     if restart:
         restart_self("restart asked for by Marquee Support")
 
@@ -858,6 +942,30 @@ def is_promo(st):
     """3.18.11: the "send your name" sequence picked on the website is playing."""
     return bool(S.get("promo")) and status_name(st) == "playing" and not in_break(st) \
         and seq_key(st.get("current_sequence")) == seq_key(S["promo"])
+
+
+def who(item):
+    """3.19.0: how a kid is named in the log: by number, never by name (the log shows on the plugin page and
+    goes to the website during a support session). The website's Names in Lights list has the same numbers."""
+    return "name #%s" % ((item or {}).get("id") or "?")
+
+
+def show_night(t=None):
+    """3.19.0: which show night a time belongs to (6 AM to 6 AM, so a night going past midnight is one night,
+    and a cancel made in the morning is for that evening)."""
+    return time.strftime("%Y-%m-%d", time.localtime((t or time.time()) - 6 * 3600))
+
+
+def cancel_in_force():
+    """3.19.0: tonight is canceled: only for the night the website said so, and only while the website said so in
+    the last hour. So an offline website can never keep later shows from running."""
+    if not S.get("canceled"):
+        return False
+    if S.get("canceled_night") != show_night() or time.time() - float(S.get("canceled_t") or 0) > 3600:
+        S["canceled"] = False
+        log("the cancel for the night of %s has ended - the show runs as usual" % (S.get("canceled_night") or "?"))
+        return False
+    return True
 
 
 def names_allowed(st):
@@ -1211,7 +1319,7 @@ def end_break_more(st):
 # FM and phones then all hear the same thing. Names that come in after it's made go up in the next break.
 MIX = {"pl": "", "names": [], "slots": 0, "slot": 0.0, "start": 0.0, "until": 0.0, "turns": None, "first": 0,
        "says": {}, "file": "", "t": 0.0, "color": ""}
-MIX_PREFIX = "marquee-names-mix-"
+MIX_PREFIX = "fpp-marquee-names-mix-"
 
 
 MIX_LEAD = 40      # 3.18.1: the break music with the names is made this many seconds before the song ends
@@ -1341,7 +1449,9 @@ def mix_audio(media, says, out_path):
     """ffmpeg: the break's music with each spoken name laid over it at its time. Returns '' or the error."""
     import subprocess
     vol = max(0.1, 1.0 + float(S["voice_volume"]) / 100.0)
-    args = [ffmpeg_bin(), "-y", "-hide_banner", "-loglevel", "error", "-i", media]
+    # 3.19.0: lowest priority and one thread, so making the mix never slows down the show that's playing
+    args = (["nice", "-n", "19"] if os.path.exists("/usr/bin/nice") or os.path.exists("/bin/nice") else []) + \
+        [ffmpeg_bin(), "-y", "-hide_banner", "-loglevel", "error", "-threads", "1", "-i", media]
     parts = ["[0:a]aformat=sample_rates=44100:channel_layouts=stereo[m]"]
     labels = "[m]"
     for j, k in enumerate(sorted(says)):
@@ -1397,7 +1507,7 @@ def make_mix(everyone):
             return ""
         t0 = time.time()
         out = MIX_PREFIX + time.strftime("%H%M%S") + ".mp3"
-        tmp = os.path.join(MUSIC, ".marquee-mix.part")
+        tmp = os.path.join(MUSIC, "fpp-marquee-mix.part")
         err = mix_audio(os.path.join(MUSIC, media), says, tmp)
         if err:
             log("names not mixed into the break music - ffmpeg:", err)
@@ -1421,7 +1531,7 @@ def make_mix(everyone):
                     os.remove(os.path.join(MUSIC, f))
         except OSError:
             pass
-        log("names mixed into the break music (%s, made in %.1fs): %s" % (out, time.time() - t0, ", ".join(n.get("text", "") for n in names)))
+        log("names mixed into the break music (%s, made in %.1fs): %s" % (out, time.time() - t0, ", ".join(who(n) for n in names)))
         return mix_playlist()
     except Exception as e:
         log("names not mixed into the break music -", e)
@@ -1537,7 +1647,7 @@ def _run_flow(color):
                 if PIC_ON or HELD:
                     clear_pictures()
                 if show_picture(item):
-                    log("showing the picture of:", item["text"])
+                    log("showing the picture of:", who(item))
                     _mark(rows, item, shown=True)
                     speak(item)
                     at += max(3.0, say_for + 1.0)
@@ -1551,14 +1661,14 @@ def _run_flow(color):
                 clear_pictures(names_only=True)
             S["show_for"] = max(2.0, name_secs - 0.3)
             if show(item["text"], item_color(item, color), item):
-                log("showing:", item["text"])
+                log("showing:", who(item))
                 _mark(rows, item, shown=True)
                 if not pic:
                     speak(item)
                 if item["id"] not in done:
                     done.append(item["id"])
             else:
-                log("no screen took", item["text"], "- it will wait for the next break")
+                log("no screen took", who(item), "- it will wait for the next break")
                 rows.setdefault(item.get("id"), {}).setdefault("voice", "no screen took it")
             at += name_secs
             if not wait_until(at):
@@ -1620,14 +1730,14 @@ def voice_file(item):
         tidy_voice()
         return name
     except Exception as e:
-        log("could not download the spoken name for", item.get("text"), "-", e)
+        log("could not download the spoken name for", who(item), "-", e)
         SAY["why"] = "couldn't download the voice clip (%s)" % str(e)[:80]
         return None
 
 
 SAY = {"why": "", "n": 0}            # why the last name wasn't said; a counter for the play copies
 VOICE_ON = {"site": False}           # the website has spoken names on
-PLAY_PREFIX = "marquee-say-"
+PLAY_PREFIX = "fpp-marquee-say-"
 
 
 def play_copy(name):
@@ -1657,12 +1767,75 @@ def play_copy(name):
 
 
 def tidy_voice():
+    """3.19.0: spoken names are deleted 30 days after they were downloaded (and only the newest 300 are kept);
+    the play copies and the mixed break music, which also have names in them, go after a day at most."""
     try:
+        now = time.time()
         clips = sorted((os.path.getmtime(os.path.join(MUSIC, f)), f) for f in os.listdir(MUSIC) if f.startswith(VOICE_PREFIX))
-        for _, f in clips[:-VOICE_KEEP]:
-            os.remove(os.path.join(MUSIC, f))
+        old = [f for t, f in clips if now - t > NAME_FILES_DAYS * 86400] + [f for _, f in clips[:-VOICE_KEEP]]
+        for f in os.listdir(MUSIC):
+            p = os.path.join(MUSIC, f)
+            if f.startswith(PLAY_PREFIX) and now - os.path.getmtime(p) > 3600:
+                old.append(f)
+            elif f.startswith(MIX_PREFIX) and f != MIX.get("file") and now - os.path.getmtime(p) > 86400:
+                old.append(f)
+            elif f.startswith("fpp-marquee-") and f.endswith(".part") and now - os.path.getmtime(p) > 3600:
+                old.append(f)
+        for f in set(old):
+            try:
+                os.remove(os.path.join(MUSIC, f))
+            except OSError:
+                pass
     except OSError:
         pass
+
+
+OLD_FILES = {"marquee-break-full.wav": BREAK_FILES["full"], "marquee-break-2.wav": BREAK_FILES["short2"],
+             "marquee-break-1.wav": BREAK_FILES["short1"], "marquee-break-intro.wav": PART_FILES["intro"],
+             "marquee-break-bed.wav": PART_FILES["bed"], "marquee-break-outro.wav": PART_FILES["outro"]}
+
+
+def move_old_files():
+    """3.19.0, once: the files from older versions get the fpp-marquee- names. The break audio is renamed (and the
+    playlists that play it point at the new name); the old spoken names and mixes are deleted (they're made again)."""
+    flag = os.path.join(DATA, "moved_files_3.19")
+    if os.path.exists(flag):
+        return
+    moved = {}
+    try:
+        for f in os.listdir(MUSIC):
+            p = os.path.join(MUSIC, f)
+            if f in OLD_FILES:
+                os.replace(p, os.path.join(MUSIC, OLD_FILES[f]))
+                moved[f] = OLD_FILES[f]
+            elif f.startswith(("marquee-voice-", "marquee-say-", "marquee-names-mix-")) or f == ".marquee-mix.part":
+                os.remove(p)
+    except OSError as e:
+        log("could not rename the plugin's old files in music (tries again next start):", e)
+        return
+    if moved:
+        for pl in fpp_playlists():
+            try:
+                d = fpp_playlist(pl)
+            except Exception:
+                continue
+            if not isinstance(d, dict):
+                continue
+            hit = False
+            for part in ("leadIn", "mainPlaylist", "leadOut"):
+                for e in d.get(part) or []:
+                    if isinstance(e, dict) and e.get("mediaName") in moved:
+                        e["mediaName"] = moved[e["mediaName"]]
+                        hit = True
+            if hit:
+                save_playlist(pl, d)
+                log("playlist '%s' now plays the renamed break audio" % pl)
+    try:
+        open(flag, "w").close()
+    except OSError:
+        pass
+    if moved:
+        log("renamed the names break audio to start with fpp-marquee- (%d file(s))" % len(moved))
 
 
 def prefetch(names):
@@ -1695,7 +1868,7 @@ def picture(item):
             PICS.pop(next(iter(PICS)))
         return data
     except Exception as e:
-        log("could not download the picture for", item.get("text"), "-", e)
+        log("could not download the picture for", who(item), "-", e)
         PICS[k] = None
         return None
 
@@ -1794,12 +1967,8 @@ def say(item):
     if not name:
         SAY["last"] = "" if SAY["why"] == "voice off" else "not said: " + (SAY["why"] or "no voice clip")
         if SAY["why"] not in ("voice off", ""):
-            log("not saying %s - %s" % (item.get("text"), SAY["why"]))
+            log("not saying %s - %s" % (who(item), SAY["why"]))
         return 0
-    try:
-        os.utime(os.path.join(MUSIC, name))       # newest-used clips are kept
-    except OSError:
-        pass
     play = play_copy(name)
     try:
         # its own stream slot, so the break's music (slot 1) keeps playing underneath
@@ -1809,7 +1978,7 @@ def say(item):
         SAY["last"] = "not said: FPP didn't take the play command (%s)" % str(e)[:80]
         return 0
     SAY["last"] = "said"
-    log("saying:", item.get("text"))
+    log("saying:", who(item))
     return start_talking(item)
 
 
@@ -2055,17 +2224,17 @@ def card(item, w, h, timeout=6):
     k = (item["id"], int(w), int(h))
     if k in CARDS:
         return CARDS[k]
-    url = str(S["site"]).rstrip("/") + "/wp-admin/admin-ajax.php?" + urllib.parse.urlencode(
-        {"action": "rr_name_card", "key": str(S["key"]), "id": item["id"], "w": int(w), "h": int(h)})
+    body = urllib.parse.urlencode({"key": str(S["key"]), "id": item["id"], "w": int(w), "h": int(h)}).encode()
     data = None
     try:
-        req = urllib.request.Request(url, headers={"User-Agent": UA, "Accept": "image/png"})
+        req = urllib.request.Request(site_url("rr_name_card"), data=body,
+                                     headers={"User-Agent": UA, "Accept": "image/png", "X-Marquee-Key": str(S["key"])})
         with urllib.request.urlopen(req, timeout=timeout) as r:
             data = r.read(2_000_000)
         if data[:8] != b"\x89PNG\r\n\x1a\n":
             data = None
     except Exception as e:
-        log("could not get the picture card for", item.get("text"), "-", e)
+        log("could not get the picture card for", who(item), "-", e)
     CARDS[k] = data
     if len(CARDS) > 120:
         CARDS.pop(next(iter(CARDS)))
@@ -2227,8 +2396,7 @@ def ping_break_started():
                     "in_break": bool(in_break(st)),
                 # 3.17.6: names that fit in one break (the last one), so the website buzzes only the kids going up
                 "spots": int(LAST.get("spots") or 0)}
-            url = str(S["site"]).rstrip("/") + "/wp-admin/admin-ajax.php?action=rr_names_pull&key=" + urllib.parse.quote(str(S["key"]))
-            http_json(url, {"ping": "1", "fpp": json.dumps(info)})
+            site_post("rr_names_pull", {"ping": "1", "fpp": json.dumps(info)})
         except Exception as e:
             log("could not tell the website the names break started:", e)
     threading.Thread(target=go, daemon=True).start()
@@ -2464,19 +2632,19 @@ def _show_turns(names, slots, color, rows):
                 if PIC_ON or HELD:
                     clear_pictures()
                 if show_picture(item):
-                    log("showing the picture of:", item["text"])
+                    log("showing the picture of:", who(item))
                 elif show(item["text"], item_color(item, color), item):
-                    log("showing:", item["text"])
+                    log("showing:", who(item))
                 else:
                     continue
             else:
                 if HELD:
                     clear_pictures(names_only=True)
                 if not show(item["text"], item_color(item, color), item):
-                    log("no screen took", item["text"], "- it will wait for the next break")
+                    log("no screen took", who(item), "- it will wait for the next break")
                     rows.setdefault(item.get("id"), {}).setdefault("voice", "no screen took it")
                     continue
-                log("showing:", item["text"])
+                log("showing:", who(item))
             _mark(rows, item, shown=True)
             if k in MIX["says"]:
                 sat = MIX["says"][k][3]
@@ -2489,7 +2657,7 @@ def _show_turns(names, slots, color, rows):
                     stop_talking()
                 talk_until = start_talking(item)
                 SAY["last"] = "said (in the break music)"
-                log("saying (in the break music):", item.get("text"))
+                log("saying (in the break music):", who(item))
                 _mark(rows, item, said=True)
             if item["id"] not in done:
                 done.append(item["id"])
@@ -2498,9 +2666,9 @@ def _show_turns(names, slots, color, rows):
             if PIC_ON or HELD:
                 clear_pictures()                         # the last name or picture comes down first
             if show_picture(item):
-                log("showing the picture of:", item["text"])
+                log("showing the picture of:", who(item))
             elif show(item["text"], item_color(item, color), item):              # no screen took the picture (an older FPP): the name now instead
-                log("showing:", item["text"])
+                log("showing:", who(item))
             else:
                 continue
             _mark(rows, item, shown=True)
@@ -2528,7 +2696,7 @@ def _show_turns(names, slots, color, rows):
         if HELD:
             clear_pictures(names_only=True)              # a name we kept on over a picture comes down first
         if show(item["text"], item_color(item, color), item):
-            log("showing:", item["text"])
+            log("showing:", who(item))
             _mark(rows, item, shown=True)
             try:
                 say_for = max(0.5, min(8.0, float(item.get("say_for") or 2.0)))
@@ -2543,7 +2711,7 @@ def _show_turns(names, slots, color, rows):
                 # never over Santa: a long name (or Santa answering a "Hi Santa!") can still be playing
                 if not wait_for_santa(say_for, el):
                     owed.add(item["id"])
-                    log("not saying %s yet - Santa is still talking; it's said on its next turn" % item.get("text"))
+                    log("not saying %s yet - Santa is still talking; it's said on its next turn" % who(item))
                 else:
                     owed.discard(item["id"])
                     if talk_until:
@@ -2555,7 +2723,7 @@ def _show_turns(names, slots, color, rows):
             if item["id"] not in done:
                 done.append(item["id"])
         else:
-            log("no screen took", item["text"], "- it will wait for the next break")
+            log("no screen took", who(item), "- it will wait for the next break")
             rows.setdefault(item.get("id"), {}).setdefault("voice", "no screen took it")
     if PIC_ON or HELD:
         # the last one stays up for its whole turn, then comes down (FPP won't switch it off by itself)
@@ -2598,16 +2766,16 @@ def show_live(names, color):
             if status_name(master_status()) != "playing":
                 break                                  # show stopped: the rest wait for it to start again
             if picture(item) and show_picture(item):
-                log("showing the picture of (during the song):", item["text"])
+                log("showing the picture of (during the song):", who(item))
                 time.sleep(S["show_for"])
             if show(item["text"], item_color(item, color), item):              # straight over the picture, no flicker
-                log("showing (during the song):", item["text"])
+                log("showing (during the song):", who(item))
                 done.append(item["id"])
                 time.sleep(S["show_for"] + 1.0)
                 clear_pictures()                       # a name kept on over a picture comes down now
             else:
                 clear_pictures()
-                log("no screen took", item["text"], "- trying again shortly")
+                log("no screen took", who(item), "- trying again shortly")
                 break
     finally:
         S["show_for"] = keep
@@ -2644,7 +2812,7 @@ def run_checks(problems=None):
     except Exception as e:
         add(False, "website", "could not reach the website: %s" % e)
     if not S["screens"]:
-        add(False, "screen", "no screens set yet: add them on your website (Marquee -> Settings -> Names & FPP -> Your screens)")
+        add(False, "screen", "no screens set yet: add them on your website (Marquee -> Settings -> Names in Lights -> Your screens)")
     st = master_status()
     if st:
         sn = status_name(st) or "?"
@@ -2827,7 +2995,7 @@ def setup():
     site = ask("Your website address (like https://yourshow.com)", cur["site"])
     if site and not site.startswith("http"):
         site = "https://" + site
-    key = ask("Private key (Marquee -> Settings -> Names & FPP)", cur["key"])
+    key = ask("Private key (Marquee -> Settings -> Names in Lights)", cur["key"])
     pl = ask("FPP playlist that holds your names break", cur["break_playlist"])
     screens = []
     print("\nScreens: each one is an FPP Pixel Overlay Model (matrix, projector, TV).")
@@ -2925,6 +3093,14 @@ def main():
     if len(sys.argv) > 1 and sys.argv[1] == "--setup":
         setup()
         return
+    if len(sys.argv) > 1 and sys.argv[1] == "--uninstall":
+        load_settings()
+        uninstall_playlists()
+        return
+    if len(sys.argv) > 1 and sys.argv[1] == "--restore":
+        load_settings()
+        restore_playlists()
+        return
     if len(sys.argv) > 1 and sys.argv[1] == "--check":
         check()
         return
@@ -2937,6 +3113,16 @@ def main():
         print("shown on %d screen(s)" % show(sys.argv[2].upper(), "#FFFFFF"))
         return
     single_instance()
+
+    def on_stop(*_):
+        # 3.19.0: stopped in the middle of a break: take a kid's picture or name down, so no screen keeps showing it
+        try:
+            if PIC_ON or HELD:
+                clear_pictures()
+        finally:
+            os._exit(0)
+    import signal
+    signal.signal(signal.SIGTERM, on_stop)
     problems = load_settings()
     while problems and not (S["site"] and S["key"]):
         for p in problems:
@@ -2944,6 +3130,8 @@ def main():
         time.sleep(60)                        # wait for the settings file, check again in a minute
         problems = load_settings()
     wait_until_ready()
+    move_old_files()
+    tidy_voice()
     log("started v%s; %s; screens: %s" % (
         VERSION, "names during songs" if live() else "break playlist '%s'" % S["break_playlist"], ", ".join("%s=%s on %s" % (s["name"], s["model"], s["fpp"]) for s in S["screens"]) or "none"))
     checks, site_ok = run_checks(problems)
@@ -2976,6 +3164,9 @@ def main():
                 restart_self("settings changed - restarting")
             st = master_status()
             count_songs(st)
+            if time.time() - LAST.get("tidy_t", 0) > 3600 and not in_break(st):
+                LAST["tidy_t"] = time.time()
+                tidy_voice()                  # 3.19.0: old spoken names and mixes go (30 days / a day)
             if not in_break(st):
                 if CHECK["want"]:                                   # "Check again" on the website, or settings changed there
                     req = "" if CHECK["want"] == "changed" else CHECK["want"]
@@ -3073,7 +3264,19 @@ def main():
             # 3.18.7: tonight is canceled on the website: stop the show playlist (and keep it stopped if the
             # scheduler starts it again). Only your show playlists when you've picked them ("names only during"),
             # so a static display keeps playing; with none picked, whatever is playing.
-            if S.get("canceled") and S.get("cancel_stop", True) and not in_break(st) and names_allowed(st):
+            if S.get("cancel_stop", True) and not in_break(st) and cancel_in_force():
+                if not (S.get("only_playlists") or []):
+                    # 3.19.0: with no show playlists picked, we can't tell the show from a static display: stop nothing
+                    if time.time() - LAST.get("cancel_said", 0) > 3600:
+                        LAST["cancel_said"] = time.time()
+                        log("tonight's show is canceled, but no show playlists are picked under 'Names only during' "
+                            "on the website, so nothing is stopped here. Pick your show playlists there to have a cancel stop them")
+                    cancel_pick = False
+                else:
+                    cancel_pick = names_allowed(st)
+            else:
+                cancel_pick = False
+            if cancel_pick:
                 if time.time() - LAST.get("cancel_cmd", 0) > 20:
                     LAST["cancel_cmd"] = time.time()
                     LAST["show_t"] = 0           # not the end of a show night: no last names break for this

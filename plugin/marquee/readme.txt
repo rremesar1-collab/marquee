@@ -5,7 +5,7 @@ Tags: christmas lights, xlights, fpp, remote falcon, light show
 Requires at least: 6.0
 Tested up to: 6.8
 Requires PHP: 7.4
-Stable tag: 0.20.39
+Stable tag: 0.20.40
 License: GPLv2 or later
 License URI: https://www.gnu.org/licenses/gpl-2.0.html
 
@@ -53,6 +53,9 @@ Yes. With the Marquee Festive theme the show sections use its look. With any oth
 Marquee → Settings → "Send feedback", or email support@alateka.com.
 
 == Changelog ==
+
+= 0.20.40 =
+* FPPs now send their private key in the request itself, not in the web address (so it stays out of your web host's logs). Needed for FPP plugin 3.19; older FPP plugins keep working.
 
 = 0.20.39 =
 * Guestbook messages in Show Control and the Show Manager show "&", quotes and apostrophes as typed (they showed "&amp;").

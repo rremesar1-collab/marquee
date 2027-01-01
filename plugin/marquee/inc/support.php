@@ -505,7 +505,7 @@ add_filter( 'ridgeroad_names_pull_data', function ( $data ) {
 /* The script sends what it sees (with the names key). */
 function marquee_support_fpp_in() {
 	nocache_headers();
-	$key = isset( $_REQUEST['key'] ) ? sanitize_text_field( wp_unslash( $_REQUEST['key'] ) ) : ''; // phpcs:ignore
+	$key = function_exists( 'ridgeroad_names_req_key' ) ? ridgeroad_names_req_key() : ''; // header, body, or (older FPP plugins) the address
 	if ( ! function_exists( 'ridgeroad_names_key' ) || ! hash_equals( ridgeroad_names_key(), $key ) ) {
 		wp_send_json_error( null, 403 );
 	}

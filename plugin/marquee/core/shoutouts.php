@@ -59,6 +59,21 @@ add_action( 'init', function () {
 	) );
 } );
 
+/**
+ * The key an FPP sent with its request. FPP plugin 3.19+ sends it in a header and the request body, never in
+ * the web address (so it doesn't end up in the web server's logs); older ones put it in the address.
+ */
+function ridgeroad_names_req_key() {
+	$k = isset( $_SERVER['HTTP_X_MARQUEE_KEY'] ) ? wp_unslash( $_SERVER['HTTP_X_MARQUEE_KEY'] ) : ''; // phpcs:ignore
+	if ( '' === $k && isset( $_POST['key'] ) ) { // phpcs:ignore
+		$k = wp_unslash( $_POST['key'] ); // phpcs:ignore
+	}
+	if ( '' === $k && isset( $_GET['key'] ) ) { // phpcs:ignore
+		$k = wp_unslash( $_GET['key'] ); // phpcs:ignore
+	}
+	return sanitize_text_field( (string) $k );
+}
+
 /** The FPP key (created once, shown in the Customizer). */
 function ridgeroad_names_key() {
 	$k = get_option( 'ridgeroad_names_key' );
@@ -357,7 +372,7 @@ add_action( 'wp_ajax_nopriv_rr_names_pull', 'ridgeroad_names_pull' );
 function ridgeroad_names_pull() {
 	nocache_headers();
 	header( 'X-Cache-Enabled: False' );
-	$key = isset( $_REQUEST['key'] ) ? sanitize_text_field( wp_unslash( $_REQUEST['key'] ) ) : '';
+	$key = ridgeroad_names_req_key();
 	if ( ! hash_equals( ridgeroad_names_key(), $key ) ) {
 		wp_send_json_error( array( 'message' => 'bad key' ), 403 );
 	}
@@ -621,10 +636,10 @@ add_action( 'wp_ajax_rr_name_card', 'ridgeroad_name_card' );
 add_action( 'wp_ajax_nopriv_rr_name_card', 'ridgeroad_name_card' );
 function ridgeroad_name_card() {
 	nocache_headers();
-	$key = isset( $_GET['key'] ) ? sanitize_text_field( wp_unslash( $_GET['key'] ) ) : ''; // phpcs:ignore
-	$id  = isset( $_GET['id'] ) ? (int) $_GET['id'] : 0; // phpcs:ignore
-	$w   = isset( $_GET['w'] ) ? (int) $_GET['w'] : 0; // phpcs:ignore
-	$h   = isset( $_GET['h'] ) ? (int) $_GET['h'] : 0; // phpcs:ignore
+	$key = ridgeroad_names_req_key();
+	$id  = isset( $_REQUEST['id'] ) ? (int) $_REQUEST['id'] : 0; // phpcs:ignore
+	$w   = isset( $_REQUEST['w'] ) ? (int) $_REQUEST['w'] : 0; // phpcs:ignore
+	$h   = isset( $_REQUEST['h'] ) ? (int) $_REQUEST['h'] : 0; // phpcs:ignore
 	if ( ! hash_equals( ridgeroad_names_key(), $key ) || ! $id || 'rr_shoutout' !== get_post_type( $id ) ) {
 		status_header( 403 );
 		exit;
